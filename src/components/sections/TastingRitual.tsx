@@ -28,7 +28,7 @@ export default function TastingRitual() {
       title: t("ritual.step1_title", "Calibration & Dry Aroma"),
       subtitle: "Micrometer precision grinding & bean awakening",
       description: t("ritual.step1_desc", "Every single origin is calibrated daily based on local ambient humidity and barometric pressure. Whole beans are ground on customized Japanese titanium flat burrs to an exact 420-micron distribution. The guest is invited to inhale the dry aromatics before a single drop of water touches the grounds."),
-      image: "/assets/cafe 1.webp",
+      image: "/assets/real/glass-facade-neon.jpg",
       metrics: [
         { label: "Dosage", value: "18.5g ± 0.05g" },
         { label: "Burr Alignment", value: "420 μm Precision" },

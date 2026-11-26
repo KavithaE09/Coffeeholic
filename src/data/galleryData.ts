@@ -46,7 +46,7 @@ export const galleryItems: GalleryItem[] = [
     title: "Barista Craft & Extraction Bar",
     subtitle: "Precision espresso extraction and handcrafted specialty coffee",
     category: "Craft",
-    image: "/assets/cafe 1.webp",
+    image: "/assets/real/glass-typography.jpg",
     aspect: "portrait"
   }
 ];
