@@ -23,7 +23,7 @@ export default function Collection() {
   ];
 
   const featuredRealIds = [
-    "lemon-tea",
+    "fresh-orange-booster",
     "matcha-latte",
     "botanical-tonic-serve",
     "twilight-lounge-reserve",
