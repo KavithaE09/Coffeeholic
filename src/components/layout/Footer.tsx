@@ -17,60 +17,24 @@ export default function Footer() {
       {/* Subtle background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-[#D49B55]/10 rounded-full blur-[150px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-12 pb-14 border-b border-white/10">
-          {/* Column 1: Brand & Logo */}
-          <div className="max-w-md space-y-6">
-            <BrandLogo href="/" size="md" variant="combined" />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="flex flex-col items-center text-center space-y-6 pb-12 border-b border-white/10">
+          {/* Brand & Logo */}
+          <BrandLogo href="/" size="md" variant="combined" />
 
-            <p className="text-xs sm:text-sm text-[#E8DBCE]/85 font-light max-w-sm leading-relaxed">
-              {t("footer.desc", "An architectural coffee sanctuary and twilight mixology bar founded on Japanese precision and Northern Thai single-origin terroir.")}
-            </p>
+          <p className="text-xs sm:text-sm text-[#E8DBCE]/85 font-light max-w-lg leading-relaxed">
+            {t("footer.desc", "An architectural coffee sanctuary and twilight mixology bar founded on Japanese precision and Northern Thai single-origin terroir.")}
+          </p>
 
-            <div className="flex items-center gap-3 text-xs font-mono text-[#D49B55]">
-              <span>CoffeeHOLIC Pattaya</span>
-              <span>•</span>
-              <span>Jomtien, Thailand</span>
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-[#48332A] border border-[#C4A77D]/30 flex items-center justify-center text-[#E8DBCE] hover:text-[#D49B55] hover:border-[#D49B55]/50 transition-colors"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-[#48332A] border border-[#C4A77D]/30 flex items-center justify-center text-[#E8DBCE] hover:text-[#D49B55] hover:border-[#D49B55]/50 transition-colors"
-                aria-label="Facebook"
-              >
-                <FacebookIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://spotify.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-[#48332A] border border-[#C4A77D]/30 flex items-center justify-center text-[#E8DBCE] hover:text-[#D49B55] hover:border-[#D49B55]/50 transition-colors"
-                aria-label="Spotify Cafe Playlist"
-              >
-                <Music2 className="w-4 h-4" />
-              </a>
-            </div>
+          <div className="flex items-center justify-center gap-3 text-xs font-mono text-[#D49B55]">
+            <span>CoffeeHOLIC Pattaya</span>
+            <span>•</span>
+            <span>Jomtien, Thailand</span>
           </div>
 
-          {/* Column 2: Navigation Links */}
-          <div className="space-y-4 md:text-right">
-            <h4 className="text-xs uppercase font-mono tracking-[0.2em] text-[#C4A77D]">
-              {t("footer.directory", "Cafe Directory")}
-            </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#E8DBCE]/85 font-light">
+          {/* Centered Navigation Links */}
+          <nav aria-label={t("footer.directory", "Cafe Directory")} className="pt-2">
+            <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs sm:text-sm text-[#E8DBCE]/85 font-light">
               <li>
                 <a href="#about" className="hover:text-[#D49B55] transition-colors">
                   {t("footer.philosophy", "Philosophy & Terroir")}
@@ -97,6 +61,37 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
+          </nav>
+
+          {/* Social Links */}
+          <div className="flex items-center justify-center gap-3 pt-1">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full bg-[#48332A] border border-[#C4A77D]/30 flex items-center justify-center text-[#E8DBCE] hover:text-[#D49B55] hover:border-[#D49B55]/50 transition-colors"
+              aria-label="Instagram"
+            >
+              <InstagramIcon className="w-4 h-4" />
+            </a>
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full bg-[#48332A] border border-[#C4A77D]/30 flex items-center justify-center text-[#E8DBCE] hover:text-[#D49B55] hover:border-[#D49B55]/50 transition-colors"
+              aria-label="Facebook"
+            >
+              <FacebookIcon className="w-4 h-4" />
+            </a>
+            <a
+              href="https://spotify.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full bg-[#48332A] border border-[#C4A77D]/30 flex items-center justify-center text-[#E8DBCE] hover:text-[#D49B55] hover:border-[#D49B55]/50 transition-colors"
+              aria-label="Spotify Cafe Playlist"
+            >
+              <Music2 className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
