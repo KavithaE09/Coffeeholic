@@ -18,8 +18,20 @@ export default function Hero({ onOpenReservation }: HeroProps) {
       src: "/assets/videos/hero-sparkling-cappuccino.mp4",
     },
     {
+      id: "iced-barista",
+      src: "/assets/videos/hero-iced-barista.mp4",
+    },
+    {
       id: "latte-art",
       src: "/assets/videos/hero-latte-art.mp4",
+    },
+    {
+      id: "pourover",
+      src: "/assets/videos/hero-pourover-filter.mp4",
+    },
+    {
+      id: "cafe-serving",
+      src: "/assets/videos/hero-cafe-serving.mp4",
     },
     {
       id: "espresso-pour",
@@ -33,11 +45,11 @@ export default function Hero({ onOpenReservation }: HeroProps) {
     setCurrentVideoIndex((prev) => (prev + 1) % heroVideos.length);
   }, [heroVideos.length]);
 
-  // Automatically cycle to the next video every 8.5 seconds
+  // Automatically cycle to the next video every 6.5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       handleNextVideo();
-    }, 8500);
+    }, 6500);
 
     return () => clearInterval(interval);
   }, [handleNextVideo]);
