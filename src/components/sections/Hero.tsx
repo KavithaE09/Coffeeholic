@@ -14,28 +14,34 @@ export default function Hero({ onOpenReservation }: HeroProps) {
 
   const heroVideos = [
     {
-      id: "cappuccino",
-      src: "/assets/videos/hero-sparkling-cappuccino.mp4",
-    },
-    {
       id: "iced-barista",
+      label: "Daily Dose of Iced",
       src: "/assets/videos/hero-iced-barista.mp4",
     },
     {
+      id: "orange-ice",
+      label: "Fresh Orange Booster",
+      src: "/assets/videos/hero-orange-ice.mp4",
+    },
+    {
       id: "latte-art",
+      label: "Signature Latte Art",
       src: "/assets/videos/hero-latte-art.mp4",
     },
     {
-      id: "pourover",
-      src: "/assets/videos/hero-pourover-filter.mp4",
+      id: "cocktail-ice",
+      label: "Evening Botanical Bar",
+      src: "/assets/videos/hero-cocktail-ice.mp4",
     },
     {
-      id: "cafe-serving",
-      src: "/assets/videos/hero-cafe-serving.mp4",
+      id: "frappe-pour",
+      label: "Fusion Frappe Pour",
+      src: "/assets/videos/hero-frappe-pour.mp4",
     },
     {
-      id: "espresso-pour",
-      src: "/assets/videos/hero-espresso-pour.mp4",
+      id: "cappuccino",
+      label: "Artisan Cappuccino",
+      src: "/assets/videos/hero-sparkling-cappuccino.mp4",
     },
   ];
 
@@ -61,10 +67,10 @@ export default function Hero({ onOpenReservation }: HeroProps) {
         <AnimatePresence mode="popLayout">
           <motion.video
             key={heroVideos[currentVideoIndex].src}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.2, ease: "easeInOut" }}
+            transition={{ duration: 1.4, ease: "easeOut" }}
             autoPlay
             muted
             playsInline
@@ -135,6 +141,28 @@ export default function Hero({ onOpenReservation }: HeroProps) {
               {t("hero.cafe_bar", "Cafe & Bar")}
             </motion.a>
           </motion.div>
+        </div>
+      </div>
+
+      {/* Interactive Live Drink Mood Selector Pill */}
+      <div className="hidden sm:flex items-center gap-3 absolute bottom-6 right-6 z-20 px-4 py-2 rounded-full bg-[#190F09]/70 backdrop-blur-md border border-[#D49B55]/30 shadow-xl">
+        <span className="w-2 h-2 rounded-full bg-[#FFA827] animate-pulse" />
+        <span className="text-[11px] font-mono uppercase tracking-wider text-[#FDF9F3]/90">
+          {heroVideos[currentVideoIndex].label}
+        </span>
+        <div className="flex items-center gap-1.5 pl-2 border-l border-white/15">
+          {heroVideos.map((vid, idx) => (
+            <button
+              key={vid.id}
+              onClick={() => setCurrentVideoIndex(idx)}
+              aria-label={`Play ${vid.label}`}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                idx === currentVideoIndex
+                  ? "w-5 bg-[#FFA827]"
+                  : "w-1.5 bg-white/35 hover:bg-white/65"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>
