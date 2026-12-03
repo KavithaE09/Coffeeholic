@@ -14,16 +14,16 @@ export default function Hero({ onOpenReservation }: HeroProps) {
 
   const heroVideos = [
     {
-      id: "beans",
-      src: "/assets/videos/coffee-beans-falling.mp4",
+      id: "cappuccino",
+      src: "/assets/videos/hero-sparkling-cappuccino.mp4",
     },
     {
-      id: "crema",
-      src: "/assets/videos/espresso-extraction.mp4",
+      id: "latte-art",
+      src: "/assets/videos/hero-latte-art.mp4",
     },
     {
-      id: "swirl",
-      src: "/assets/videos/iced-coffee-swirl.mp4",
+      id: "espresso-pour",
+      src: "/assets/videos/hero-espresso-pour.mp4",
     },
   ];
 
@@ -58,7 +58,7 @@ export default function Hero({ onOpenReservation }: HeroProps) {
             playsInline
             onEnded={handleNextVideo}
             poster="/assets/real/storefront-entry.jpg"
-            className="w-full h-full object-cover object-center filter brightness-[0.95] contrast-[1.06] saturate-[1.08]"
+            className="w-full h-full object-cover object-center filter brightness-100 contrast-[1.04] saturate-[1.08]"
           >
             <source src={heroVideos[currentVideoIndex].src} type="video/mp4" />
           </motion.video>
