@@ -58,23 +58,18 @@ export default function Hero({ onOpenReservation }: HeroProps) {
             playsInline
             onEnded={handleNextVideo}
             poster="/assets/real/storefront-entry.jpg"
-            className="w-full h-full object-cover object-right md:object-center filter brightness-[0.72] contrast-[1.08] saturate-[1.1] scale-100 sm:scale-[0.98] lg:scale-95"
+            className="w-full h-full object-cover object-center filter brightness-[0.95] contrast-[1.06] saturate-[1.08]"
           >
             <source src={heroVideos[currentVideoIndex].src} type="video/mp4" />
           </motion.video>
         </AnimatePresence>
 
-        {/* Soft Warm Roasted Coffee Gradient Overlay so Left-Side Text & Logo have crisp readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#190F09]/95 via-[#251710]/75 to-[#190F09]/25 pointer-events-none" />
+        {/* Clean Left-Side Readability Scrim (keeps the rest of the video crystal clear) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#140B06]/85 via-[#140B06]/40 to-transparent pointer-events-none" />
 
-        {/* Vertical vignettes top and bottom with warm tone */}
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#190F09] via-[#190F09]/60 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#190F09] via-[#190F09]/70 to-transparent pointer-events-none" />
-
-        {/* Ambient vibrant dual-color glowing orbs */}
-        <div className="absolute top-1/3 left-10 w-[600px] h-[500px] bg-gradient-to-tr from-[#FFA827]/35 to-[#FFD580]/25 rounded-full blur-[140px] pointer-events-none animate-glow-pulse" />
-        <div className="absolute bottom-1/4 right-12 w-[500px] h-[500px] bg-gradient-to-bl from-[#8B5E33]/40 to-[#D46B28]/30 rounded-full blur-[140px] pointer-events-none animate-float" />
-        <div className="absolute top-12 right-1/4 w-[350px] h-[350px] bg-gradient-to-r from-[#D49B55]/30 to-[#FFA827]/20 rounded-full blur-[120px] pointer-events-none animate-float-delayed" />
+        {/* Subtle Top & Bottom Edge Vignettes */}
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#140B06]/70 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#140B06] via-[#140B06]/45 to-transparent pointer-events-none" />
       </div>
 
       {/* Hero Content Layer */}
