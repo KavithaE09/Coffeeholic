@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Play, Pause, Maximize2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 
 interface VideoClip {
   id: string;
@@ -83,11 +84,12 @@ export default function CinematicReel() {
 
   return (
     <section id="motion" className="relative pt-10 pb-20 sm:pt-14 sm:pb-24 bg-gradient-to-br from-[#FFFBF5] via-[#F5EAD9] to-[#EBD5BC] text-[#241711] overflow-hidden">
+      <CafeDoodlesBg variant="motion" />
       {/* Background ambient dual-color glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[750px] h-[500px] bg-gradient-to-tr from-[#FFA827]/25 to-[#FFD580]/15 rounded-full blur-[160px] pointer-events-none animate-glow-pulse" />
       <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-gradient-to-bl from-[#8B5E33]/25 to-[#D46B28]/20 rounded-full blur-[140px] pointer-events-none animate-float" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-6">
           <div>

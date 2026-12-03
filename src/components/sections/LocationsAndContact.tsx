@@ -5,6 +5,7 @@ import { locationsData } from "@/data/locationsData";
 import { MapPin, Clock, Phone, Mail, ExternalLink, Calendar } from "lucide-react";
 import { InstagramIcon } from "@/components/common/BrandIcons";
 import { useLanguage } from "@/context/LanguageContext";
+import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 
 interface LocationsAndContactProps {
   onOpenReservation: () => void;
@@ -16,6 +17,7 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
 
   return (
     <section id="locations" className="relative pt-10 pb-20 sm:pt-14 sm:pb-24 bg-gradient-to-br from-[#FFFBF5] via-[#F5EAD9] to-[#EBD5BC] text-[#241711] overflow-hidden">
+      <CafeDoodlesBg variant="locations" />
       {/* Background dual glow effects */}
       <div className="absolute top-1/3 left-10 w-[600px] h-[600px] bg-gradient-to-tr from-[#FFA827]/25 to-[#FFD580]/15 rounded-full blur-[150px] pointer-events-none animate-glow-pulse" />
       <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-gradient-to-bl from-[#8B5E33]/25 to-[#D46B28]/20 rounded-full blur-[140px] pointer-events-none animate-float" />

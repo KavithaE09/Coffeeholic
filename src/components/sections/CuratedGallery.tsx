@@ -7,6 +7,7 @@ import { galleryItems } from "@/data/galleryData";
 import { GalleryItem } from "@/types";
 import { Maximize2, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 
 export default function CuratedGallery() {
   const { t } = useLanguage();
@@ -14,6 +15,7 @@ export default function CuratedGallery() {
 
   return (
     <section id="gallery" className="relative pt-10 pb-20 sm:pt-14 sm:pb-24 bg-gradient-to-br from-[#FFFBF5] via-[#F5EAD9] to-[#EBD5BC] text-[#241711] overflow-hidden">
+      <CafeDoodlesBg variant="gallery" />
       {/* Dynamic Dual-Color Glowing Orbs */}
       <div className="absolute top-1/4 left-10 w-[600px] h-[600px] bg-gradient-to-tr from-[#FFA827]/25 to-[#FFD580]/15 rounded-full blur-[140px] pointer-events-none animate-glow-pulse" />
       <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-gradient-to-bl from-[#8B5E33]/25 to-[#D46B28]/20 rounded-full blur-[140px] pointer-events-none animate-float" />

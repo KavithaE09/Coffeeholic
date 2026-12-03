@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sun, Moon, Disc3, Coffee, GlassWater, Sparkles, Sliders } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 
 interface AtelierExperienceProps {
   onOpenReservation?: () => void;
@@ -90,6 +91,7 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
 
   return (
     <section id="experience" className="relative pt-10 pb-20 sm:pt-14 sm:pb-24 bg-gradient-to-br from-[#FFFBF5] via-[#F5EAD9] to-[#EBD5BC] text-[#241711] overflow-hidden">
+      <CafeDoodlesBg variant="experience" />
       {/* Decorative dynamic ambient glow with intense dual-color pulse */}
       <div
         className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[550px] rounded-full blur-[160px] pointer-events-none transition-colors duration-700 animate-glow-pulse ${

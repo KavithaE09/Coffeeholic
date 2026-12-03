@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { menuItems } from "@/data/menuData";
 import { MenuItem } from "@/types";
 import { useLanguage } from "@/context/LanguageContext";
+import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 
 export default function Collection() {
   const { t, language } = useLanguage();
@@ -59,6 +60,7 @@ export default function Collection() {
 
   return (
     <section id="collection" className="relative pt-10 pb-20 sm:pt-14 sm:pb-24 bg-gradient-to-br from-[#FFFBF5] via-[#F5EAD9] to-[#EBD5BC] text-[#241711] overflow-hidden">
+      <CafeDoodlesBg variant="collection" />
       {/* Dynamic Dual-Color Glowing Orbs */}
       <div className="absolute top-1/4 right-0 w-[650px] h-[650px] bg-gradient-to-tr from-[#FFA827]/25 to-[#FFD580]/15 rounded-full blur-[150px] pointer-events-none animate-glow-pulse" />
       <div className="absolute bottom-10 left-0 w-[550px] h-[550px] bg-gradient-to-br from-[#8B5E33]/25 to-[#D46B28]/20 rounded-full blur-[150px] pointer-events-none animate-float" />
