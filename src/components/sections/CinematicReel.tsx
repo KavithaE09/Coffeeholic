@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Play, Pause, Volume2, VolumeX, Maximize2 } from "lucide-react";
+import { Play, Pause, Maximize2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface VideoClip {
@@ -54,7 +54,6 @@ export default function CinematicReel() {
 
   const [activeClip, setActiveClip] = useState<VideoClip>(clips[0]);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -73,12 +72,6 @@ export default function CinematicReel() {
       videoRef.current.play();
       setIsPlaying(true);
     }
-  };
-
-  const toggleMute = () => {
-    if (!videoRef.current) return;
-    videoRef.current.muted = !isMuted;
-    setIsMuted(!isMuted);
   };
 
   const handleFullscreen = () => {
@@ -115,7 +108,7 @@ export default function CinematicReel() {
               src={activeClip.src}
               autoPlay
               loop
-              muted={isMuted}
+              muted
               playsInline
               className="w-full h-full object-cover filter contrast-[1.08] brightness-[0.95]"
             />
@@ -143,13 +136,6 @@ export default function CinematicReel() {
                   aria-label={isPlaying ? "Pause Video" : "Play Video"}
                 >
                   {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
-                </button>
-                <button
-                  onClick={toggleMute}
-                  className="w-11 h-11 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-[#FDF9F3] hover:bg-[#8B5E33] hover:text-[#FFF9F2] transition-all"
-                  aria-label={isMuted ? "Unmute Video" : "Mute Video"}
-                >
-                  {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
                 </button>
                 <button
                   onClick={handleFullscreen}
