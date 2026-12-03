@@ -101,9 +101,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Visit & Hours Luxury Card (4 cols) */}
-          <div className="md:col-span-4 rounded-2xl bg-white/[0.03] border border-[#D49B55]/25 p-5 sm:p-6 space-y-4 backdrop-blur-sm shadow-[0_12px_36px_rgba(0,0,0,0.35)]">
-            <div className="flex items-center justify-between gap-2">
+          {/* Column 3: Visit & Hours (4 cols) */}
+          <div className="md:col-span-4 space-y-4">
+            <div className="flex items-center gap-3">
               <h4 className="text-[11px] uppercase font-mono tracking-[0.22em] text-[#FFA827]">
                 {t("footer.visit", "Visit & Hours")}
               </h4>
