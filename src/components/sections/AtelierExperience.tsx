@@ -89,7 +89,7 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
   const current = moodData[activeMood];
 
   return (
-    <section id="experience" className="relative py-28 sm:py-36 bg-gradient-to-br from-[#FFFBF5] via-[#F5EAD9] to-[#EBD5BC] text-[#241711] overflow-hidden">
+    <section id="experience" className="relative pt-10 pb-20 sm:pt-14 sm:pb-24 bg-gradient-to-br from-[#FFFBF5] via-[#F5EAD9] to-[#EBD5BC] text-[#241711] overflow-hidden">
       {/* Decorative dynamic ambient glow with intense dual-color pulse */}
       <div
         className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[550px] rounded-full blur-[160px] pointer-events-none transition-colors duration-700 animate-glow-pulse ${
@@ -100,7 +100,7 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Editorial Section Intro */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-6">
           <div>
             
             <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#241711]">
