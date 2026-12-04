@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Play, Star, Coffee, Clock, Sparkles } from "lucide-react";
+import { Play, Star } from "lucide-react";
 import MagneticButton from "@/components/common/MagneticButton";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -61,45 +61,6 @@ const HERO_VIDEOS: HeroVideo[] = [
     objectPos: "center center",
   },
 ];
-
-function CountUpNumber({
-  end,
-  decimals = 0,
-  suffix = "",
-}: {
-  end: number;
-  decimals?: number;
-  suffix?: string;
-}) {
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setVal(end);
-      return;
-    }
-    const duration = 1200;
-    const start = performance.now();
-    let raf: number;
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setVal(end * eased);
-      if (progress < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [end]);
-
-  return (
-    <span>
-      {val.toFixed(decimals)}
-      {suffix}
-    </span>
-  );
-}
 
 export default function Hero({ onOpenReservation }: HeroProps) {
   const { t } = useLanguage();
@@ -363,75 +324,6 @@ export default function Hero({ onOpenReservation }: HeroProps) {
             </motion.div>
           </div>
         </div>
-
-        {/* BOTTOM ROASTED BEAN BROWN STATS BAR (40px below blob, zero overlap) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          style={{
-            background: "linear-gradient(135deg, #2B1B12 0%, #4A2E1C 55%, #6B4226 100%)",
-          }}
-          className="mt-10 lg:mt-10 relative z-30 rounded-[28px] text-[#FFF4E3] px-6 py-6 sm:px-10 sm:py-7 shadow-[0_24px_50px_-12px_rgba(43,27,18,0.38)] border border-white/10"
-        >
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
-            <div className="flex items-center gap-3.5 pt-2 lg:pt-0">
-              <div className="w-10 h-10 rounded-xl bg-white/[0.08] flex items-center justify-center text-[#FFC629] shrink-0">
-                <Star className="w-5 h-5 fill-[#FFC629]" />
-              </div>
-              <div>
-                <p className="font-serif text-2xl sm:text-3xl font-semibold leading-none text-[#FFF4E3]">
-                  <CountUpNumber end={5.0} decimals={1} />
-                </p>
-                <p className="text-xs text-[#FFF4E3]/80 mt-1">
-                  {t("stats.google_rating", "Google Verified Rating")}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3.5 pt-2 lg:pt-0 lg:pl-8">
-              <div className="w-10 h-10 rounded-xl bg-white/[0.08] flex items-center justify-center text-[#FFC629] shrink-0">
-                <Coffee className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="font-serif text-2xl sm:text-3xl font-semibold leading-none text-[#FFF4E3]">
-                  <CountUpNumber end={34} suffix="+" />
-                </p>
-                <p className="text-xs text-[#FFF4E3]/80 mt-1">
-                  {t("stats.signature_drinks", "Signature Beverages")}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3.5 pt-4 lg:pt-0 lg:pl-8">
-              <div className="w-10 h-10 rounded-xl bg-white/[0.08] flex items-center justify-center text-[#FFC629] shrink-0">
-                <Clock className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="font-serif text-xl sm:text-2xl font-semibold leading-none text-[#FFF4E3]">
-                  08:00–20:00
-                </p>
-                <p className="text-xs text-[#FFF4E3]/80 mt-1">
-                  {t("stats.open_daily", "Open Daily • Pattaya")}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3.5 pt-4 lg:pt-0 lg:pl-8">
-              <div className="w-10 h-10 rounded-xl bg-white/[0.08] flex items-center justify-center text-[#FFC629] shrink-0">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="font-serif text-2xl sm:text-3xl font-semibold leading-none text-[#FFF4E3]">
-                  {t("stats.cozy", "Cozy")}
-                </p>
-                <p className="text-xs text-[#FFF4E3]/80 mt-1">
-                  {t("stats.atmosphere", "Omakase & Night Salon")}
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
