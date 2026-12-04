@@ -59,17 +59,19 @@ export default function Collection() {
   };
 
   return (
-    <section id="collection" className="relative pt-10 pb-20 sm:pt-14 sm:pb-24 bg-gradient-to-br from-[#FFFBF5] via-[#F5EAD9] to-[#EBD5BC] text-[#241711] overflow-hidden">
+    <section
+      id="collection"
+      className="relative py-16 sm:py-24 bg-[#FBF3E7] bg-paper-grain text-[#2B1B12] overflow-hidden"
+    >
       <CafeDoodlesBg variant="collection" />
-      {/* Dynamic Dual-Color Glowing Orbs */}
-      <div className="absolute top-1/4 right-0 w-[650px] h-[650px] bg-gradient-to-tr from-[#FFA827]/25 to-[#FFD580]/15 rounded-full blur-[150px] pointer-events-none animate-glow-pulse" />
-      <div className="absolute bottom-10 left-0 w-[550px] h-[550px] bg-gradient-to-br from-[#8B5E33]/25 to-[#D46B28]/20 rounded-full blur-[150px] pointer-events-none animate-float" />
-      <div className="absolute top-1/2 left-1/3 w-[400px] h-[400px] bg-[#FFA827]/15 rounded-full blur-[130px] pointer-events-none animate-float-delayed" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#241711]">
+            <span className="inline-block text-[11px] font-mono uppercase tracking-[0.2em] text-[#B8743A] font-semibold mb-2">
+              {t("collection.eyebrow", "Curated Menu")}
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#2B1B12]">
               {t("collection.title", "Single-Origin Brews & Crafted Beverages")}
             </h2>
           </div>
@@ -84,8 +86,8 @@ export default function Collection() {
                 }}
                 className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                   activeCategory === cat.id
-                    ? "bg-gradient-to-r from-[#8B5E33] via-[#D49B55] to-[#8B5E33] text-[#FFF9F2] font-semibold shadow-[0_4px_20px_rgba(139,94,51,0.4)] border border-[#F5C842]/50 scale-105"
-                    : "bg-white/80 text-[#5A453A] border border-[#D5C2B0] hover:border-[#8B5E33] hover:text-[#2C1F18]"
+                    ? "bg-[#B8743A] text-white font-semibold shadow-[0_6px_18px_rgba(184,116,58,0.28)]"
+                    : "bg-[#FFFDF9] text-[#644C3D] border border-[#E9D8C0] hover:border-[#B8743A] hover:text-[#2B1B12]"
                 }`}
               >
                 {cat.label}
@@ -93,69 +95,80 @@ export default function Collection() {
             ))}
           </div>
         </div>
-        {/* Product Cards Grid with 3D Tilt and Luxury Card Elevation */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
+
+        {/* Pinterest-Style Rounded Card Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           <AnimatePresence>
             {displayedItems.map((item) => (
               <motion.div
-                key={item.id}
                 layout
-                initial={{ opacity: 0, y: 30, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.45 }}
-                whileHover={{ y: -6 }}
+                key={item.id}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35 }}
                 onClick={() => setSelectedProduct(item)}
-                className="card-3d dual-glow-card group relative rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between"
+                className="pinterest-card group relative overflow-hidden cursor-pointer flex flex-col justify-between"
               >
                 {/* Product Image Container */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF5EE]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E9D8C0]/40">
                   <Image
                     src={item.image}
                     alt={item.name}
                     fill
-                    className="object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60" />
                 </div>
 
                 {/* Product Info */}
-                <div className="p-6 flex flex-col flex-grow justify-between bg-white">
+                <div className="p-6 flex flex-col flex-grow justify-between">
                   <div>
                     <div className="flex items-baseline justify-between gap-2 mb-1.5">
-                      <h3 className="font-serif text-xl sm:text-2xl text-[#2C1F18] group-hover:text-[#8B5E33] transition-colors leading-snug">
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#2B1B12] group-hover:text-[#B8743A] transition-colors leading-snug">
                         {getItemName(item)}
                       </h3>
                       <div className="text-right shrink-0">
                         {item.priceHotTHB && item.priceIcedTHB ? (
-                          <div className="text-xs sm:text-sm font-mono text-[#8B5E33] font-semibold whitespace-nowrap">
-                            <span className="text-[#6D5345] text-[10px]">{t("common.hot", "HOT")} </span>฿{item.priceHotTHB}
-                            <span className="text-[#C4A77D] mx-1">/</span>
-                            <span className="text-[#6D5345] text-[10px]">{t("common.iced", "ICED")} </span>฿{item.priceIcedTHB}
+                          <div className="text-xs sm:text-sm font-mono text-[#B8743A] font-semibold whitespace-nowrap">
+                            <span className="text-[#644C3D] text-[10px]">{t("common.hot", "HOT")} </span>฿{item.priceHotTHB}
+                            <span className="text-[#E9D8C0] mx-1">/</span>
+                            <span className="text-[#644C3D] text-[10px]">{t("common.iced", "ICED")} </span>฿{item.priceIcedTHB}
                           </div>
                         ) : (
-                          <span className="font-mono text-base font-semibold text-[#8B5E33]">
+                          <span className="font-mono text-base font-semibold text-[#B8743A]">
                             ฿{item.priceTHB}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <p className="text-xs font-mono text-[#8B5E33] tracking-wider mb-2">
+                    <p className="text-xs font-mono text-[#B8743A] tracking-wider mb-2">
                       {item.origin}
+                    </p>
+
+                    <p className="text-xs sm:text-sm text-[#644C3D] line-clamp-2 leading-relaxed mb-4">
+                      {item.description}
                     </p>
                   </div>
 
-                  {/* Clean Card Footer with Details Action */}
-                  <div className="pt-3 border-t border-[#E2D5C8] flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-[#6D5345] tracking-wider">
-                      {getServingTemp(item.servingTemp)}
+                  <div className="pt-3 border-t border-[#E9D8C0]/80 flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-[#644C3D]">
+                      {item.servingTemp === "Both"
+                        ? t("collection.hot_iced", "Hot & Iced")
+                        : item.servingTemp === "Hot"
+                        ? t("collection.hot_only", "Hot Only")
+                        : item.servingTemp === "Iced"
+                        ? t("collection.iced_only", "Iced Only")
+                        : item.servingTemp === "Frappe"
+                        ? t("collection.frappe_blended", "Frappe Blended")
+                        : item.servingTemp === "Sparkling"
+                        ? t("collection.sparkling_soda", "Sparkling Soda")
+                        : item.servingTemp}
                     </span>
-                    <span className="text-[11px] text-[#8B5E33] font-mono uppercase tracking-wider group-hover:translate-x-1.5 transition-transform font-semibold flex items-center gap-1">
-                      {t("common.details", "Details")} <span>&rarr;</span>
+
+                    <span className="text-xs font-mono uppercase tracking-wider text-[#B8743A] group-hover:translate-x-1 transition-transform font-semibold">
+                      {t("collection.details", "Details")} &rarr;
                     </span>
                   </div>
                 </div>
@@ -164,33 +177,27 @@ export default function Collection() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Explore All / Show Less Button with Metallic Gold Gradient */}
+        {/* Explore Full Menu / Show Less Button */}
         {hasMore && (
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-14 sm:mt-16 flex flex-col items-center justify-center gap-2.5"
-          >
-            <motion.button
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.96 }}
+          <div className="mt-12 flex justify-center">
+            <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="btn-dual-glow group px-9 py-4 rounded-full text-[#FFF9F2] text-xs font-mono uppercase tracking-[0.2em] font-semibold border border-[#F5C842]/60 flex items-center gap-3 cursor-pointer"
+              className="px-8 py-3.5 rounded-full bg-[#2B1B12] hover:bg-[#B8743A] text-[#FBF3E7] font-semibold text-xs uppercase tracking-[0.2em] transition-all duration-300 shadow-md flex items-center gap-3 cursor-pointer"
             >
               <span>
                 {isExpanded
                   ? t("collection.show_less", "Show Less")
                   : `${t("collection.explore_full", "Explore Full Menu")} (${filteredItems.length})`}
               </span>
-              <span className={`text-[#FFF9F2] transition-transform duration-300 font-bold ${isExpanded ? "rotate-180" : "group-hover:translate-y-1"}`}>
-                &darr;
+              <span className={`transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}>
+                ↓
               </span>
-            </motion.button>
-          </motion.div>
+            </button>
+          </div>
         )}
       </div>
 
-      {/* Product Detail Modal */}
+      {/* Compact Product Detail Modal */}
       <AnimatePresence>
         {selectedProduct && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -199,40 +206,41 @@ export default function Collection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProduct(null)}
-              className="fixed inset-0 bg-black/80 backdrop-blur-md"
+              className="fixed inset-0 bg-[#2B1B12]/70 backdrop-blur-md"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="relative w-full max-w-sm bg-[#241C17] border border-[#FFA827]/40 rounded-2xl overflow-hidden shadow-2xl z-10 text-[#FDFBF7]"
+              className="relative w-full max-w-sm bg-[#FFFDF9] border border-[#E9D8C0] rounded-[28px] overflow-hidden shadow-2xl z-10 text-[#2B1B12]"
             >
               <div className="relative aspect-[4/3] w-full">
                 <Image
                   src={selectedProduct.image}
                   alt={selectedProduct.name}
                   fill
+                  sizes="400px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#241C17] via-[#241C17]/20 to-transparent" />
                 <button
                   onClick={() => setSelectedProduct(null)}
-                  className="absolute top-3 right-3 w-7 h-7 flex items-center justify-center rounded-full bg-black/60 text-white hover:text-[#FFA827] transition-colors text-sm"
+                  className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-[#2B1B12]/75 text-white hover:bg-[#B8743A] transition-colors text-base cursor-pointer"
+                  aria-label="Close modal"
                 >
                   &times;
                 </button>
               </div>
 
-              <div className="p-4 space-y-2">
+              <div className="p-5 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-[#FFA827]">
+                    <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-[#B8743A] font-semibold">
                       {selectedProduct.origin}
                     </span>
-                    <h3 className="font-serif text-xl text-[#F4F0E8] mt-0.5 leading-tight">
+                    <h3 className="font-serif text-xl font-semibold text-[#2B1B12] mt-0.5 leading-tight">
                       {getItemName(selectedProduct)}
                     </h3>
-                    <p className="text-[10px] text-[#B69A70] font-mono mt-0.5">
+                    <p className="text-[10px] text-[#644C3D] font-mono mt-0.5">
                       {selectedProduct.servingTemp === "Both"
                         ? t("collection.hot_iced_available", "Hot & Iced Available")
                         : `${getServingTemp(selectedProduct.servingTemp)} ${t("collection.served", "Served")}`}
@@ -240,12 +248,12 @@ export default function Collection() {
                   </div>
                   <div className="text-right shrink-0">
                     {selectedProduct.priceHotTHB && selectedProduct.priceIcedTHB ? (
-                      <div className="font-mono text-sm font-bold text-[#FFA827] leading-snug">
-                        <div><span className="text-[9px] text-[#D9CBB8]/70 mr-0.5 font-normal">{t("common.hot", "HOT")}</span>฿{selectedProduct.priceHotTHB}</div>
-                        <div><span className="text-[9px] text-[#D9CBB8]/70 mr-0.5 font-normal">{t("common.iced", "ICED")}</span>฿{selectedProduct.priceIcedTHB}</div>
+                      <div className="font-mono text-sm font-bold text-[#B8743A] leading-snug">
+                        <div><span className="text-[9px] text-[#644C3D] mr-0.5 font-normal">{t("common.hot", "HOT")}</span>฿{selectedProduct.priceHotTHB}</div>
+                        <div><span className="text-[9px] text-[#644C3D] mr-0.5 font-normal">{t("common.iced", "ICED")}</span>฿{selectedProduct.priceIcedTHB}</div>
                       </div>
                     ) : (
-                      <span className="font-mono text-lg font-bold text-[#FFA827]">
+                      <span className="font-mono text-lg font-bold text-[#B8743A]">
                         ฿{selectedProduct.priceTHB}
                       </span>
                     )}
@@ -253,17 +261,17 @@ export default function Collection() {
                 </div>
 
                 {selectedProduct.description && (
-                  <p className="text-xs text-[#D9CBB8] font-light leading-relaxed line-clamp-2">
+                  <p className="text-xs text-[#644C3D] leading-relaxed line-clamp-2">
                     {selectedProduct.description}
                   </p>
                 )}
 
                 {selectedProduct.notes && selectedProduct.notes.length > 0 && (
-                  <div className="pt-2 border-t border-white/10 flex flex-wrap gap-1.5">
+                  <div className="pt-2 border-t border-[#E9D8C0] flex flex-wrap gap-1.5">
                     {selectedProduct.notes.map((note, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded-full text-[10px] font-mono tracking-wider text-[#FFA827] bg-[#FFA827]/10 border border-[#FFA827]/30"
+                        className="px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wider text-[#B8743A] bg-[#FBF3E7] border border-[#E9D8C0]"
                       >
                         {note}
                       </span>

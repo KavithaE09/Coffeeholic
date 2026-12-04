@@ -13,18 +13,15 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#160D08] via-[#21130C] to-[#0B0603] text-[#FDF9F3] pt-16 pb-10 overflow-hidden">
-      {/* Top Amber Hairline Accent */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#FFA827]/60 to-transparent" />
-
-      {/* Subtle background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[280px] bg-[#D49B55]/10 rounded-full blur-[140px] pointer-events-none" />
+    <footer className="relative bg-[#2B1B12] text-[#FBF3E7] pt-16 pb-10 overflow-hidden">
+      {/* Top Caramel Hairline Accent */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FFC629]/50 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10 items-start">
           {/* Column 1: Brand & Logo (5 cols) */}
           <div className="md:col-span-5 space-y-5">
-            <BrandLogo href="/" size="md" variant="combined" />
+            <BrandLogo href="/" size="md" variant="combined" theme="dark" />
 
             <p className="text-xs sm:text-sm text-[#E8DBCE]/80 font-light max-w-sm leading-relaxed">
               {t("footer.desc", "An architectural coffee sanctuary and twilight mixology bar founded on Japanese precision and Northern Thai single-origin terroir.")}
@@ -120,7 +117,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-[#D49B55] shrink-0" />
-                <span className="font-mono text-xs text-[#F5EAD9]">09:00 AM – 07:00 PM</span>
+                <span className="font-mono text-xs text-[#F5EAD9]">08:00 AM – 08:00 PM</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#D49B55] shrink-0" />

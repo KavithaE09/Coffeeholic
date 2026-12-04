@@ -45,9 +45,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "nav.gallery": "Gallery",
     "nav.ateliers": "Cafe & Bar",
     
-    "nav.reserve_short": "Reserve",
-    "nav.location_time": "Pattaya, Thailand (GMT+7)",
-    "nav.book_flight": "Book Table / Tasting Flight",
+
 
     // Hero
     "hero.tagline": "Specialty Coffee Sanctuary & Night Mixology",
@@ -73,7 +71,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     // Brand Story
     "story.badge": "The Philosophy",
     "story.title": "From Sacred Highlands to Pattaya Shores",
-    "story.p1": "Coffee HOLIC was conceived as an architectural oasis for the uncompromising coffee aficionado. We bridge the meditative stillness of traditional Japanese slow-bar rituals with the vibrant nocturnal energy of Pattaya.",
+    "story.p1": "CoffeeHOLIC was conceived as an architectural oasis for the uncompromising coffee aficionado. We bridge the meditative stillness of traditional Japanese slow-bar rituals with the vibrant nocturnal energy of Pattaya.",
     "story.p2": "Every bean is sourced from single-origin micro-lots nestled in Chiang Mai's mist-covered canopies and world-renowned volcanic terroirs. Hand-roasted in small batches, extracted at precise pressure profiles.",
     "story.stat1_val": "1,450m",
     "story.stat1_label": "Highland Elevation Terroir",
@@ -104,27 +102,17 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "exp.night_hours": "06:00 PM – Midnight",
     "exp.night_desc": "Warm low-frequency vinyl, bespoke cold-drip mixology, and amber luminescence where coffee transforms into intoxicating twilight elixirs.",
 
-    // Tasting Ritual
-    "ritual.badge": "The 3-Step Protocol",
-    "ritual.title": "The Sensory Tasting Ritual",
-    "ritual.step1_title": "01. The Aroma Bloom",
-    "ritual.step1_desc": "Inhale the freshly dry-ground volcanic coffee grounds in handcrafted stoneware cups to awaken the olfactory senses.",
-    "ritual.step2_title": "02. The Thermodynamic Extraction",
-    "ritual.step2_desc": "Poured at 92.5°C using mineral-calibrated water to illuminate subtle floral top-notes and bright citrus acidity.",
-    "ritual.step3_title": "03. The Palate Symphony",
-    "ritual.step3_desc": "Sip in three dynamic stages as the beverage cools, unlocking evolving notes of dark cacao, bergamot, and wildflower honey.",
-
     // Reel
    
     "reel.title": "Witness The Craft in Motion",
     
     // Gallery
     
-    "gallery.title": "Moments at Coffee HOLIC",
+    "gallery.title": "Moments at CoffeeHOLIC",
     "gallery.desc": "A visual curation of intimate spaces, architectural angles, and precision coffee moments in Pattaya.",
 
     // Locations & Contact
-    "loc.title": "Pattaya Cafe & Bar",
+    "loc.title": "CoffeeHOLIC Cafe & Bar",
     "loc.hours_label": "Opening Hours",
     "loc.hours_val": "Daily: 09:00 AM - 07:00 PM",
     "loc.address_label": "Address",
@@ -135,7 +123,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
 
     // Reservation Modal
     "modal.title": "Reserve Cafe Experience",
-    "modal.subtitle": "Secure an intimate table or private tasting ritual at Coffee HOLIC Pattaya.",
+    "modal.subtitle": "Secure an intimate table or private tasting ritual at CoffeeHOLIC Pattaya.",
     "modal.guests": "Guests",
     "modal.date": "Date",
     "modal.time": "Time",
@@ -241,11 +229,8 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.experience": "Day Sanctuary • Night Bar",
     "footer.gallery": "Visual Archive & Architecture",
     "footer.location": "Pattaya Cafe Location",
-    "footer.gazette": "The Coffee HOLIC Gazette",
-    "footer.email_placeholder": "Enter your email address",
-    "footer.join": "Join",
-    "footer.privacy": "Strictly curated correspondence. Unsubscribe at any time.",
-    "modal.heading": "Experience Coffee HOLIC",
+
+    "modal.heading": "Experience CoffeeHOLIC",
     "modal.ritual_vip": "Private Omakase Coffee Ritual (Up to 6 Guests)",
     "modal.ritual_standard": "Standard Cafe Table Reservation",
     "modal.guests_1": "1 Person",
@@ -299,7 +284,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     // Brand Story
     "story.badge": "ปรัชญาของเรา",
     "story.title": "จากยอดเขาสูงสู่ชายหาดพัทยา",
-    "story.p1": "Coffee HOLIC ก่อตั้งขึ้นเพื่อเป็นโอเอซิสสำหรับผู้หลงใหลในกาแฟอย่างแท้จริง เราผสานความสงบของพิธีชงกาแฟแบบญี่ปุ่นเข้ากับพลังยามค่ำคืนที่มีชีวิตชีวาของพัทยา",
+    "story.p1": "CoffeeHOLIC ก่อตั้งขึ้นเพื่อเป็นโอเอซิสสำหรับผู้หลงใหลในกาแฟอย่างแท้จริง เราผสานความสงบของพิธีชงกาแฟแบบญี่ปุ่นเข้ากับพลังยามค่ำคืนที่มีชีวิตชีวาของพัทยา",
     "story.p2": "เมล็ดกาแฟทุกเมล็ดคัดสรรมาจากแหล่งปลูกไมโครล็อตบนดอยสูงในเชียงใหม่และแหล่งภูเขาไฟชั้นนำของโลก คั่วด้วยมือในปริมาณน้อย และสกัดด้วยแรงดันที่แม่นยำที่สุด",
     "story.stat1_val": "1,450 ม.",
     "story.stat1_label": "ความสูงเหนือระดับน้ำทะเล",
@@ -347,7 +332,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
 
     // Gallery
     "gallery.badge": "ภาพถ่ายความประทับใจ",
-    "gallery.title": "ช่วงเวลาที่ Coffee HOLIC",
+    "gallery.title": "ช่วงเวลาที่ CoffeeHOLIC",
     "gallery.desc": "รวบรวมมุมมองสถาปัตยกรรม บรรยากาศ และพิธีกรรมกาแฟในพัทยา",
 
     // Locations & Contact
@@ -363,7 +348,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
 
     // Reservation Modal
     "modal.title": "จองโต๊ะ / สัมผัสประสบการณ์กาแฟ",
-    "modal.subtitle": "สำรองที่นั่งสำหรับมื้อพิเศษหรือการทดลองชิมกาแฟที่ Coffee HOLIC พัทยา",
+    "modal.subtitle": "สำรองที่นั่งสำหรับมื้อพิเศษหรือการทดลองชิมกาแฟที่ CoffeeHOLIC พัทยา",
     "modal.guests": "จำนวนแขก",
     "modal.date": "วันที่",
     "modal.time": "เวลา",
@@ -468,11 +453,11 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.experience": "สวรรค์กลางวัน • บาร์กลางคืน",
     "footer.gallery": "ภาพถ่ายและสถาปัตยกรรม",
     "footer.location": "ที่ตั้งร้านในพัทยา",
-    "footer.gazette": "จดหมายข่าว Coffee HOLIC",
+    "footer.gazette": "จดหมายข่าว CoffeeHOLIC",
     "footer.email_placeholder": "กรอกอีเมลของคุณ",
     "footer.join": "สมัครรับข่าวสาร",
     "footer.privacy": "ส่งเฉพาะข่าวสารสำคัญ สามารถยกเลิกการรับได้ทุกเมื่อ",
-    "modal.heading": "สัมผัสประสบการณ์ที่ Coffee HOLIC",
+    "modal.heading": "สัมผัสประสบการณ์ที่ CoffeeHOLIC",
     "modal.ritual_vip": "โอมากาเสะกาแฟแบบส่วนตัว (สูงสุด 6 ท่าน)",
     "modal.ritual_standard": "จองโต๊ะคาเฟ่ทั่วไป",
     "modal.guests_1": "1 ท่าน",
@@ -526,7 +511,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     // Brand Story
     "story.badge": "Наша философия",
     "story.title": "От священных высокогорий к берегам Паттайи",
-    "story.p1": "Coffee HOLIC создавался как архитектурный оазис для бескомпромиссных ценителей кофе. Мы соединяем медитативное спокойствие японского слоу-бара с яркой ночной энергией Паттайи.",
+    "story.p1": "CoffeeHOLIC создавался как архитектурный оазис для бескомпромиссных ценителей кофе. Мы соединяем медитативное спокойствие японского слоу-бара с яркой ночной энергией Паттайи.",
     "story.p2": "Каждое зерно отобрано из микролотов на туманных высотах Чиангмая и знаменитых вулканических терруаров. Обжарка малыми партиями вручную, экстракция под выверенным давлением.",
     "story.stat1_val": "1 450 м",
     "story.stat1_label": "Высокогорный терруар",
@@ -574,7 +559,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
 
     // Gallery
     "gallery.badge": "Визуальный архив",
-    "gallery.title": "Атмосфера Coffee HOLIC",
+    "gallery.title": "Атмосфера CoffeeHOLIC",
     "gallery.desc": "Архитектурные линии, игра света и искусство приготовления спешелти кофе в Паттайе.",
 
     // Locations & Contact
@@ -590,7 +575,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
 
     // Reservation Modal
     "modal.title": "Бронирование столика / Дегустация",
-    "modal.subtitle": "Зарезервируйте столик или индивидуальный кофейный сет в Coffee HOLIC Паттайя.",
+    "modal.subtitle": "Зарезервируйте столик или индивидуальный кофейный сет в CoffeeHOLIC Паттайя.",
     "modal.guests": "Гости",
     "modal.date": "Дата",
     "modal.time": "Время",
@@ -695,11 +680,11 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.experience": "Дневное кафе • Вечерний бар",
     "footer.gallery": "Визуальный архив и интерьер",
     "footer.location": "Локация в Паттайе",
-    "footer.gazette": "Вестник Coffee HOLIC",
+    "footer.gazette": "Вестник CoffeeHOLIC",
     "footer.email_placeholder": "Введите ваш email",
     "footer.join": "Подписаться",
     "footer.privacy": "Только важные новости. Отписка в любой момент.",
-    "modal.heading": "Посетите Coffee HOLIC",
+    "modal.heading": "Посетите CoffeeHOLIC",
     "modal.ritual_vip": "Приватный кофейный омакасе ритуал (до 6 гостей)",
     "modal.ritual_standard": "Стандартная бронь столика",
     "modal.guests_1": "1 человек",
@@ -753,7 +738,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     // Brand Story
     "story.badge": "品牌哲学",
     "story.title": "从高山秘境到芭堤雅海岸",
-    "story.p1": "Coffee HOLIC 为极致的咖啡爱好者打造专属的建筑美学绿洲。我们将日式手冲的沉静仪式感与芭堤雅绚丽的夜色生机完美融合。",
+    "story.p1": "CoffeeHOLIC 为极致的咖啡爱好者打造专属的建筑美学绿洲。我们将日式手冲的沉静仪式感与芭堤雅绚丽的夜色生机完美融合。",
     "story.p2": "每粒咖啡豆均选自清迈云雾环绕的高原微批次与全球著名火山风土庄园。小批量手工烘焙，在精准温控与压力下完美萃取。",
     "story.stat1_val": "1,450米",
     "story.stat1_label": "高海拔种植风土",
@@ -801,7 +786,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
 
     // Gallery
     "gallery.badge": "视觉画廊",
-    "gallery.title": "Coffee HOLIC 瞬间",
+    "gallery.title": "CoffeeHOLIC 瞬间",
     "gallery.desc": "记录芭堤雅咖啡馆的建筑光影、私密空间与咖啡仪式美学。",
 
     // Locations & Contact
@@ -817,7 +802,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
 
     // Reservation Modal
     "modal.title": "预订咖啡体验",
-    "modal.subtitle": "在 Coffee HOLIC 芭堤雅预订专属座位或私人品鉴仪式。",
+    "modal.subtitle": "在 CoffeeHOLIC 芭堤雅预订专属座位或私人品鉴仪式。",
     "modal.guests": "人数",
     "modal.date": "日期",
     "modal.time": "时间",
@@ -922,11 +907,11 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.experience": "白昼绿洲 • 夜幕吧台",
     "footer.gallery": "视觉画廊与空间美学",
     "footer.location": "芭堤雅门店地址",
-    "footer.gazette": "Coffee HOLIC 订阅简报",
+    "footer.gazette": "CoffeeHOLIC 订阅简报",
     "footer.email_placeholder": "输入您的电子邮箱",
     "footer.join": "立即订阅",
     "footer.privacy": "仅发送精选资讯，可随时退订。",
-    "modal.heading": "亲临体验 Coffee HOLIC",
+    "modal.heading": "亲临体验 CoffeeHOLIC",
     "modal.ritual_vip": "私人咖啡 Omakase 仪式（最多6位）",
     "modal.ritual_standard": "标准咖啡厅座位预订",
     "modal.guests_1": "1 位",

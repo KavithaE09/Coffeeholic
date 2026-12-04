@@ -25,6 +25,7 @@
 *.pem
 /Recording*.mp4
 /*.mp4
+/backups/
 
 # debug
 npm-debug.log*

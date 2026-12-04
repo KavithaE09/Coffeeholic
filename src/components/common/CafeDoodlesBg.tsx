@@ -10,9 +10,9 @@ export default function CafeDoodlesBg({ variant = "story" }: CafeDoodlesBgProps)
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0" aria-hidden="true">
       {/* Crisp Editorial Top Divider Line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C4A77D]/45 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#B8743A]/25 to-transparent" />
 
-      {/* Clean Architectural Sweeping Curve + Fine Accent Line (No Clutter) */}
+      {/* Clean Architectural Sweeping Curve + Fine Accent Line */}
       {isRight ? (
         <svg
           viewBox="0 0 1440 900"
@@ -20,16 +20,16 @@ export default function CafeDoodlesBg({ variant = "story" }: CafeDoodlesBgProps)
           className="absolute inset-0 w-full h-full"
         >
           <path
-            d="M920,0 L1440,0 L1440,900 L680,900 C800,680 730,430 850,210 C895,125 905,55 920,0 Z"
-            fill="#EAD9C3"
-            opacity="0.45"
+            d="M940,0 L1440,0 L1440,900 L700,900 C815,680 745,430 865,210 C910,125 925,55 940,0 Z"
+            fill="#E9D8C0"
+            opacity="0.42"
           />
           <path
-            d="M920,0 C905,55 895,125 850,210 C730,430 800,680 680,900"
+            d="M940,0 C925,55 910,125 865,210 C745,430 815,680 700,900"
             fill="none"
-            stroke="#C4A77D"
-            strokeWidth="1.25"
-            opacity="0.45"
+            stroke="#B8743A"
+            strokeWidth="1"
+            opacity="0.25"
           />
         </svg>
       ) : (
@@ -39,16 +39,16 @@ export default function CafeDoodlesBg({ variant = "story" }: CafeDoodlesBgProps)
           className="absolute inset-0 w-full h-full"
         >
           <path
-            d="M0,0 L520,0 C535,55 545,125 590,210 C710,430 640,680 760,900 L0,900 Z"
-            fill="#EAD9C3"
-            opacity="0.45"
+            d="M0,0 L500,0 C515,55 530,125 575,210 C695,430 625,680 740,900 L0,900 Z"
+            fill="#E9D8C0"
+            opacity="0.42"
           />
           <path
-            d="M520,0 C535,55 545,125 590,210 C710,430 640,680 760,900"
+            d="M500,0 C515,55 530,125 575,210 C695,430 625,680 740,900"
             fill="none"
-            stroke="#C4A77D"
-            strokeWidth="1.25"
-            opacity="0.45"
+            stroke="#B8743A"
+            strokeWidth="1"
+            opacity="0.25"
           />
         </svg>
       )}

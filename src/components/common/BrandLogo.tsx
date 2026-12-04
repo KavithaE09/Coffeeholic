@@ -8,6 +8,7 @@ interface BrandLogoProps {
   className?: string;
   size?: "sm" | "md" | "lg" | "xl";
   variant?: "cutout" | "combined" | "badge";
+  theme?: "light" | "dark";
   showTagline?: boolean;
   priority?: boolean;
   href?: string;
@@ -17,6 +18,7 @@ export default function BrandLogo({
   className = "",
   size = "md",
   variant = "combined",
+  theme = "light",
   showTagline = true,
   priority = false,
   href,
@@ -41,7 +43,7 @@ export default function BrandLogo({
       >
         <Image
           src="/assets/logo/coffeeholic-cutout.webp"
-          alt="Coffee HOLIC Cafe & Bar Pattaya"
+          alt="CoffeeHOLIC Cafe & Bar Pattaya"
           fill
           priority={priority}
           sizes="(max-width: 640px) 180px, 260px"
@@ -51,23 +53,38 @@ export default function BrandLogo({
 
       {/* Editorial Typographic Companion for "combined" variant */}
       {variant === "combined" && (
-        <div className="hidden sm:flex flex-col justify-center border-l border-[#FFA827]/30 pl-3">
+        <div
+          className={`hidden sm:flex flex-col justify-center border-l pl-3 ${
+            theme === "light" ? "border-[#B8743A]/35" : "border-[#FFC629]/30"
+          }`}
+        >
           <div className="flex items-center gap-1.5">
             <span
-              className={`font-serif tracking-wider font-semibold text-[#F4F0E8] leading-tight ${dim.text}`}
+              className={`font-serif tracking-wider font-semibold leading-tight ${dim.text} ${
+                theme === "light" ? "text-[#2B1B12]" : "text-[#FBF3E7]"
+              }`}
             >
-              COFFEE <span className="text-[#FFA827] italic font-medium">HOLIC</span>
+              COFFEE{" "}
+              <span
+                className={`italic font-medium ${
+                  theme === "light" ? "text-[#B8743A]" : "text-[#FFC629]"
+                }`}
+              >
+                HOLIC
+              </span>
             </span>
           </div>
 
           {showTagline && (
             <div className="flex items-center gap-1.5 mt-0.5">
               <span
-                className={`font-mono uppercase tracking-[0.25em] text-[#D9CBB8]/75 font-light ${dim.subText}`}
+                className={`font-mono uppercase tracking-[0.22em] font-medium ${dim.subText} ${
+                  theme === "light" ? "text-[#644C3D]" : "text-[#E9D8C0]/80"
+                }`}
               >
                 Cafe & Bar • Pattaya
               </span>
-              <span className="w-1 h-1 rounded-full bg-[#FFA827] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFC629] animate-pulse" />
             </div>
           )}
         </div>

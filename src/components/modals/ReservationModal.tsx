@@ -90,7 +90,7 @@ export default function ReservationModal({
                     <Sparkles className="w-3.5 h-3.5" /> {t("modal.title", "Table & Tasting Reservation")}
                   </div>
                   <h3 className="font-serif text-2xl sm:text-3xl text-[#FDFBF7] tracking-tight">
-                    {t("modal.heading", "Experience Coffee HOLIC")}
+                    {t("modal.heading", "Experience CoffeeHOLIC")}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#D9CBB8]/75 mt-1 font-light">
                     {t("modal.subtitle", "your seat at our slow extraction bar or evening coffee lounge in Pattaya.")}

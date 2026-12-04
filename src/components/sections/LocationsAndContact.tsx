@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { locationsData } from "@/data/locationsData";
-import { MapPin, Clock, Phone, Mail, ExternalLink, Calendar } from "lucide-react";
+import { MapPin, Clock, Phone, Mail, ExternalLink } from "lucide-react";
 import { InstagramIcon } from "@/components/common/BrandIcons";
 import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
@@ -16,11 +16,8 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
   const location = locationsData[0];
 
   return (
-    <section id="locations" className="relative pt-10 pb-20 sm:pt-14 sm:pb-24 bg-gradient-to-br from-[#FFFBF5] via-[#F5EAD9] to-[#EBD5BC] text-[#241711] overflow-hidden">
+    <section id="locations" className="relative py-16 sm:py-24 bg-[#FBF3E7] bg-paper-grain text-[#2B1B12] overflow-hidden">
       <CafeDoodlesBg variant="locations" />
-      {/* Background dual glow effects */}
-      <div className="absolute top-1/3 left-10 w-[600px] h-[600px] bg-gradient-to-tr from-[#FFA827]/25 to-[#FFD580]/15 rounded-full blur-[150px] pointer-events-none animate-glow-pulse" />
-      <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-gradient-to-bl from-[#8B5E33]/25 to-[#D46B28]/20 rounded-full blur-[140px] pointer-events-none animate-float" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
@@ -28,25 +25,24 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-8 sm:mb-10"
+          transition={{ duration: 0.6 }}
+          className="mb-10"
         >
-        
-          <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#241711]">
+          <span className="inline-block text-[11px] font-mono uppercase tracking-[0.2em] text-[#B8743A] font-semibold mb-2">
+            {t("loc.subheading", "Jomtien, Pattaya — Thailand")}
+          </span>
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#2B1B12]">
             {t("loc.title", "Visit Our Cafe.")}
           </h2>
-          <p className="text-sm text-[#8B5E33] font-mono uppercase tracking-widest mt-3 font-semibold">
-            {t("loc.subheading", "Jomtien, Pattaya — Thailand")}
-          </p>
         </motion.div>
 
-        {/* Single Location Card with Cream / White Warm Alabaster Palette */}
+        {/* Single Location Card */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 dual-glow-card rounded-3xl p-6 sm:p-10 relative overflow-hidden"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pinterest-card rounded-[28px] p-6 sm:p-10 relative overflow-hidden"
         >
           {/* Top Amber Light Bar */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#8B5E33] to-transparent opacity-80" />
@@ -121,11 +117,17 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
                 href={location.directGoogleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 rounded-full bg-[#8B5E33] text-[#FFF9F2] font-medium text-xs uppercase tracking-widest hover:bg-[#724B27] transition-all flex items-center justify-center gap-2 shadow-md"
+                className="px-6 py-3 rounded-full bg-[#B8743A] hover:bg-[#9B5D28] text-white font-semibold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-md"
               >
-                <MapPin className="w-3.5 h-3.5 text-[#FFF9F2]" />
+                <MapPin className="w-3.5 h-3.5 text-white" />
                 {t("loc.directions", "Open in Google Maps")}
               </a>
+              <button
+                onClick={onOpenReservation}
+                className="px-6 py-3 rounded-full border border-[#2B1B12]/25 hover:border-[#B8743A] text-[#2B1B12] hover:text-[#B8743A] font-medium text-xs uppercase tracking-widest transition-all cursor-pointer"
+              >
+                {t("nav.book_table", "Book a Table")}
+              </button>
             </div>
           </div>
 

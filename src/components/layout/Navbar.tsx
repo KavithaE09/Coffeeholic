@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sparkles, ChevronRight, Check } from "lucide-react";
+import { Menu, X, ChevronRight, Check } from "lucide-react";
 import MagneticButton from "@/components/common/MagneticButton";
 import BrandLogo from "@/components/common/BrandLogo";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
@@ -18,7 +18,6 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [bkkTime, setBkkTime] = useState("");
 
-  // Live Bangkok / Thailand Time (UTC+7)
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
@@ -26,50 +25,36 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
         timeZone: "Asia/Bangkok",
         hour: "2-digit",
         minute: "2-digit",
-        second: "2-digit",
         hour12: false,
       };
       setBkkTime(new Intl.DateTimeFormat("en-GB", options).format(now));
     };
 
     updateTime();
-    const interval = setInterval(updateTime, 1000);
+    const interval = setInterval(updateTime, 15000);
     return () => clearInterval(interval);
   }, []);
 
-  // Scroll detection for header background blur intensification
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 24);
     };
-
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on resize to desktop (>= 1024px)
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
         setMobileMenuOpen(false);
       }
     };
-
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Prevent background scrolling when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -88,91 +73,98 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || mobileMenuOpen
-          ? "bg-[#3B2A22]/95 backdrop-blur-2xl border-b border-[#C4A77D]/25 py-2.5 sm:py-3.5 shadow-2xl"
-          : "bg-gradient-to-b from-[#3B2A22]/95 via-[#3B2A22]/50 to-transparent py-3 sm:py-5"
+          ? "bg-[#FBF3E7]/90 backdrop-blur-xl border-b border-[#E9D8C0] py-2.5 sm:py-3 shadow-[0_8px_30px_rgba(43,27,18,0.06)]"
+          : "bg-transparent py-3.5 sm:py-5"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand Logo - Responsive on mobile, tablet, and desktop */}
-          <BrandLogo href="/" size="md" variant="combined" priority />
+        <div className="flex items-center justify-between gap-4">
+          {/* Brand Logo */}
+          <BrandLogo href="/" size="md" variant="combined" theme="light" priority />
 
-          {/* ========================================================
-              DESKTOP NAVIGATION (1024px+ / lg: and xl:)
-             ======================================================== */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-7">
-            <nav className="flex items-center gap-4 xl:gap-6">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-[11px] xl:text-xs uppercase tracking-widest text-[#E8DBCE]/85 hover:text-[#D49B55] transition-colors relative py-1 group font-medium"
-                >
-                  {link.name}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D49B55] transition-all duration-300 group-hover:w-full" />
-                </a>
-              ))}
-            </nav>
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Main navigation">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-xs uppercase tracking-[0.14em] text-[#2B1B12]/80 hover:text-[#B8743A] transition-colors relative py-1 group font-medium"
+              >
+                {link.name}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#B8743A] rounded-full transition-all duration-300 group-hover:w-full" />
+              </a>
+            ))}
+          </nav>
 
-            {/* Language Switcher Dropdown */}
+          {/* Desktop Right Controls */}
+          <div className="hidden lg:flex items-center gap-3">
             <LanguageSwitcher variant="desktop" />
-
-        
+            <MagneticButton
+              onClick={onOpenReservation}
+              className="px-5 py-2.5 rounded-full bg-[#B8743A] hover:bg-[#9B5D28] text-white text-xs font-semibold uppercase tracking-[0.14em] transition-all shadow-[0_6px_18px_rgba(184,116,58,0.28)] cursor-pointer"
+            >
+              {t("nav.book_table", "Book a Table")}
+            </MagneticButton>
           </div>
 
-          {/* ========================================================
-              MOBILE & TABLET CONTROLS (< 1024px / lg:hidden)
-             ======================================================== */}
+          {/* Mobile Controls */}
           <div className="flex lg:hidden items-center gap-2 sm:gap-3">
-            {/* Language Switcher for Mobile */}
             <LanguageSwitcher variant="mobile" />
-
-            {/* Hamburger / Close Drawer Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 sm:p-2 text-[#F4F0E8] hover:text-[#FFA827] transition-colors rounded-lg bg-white/5 border border-white/10 active:scale-95"
+              className="p-2 text-[#2B1B12] hover:text-[#B8743A] transition-colors rounded-full bg-[#E9D8C0]/70 border border-[#B8743A]/25 active:scale-95"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* ========================================================
-          FULL LUXURY MOBILE & TABLET DRAWER OVERLAY
-         ======================================================== */}
+      {/* Full-Screen Animated Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden bg-[#3B2A22]/98 border-b border-[#C4A77D]/25 px-5 sm:px-8 pt-4 pb-8 overflow-y-auto max-h-[calc(100vh-4.5rem)] shadow-2xl"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
+            className="lg:hidden fixed inset-x-0 top-[62px] bottom-0 bg-[#FBF3E7]/98 backdrop-blur-2xl px-6 pt-6 pb-10 overflow-y-auto flex flex-col justify-between z-40"
           >
-            {/* Navigation Links List */}
-            <nav className="flex flex-col gap-1 divide-y divide-white/5">
-              {navLinks.map((link, idx) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.04 }}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="group flex items-center justify-between text-sm sm:text-base uppercase tracking-widest text-[#F4F0E8]/85 hover:text-[#FFA827] py-3 transition-colors"
-                >
-                  <span>{link.name}</span>
-                  <ChevronRight className="w-4 h-4 text-[#D9CBB8]/40 group-hover:text-[#FFA827] group-hover:translate-x-1 transition-all" />
-                </motion.a>
-              ))}
-            </nav>
+            <div>
+              <nav className="flex flex-col divide-y divide-[#E9D8C0]">
+                {navLinks.map((link, idx) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.04 }}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="group flex items-center justify-between font-serif text-2xl text-[#2B1B12] hover:text-[#B8743A] py-4 transition-colors"
+                  >
+                    <span>{link.name}</span>
+                    <ChevronRight className="w-5 h-5 text-[#B8743A]/60 group-hover:translate-x-1 transition-transform" />
+                  </motion.a>
+                ))}
+              </nav>
 
-            {/* Quick In-Drawer Language Switcher */}
-            <div className="pt-5 mt-3 border-t border-white/10">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#B69A70] block mb-2">
+              <div className="mt-6">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenReservation();
+                  }}
+                  className="w-full py-3.5 rounded-full bg-[#B8743A] hover:bg-[#9B5D28] text-white font-semibold text-xs uppercase tracking-[0.18em] shadow-md"
+                >
+                  {t("nav.book_table", "Book a Table")}
+                </button>
+              </div>
+            </div>
+
+            <div className="pt-6 border-t border-[#E9D8C0] space-y-4">
+              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#644C3D] block">
                 Language / ภาษา / Язык / 语言
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -182,28 +174,24 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
                     <button
                       key={l.code}
                       onClick={() => setLanguage(l.code)}
-                      className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono transition-all ${
+                      className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-mono transition-all ${
                         isSelected
-                          ? "bg-[#FFA827]/20 border border-[#FFA827] text-[#FFA827] font-semibold"
-                          : "bg-white/5 border border-white/5 text-[#D9CBB8]/70 hover:bg-white/10 hover:text-white"
+                          ? "bg-[#B8743A] text-white font-semibold"
+                          : "bg-[#E9D8C0]/60 text-[#2B1B12] hover:bg-[#E9D8C0]"
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <span className="font-bold opacity-60">{l.countryCode}</span>
+                        <span className="font-bold opacity-75">{l.countryCode}</span>
                         <span>{l.nativeName}</span>
                       </div>
-                      {isSelected && <Check className="w-3.5 h-3.5 text-[#FFA827]" />}
+                      {isSelected && <Check className="w-3.5 h-3.5" />}
                     </button>
                   );
                 })}
               </div>
-            </div>
-
-            {/* Drawer Bottom Local Time */}
-            <div className="pt-5 mt-4 flex flex-col gap-3">
-              <div className="text-xs font-mono text-[#D9CBB8]/60 flex items-center justify-between px-1">
+              <div className="text-xs font-mono text-[#644C3D] flex items-center justify-between pt-2">
                 <span>{t("nav.location_time", "Pattaya, Thailand (GMT+7)")}</span>
-                <span className="text-[#FFA827] font-semibold">{bkkTime}</span>
+                <span className="text-[#B8743A] font-semibold">{bkkTime}</span>
               </div>
             </div>
           </motion.div>

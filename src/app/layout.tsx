@@ -1,47 +1,48 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/common/LenisProvider";
 import CustomCursor from "@/components/common/CustomCursor";
 import { LanguageProvider } from "@/context/LanguageContext";
 
-const cormorant = Cormorant_Garamond({
+const fraunces = Fraunces({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://coffeeholic.th"),
-  title: "Coffee HOLIC – Cafe & Bar | Luxury Specialty Coffee Cafe Pattaya",
+  title: "CoffeeHOLIC – Cafe & Bar | Luxury Specialty Coffee Cafe Pattaya",
   description:
     "An ultra-premium specialty coffee sanctuary and evening lounge in Pattaya, Thailand. Japanese-inspired slow drip, single-origin micro-lots, and specialty craft coffee beverages.",
   keywords: [
     "Specialty coffee in Pattaya",
-    "Coffee HOLIC Pattaya",
+    "CoffeeHOLIC Pattaya",
     "Best coffee shop Pattaya",
     "Luxury café in Pattaya Thailand",
     "Best coffee experience in Thailand",
-    "Coffee HOLIC Cafe and Bar",
+    "CoffeeHOLIC Cafe and Bar",
     "Jomtien specialty coffee",
     "Pattaya coffee lounge and bar",
   ],
-  authors: [{ name: "Coffee HOLIC Cafe & Bar" }],
-  creator: "Coffee HOLIC",
+  authors: [{ name: "CoffeeHOLIC Cafe & Bar" }],
+  creator: "CoffeeHOLIC",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://coffeeholic.th",
-    siteName: "Coffee HOLIC – Cafe & Bar",
-    title: "Coffee HOLIC – Cafe & Bar | Luxury Specialty Coffee Cafe & Bar",
+    siteName: "CoffeeHOLIC – Cafe & Bar",
+    title: "CoffeeHOLIC – Cafe & Bar | Luxury Specialty Coffee Cafe & Bar",
     description:
       "A different kind of coffee ritual. Single-origin micro-lots by day, intimate coffee mixology by night in Pattaya.",
     images: [
@@ -49,13 +50,13 @@ export const metadata: Metadata = {
         url: "/assets/logo/coffeeholic-neon.jpg",
         width: 1200,
         height: 630,
-        alt: "Coffee HOLIC – Cafe & Bar Pattaya",
+        alt: "CoffeeHOLIC – Cafe & Bar Pattaya",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Coffee HOLIC – Cafe & Bar | Luxury Coffee Cafe & Bar",
+    title: "CoffeeHOLIC – Cafe & Bar | Luxury Coffee Cafe & Bar",
     description:
       "A different kind of coffee ritual in Pattaya, Thailand.",
     images: ["/assets/logo/coffeeholic-neon.jpg"],
@@ -75,7 +76,7 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CafeOrCoffeeShop",
-    name: "Coffee HOLIC – Cafe & Bar",
+    name: "CoffeeHOLIC – Cafe & Bar",
     image: "https://coffeeholic.th/assets/logo/coffeeholic-neon.jpg",
     priceRange: "$$$",
     servesCuisine: "Specialty Coffee, Coffee Mixology, Artisanal Pastries",
@@ -113,7 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} antialiased`}
+      className={`${fraunces.variable} ${dmSans.variable} antialiased`}
     >
       <head>
         <script
@@ -121,9 +122,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#3B2A22] text-[#FDF9F3] font-sans selection:bg-[#8B5E33] selection:text-[#FFFFFF]">
+      <body className="min-h-screen bg-[#FBF3E7] text-[#2B1B12] font-sans selection:bg-[#B8743A] selection:text-[#FFFFFF]">
         <LanguageProvider>
           <LenisProvider>
+            <CustomCursor />
             {children}
           </LenisProvider>
         </LanguageProvider>

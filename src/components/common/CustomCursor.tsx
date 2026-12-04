@@ -9,8 +9,10 @@ export default function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Only enable on non-touch devices
-    if (window.matchMedia("(pointer: coarse)").matches) {
+    if (
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
@@ -39,8 +41,8 @@ export default function CustomCursor() {
       setIsVisible(false);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseover", handleMouseOver);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("mouseover", handleMouseOver, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
 
     return () => {
@@ -54,35 +56,29 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Central crisp glowing dot */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-50 mix-blend-screen"
+        className="fixed top-0 left-0 pointer-events-none z-[60]"
         animate={{
           x: mousePosition.x - 4,
           y: mousePosition.y - 4,
-          scale: isHovered ? 2 : 1,
+          scale: isHovered ? 1.8 : 1,
         }}
-        transition={{ type: "spring", damping: 30, stiffness: 350, mass: 0.1 }}
+        transition={{ type: "spring", damping: 32, stiffness: 380, mass: 0.12 }}
       >
-        <div className="w-2 h-2 rounded-full bg-[#FFA827] shadow-[0_0_12px_#FFA827]" />
+        <div className="w-2 h-2 rounded-full bg-[#B8743A] shadow-[0_0_8px_rgba(184,116,58,0.45)]" />
       </motion.div>
 
-      {/* Floating ambient trailing ring */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-40"
+        className="fixed top-0 left-0 pointer-events-none z-[59] rounded-full border"
         animate={{
-          x: mousePosition.x - (isHovered ? 28 : 16),
-          y: mousePosition.y - (isHovered ? 28 : 16),
-          width: isHovered ? 56 : 32,
-          height: isHovered ? 56 : 32,
-          borderColor: isHovered ? "rgba(255, 168, 39, 0.7)" : "rgba(244, 240, 232, 0.25)",
-          backgroundColor: isHovered ? "rgba(255, 168, 39, 0.08)" : "rgba(255, 168, 39, 0)",
+          x: mousePosition.x - (isHovered ? 24 : 15),
+          y: mousePosition.y - (isHovered ? 24 : 15),
+          width: isHovered ? 48 : 30,
+          height: isHovered ? 48 : 30,
+          borderColor: isHovered ? "rgba(184, 116, 58, 0.75)" : "rgba(43, 27, 18, 0.25)",
+          backgroundColor: isHovered ? "rgba(184, 116, 58, 0.08)" : "rgba(184, 116, 58, 0)",
         }}
-        transition={{ type: "spring", damping: 25, stiffness: 200, mass: 0.4 }}
-        style={{
-          borderWidth: "1px",
-          borderRadius: "9999px",
-        }}
+        transition={{ type: "spring", damping: 24, stiffness: 220, mass: 0.45 }}
       />
     </>
   );

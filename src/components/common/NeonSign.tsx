@@ -33,7 +33,7 @@ export default function NeonSign({
       <div className={`relative ${sizeClasses} max-w-full`}>
         <Image
           src="/assets/logo/coffeeholic-cutout.webp"
-          alt="Coffee HOLIC – Cafe & Bar"
+          alt="CoffeeHOLIC – Cafe & Bar"
           fill
           priority
           sizes="(max-width: 640px) 320px, (max-width: 768px) 480px, (max-width: 1024px) 640px, 800px"

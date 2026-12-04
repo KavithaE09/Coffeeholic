@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sun, Moon, Disc3, Coffee, GlassWater, Sparkles, Sliders } from "lucide-react";
+import { Sun, Moon, Coffee, GlassWater, Sparkles, Compass } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 
@@ -14,111 +14,121 @@ interface AtelierExperienceProps {
 export default function AtelierExperience({ onOpenReservation }: AtelierExperienceProps) {
   const { t } = useLanguage();
   const [activeMood, setActiveMood] = useState<"day" | "night">("day");
+  const isNight = activeMood === "night";
 
   const moodData = {
     day: {
-      title: t("exp.day_title", "Day Cafe"),
-      headline: t("exp.day_headline", "Sunlit Pour-Overs & Single-Origin Terroir"),
+      title: t("exp.day_title", "Daylight Sanctuary"),
+      subtitle: t("exp.day_subtitle", "08:00 AM – 05:00 PM • Slow Bar & Work Cafe"),
       description: t(
         "exp.day_desc",
-        "Sunlit minimalism, whispering steam wands, and the contemplation of rare origin coffees poured through artisan glassware."
+        "Bathed in natural morning coastal sunlight, our cafe invites stillness, focus, and sensory delight. Watch baristas orchestrate delicate pour-overs and matcha ceremonies with whisper-quiet precision."
       ),
-      image: "/assets/cafe6.webp",
-      detailTag: "Hasami Ceramics • 92.4°C Micro-Pour",
-      accent: "#FFA827",
+      image: "/assets/real/storefront-entry.jpg",
       features: [
         {
           icon: Coffee,
-          title: t("exp.day_feat0_title", "Single-Origin Geisha Flights"),
-          desc: t("exp.day_feat0_desc", "Rotating micro-lots from Chiang Mai highlands extracted with custom titanium flat-burr calibrations."),
+          title: t("exp.day_f1_title", "Omakase Tasting"),
+          desc: t("exp.day_f1_desc", "Guided 3-course single origin pour-over flight"),
+        },
+        {
+          icon: Compass,
+          title: t("exp.day_f2_title", "Slow Drip Ritual"),
+          desc: t("exp.day_f2_desc", "Cold brew extraction dripping over 12 hours"),
         },
         {
           icon: Sparkles,
-          title: t("exp.day_feat1_title", "Ceremonial Uji Matcha"),
-          desc: t("exp.day_feat1_desc", "First-harvest Kyoto Uji green tea whisked fresh over chilled organic Hokkaido fresh milk."),
+          title: t("exp.day_f3_title", "Cozy Workspace"),
+          desc: t("exp.day_f3_desc", "High-speed Wi-Fi and warm timber tables"),
         },
         {
           icon: Sun,
-          title: t("exp.day_feat2_title", "Sunlit Kissaten Sanctuary"),
-          desc: t("exp.day_feat2_desc", "Natural illumination, warm timber counter finishes, and indoor lush tropical ferns."),
-        },
-        {
-          icon: Sliders,
-          title: t("exp.day_feat3_title", "Precision Boilers & Scales"),
-          desc: t("exp.day_feat3_desc", "9-bar thermal pressure stability and digital gram profiling for velvety golden hazelnut crema."),
+          title: t("exp.day_f4_title", "Morning Pastries"),
+          desc: t("exp.day_f4_desc", "Artisanal croissants & French viennoiserie"),
         },
       ],
-      ctaText: "Reserve Day Tasting Flight",
     },
     night: {
-      
-      title: t("exp.night_title", "Night Sanctuary"),
-      headline: t("exp.night_headline", "Bespoke Cascara Elixirs & Vinyl Sounds"),
+      title: t("exp.night_title", "The Night Salon"),
+      subtitle: t("exp.night_subtitle", "05:00 PM – Late • Botanical Bar & Lounge"),
       description: t(
         "exp.night_desc",
-        "Warm low-frequency vinyl, bespoke cold-drip mixology, and amber luminescence where coffee transforms into intoxicating twilight elixirs."
+        "As twilight settles over Jomtien, warm amber illumination transforms CoffeeHOLIC into an intimate night salon. Discover coffee-infused mixology, botanical citrus tonics, and curated single malts."
       ),
       image: "/assets/real/glass-facade-neon.jpg",
-      detailTag: "Hand-Carved Ice • Smoked Cascara Elixirs",
-      accent: "#FF8800",
       features: [
         {
           icon: GlassWater,
-          title: t("exp.night_feat0_title", "Smoked Cascara Cold Drip"),
-          desc: t("exp.night_feat0_desc", "Specialty cold drip cascara infused with aged botanicals, torched orange peel, and dark cacao."),
-        },
-        {
-          icon: Sparkles,
-          title: t("exp.night_feat1_title", "Hand-Carved Ice Spheres"),
-          desc: t("exp.night_feat1_desc", "Zero-dilution crystal clear spheres hand-carved for optimum slow-sipping temperature."),
+          title: t("exp.night_f1_title", "Botanical Tonics"),
+          desc: t("exp.night_f1_desc", "Artisanal gin & citrus served over hand-carved ice"),
         },
         {
           icon: Moon,
-          title: t("exp.night_feat2_title", "Amber Neon Luminescence"),
-          desc: t("exp.night_feat2_desc", "Warm neon reflections across acoustic glass and comfortable tufted leather lounge seating."),
+          title: t("exp.night_f2_title", "Curated Spirits"),
+          desc: t("exp.night_f2_desc", "Small-batch single malts & espresso infusions"),
         },
         {
-          icon: Disc3,
-          title: t("exp.night_feat3_title", "Vinyl Hi-Fi Listening Lounge"),
-          desc: t("exp.night_feat3_desc", "Analog sound system spinning curated lo-fi jazz, neo-soul, and late-night acoustic vinyl."),
+          icon: Sparkles,
+          title: t("exp.night_f3_title", "Amber Lounge Vibe"),
+          desc: t("exp.night_f3_desc", "Warm designer lighting & curated lounge playlists"),
+        },
+        {
+          icon: Coffee,
+          title: t("exp.night_f4_title", "Late Espresso"),
+          desc: t("exp.night_f4_desc", "Precision extractions & signature cold drips"),
         },
       ],
-      ctaText: "Reserve Evening Salon Table",
     },
   };
 
   const current = moodData[activeMood];
 
   return (
-    <section id="experience" className="relative pt-10 pb-20 sm:pt-14 sm:pb-24 bg-gradient-to-br from-[#FFFBF5] via-[#F5EAD9] to-[#EBD5BC] text-[#241711] overflow-hidden">
-      <CafeDoodlesBg variant="experience" />
-      {/* Decorative dynamic ambient glow with intense dual-color pulse */}
-      <div
-        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[550px] rounded-full blur-[160px] pointer-events-none transition-colors duration-700 animate-glow-pulse ${
-          activeMood === "day" ? "bg-gradient-to-r from-[#FFA827]/25 to-[#F5C842]/15" : "bg-gradient-to-r from-[#8B5E33]/30 to-[#D46B28]/20"
-        }`}
-      />
-      <div className="absolute top-10 right-10 w-[450px] h-[450px] bg-[#FFA827]/20 rounded-full blur-[130px] pointer-events-none animate-float" />
+    <section
+      id="experience"
+      className={`relative py-16 sm:py-24 overflow-hidden transition-colors duration-700 ${
+        isNight
+          ? "bg-[#2B1B12] text-[#FBF3E7]"
+          : "bg-[#FBF3E7] bg-paper-grain text-[#2B1B12]"
+      }`}
+    >
+      {!isNight && <CafeDoodlesBg variant="experience" />}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Editorial Section Intro */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-6">
+        {/* Section Header + Day/Night Toggle */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
-            
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#241711]">
+            <span
+              className={`inline-block text-[11px] font-mono uppercase tracking-[0.2em] font-semibold mb-2 ${
+                isNight ? "text-[#FFC629]" : "text-[#B8743A]"
+              }`}
+            >
+              {t("exp.eyebrow", "Daylight Cafe • Night Salon")}
+            </span>
+            <h2
+              className={`font-serif text-3xl sm:text-5xl font-semibold tracking-tight ${
+                isNight ? "text-[#FBF3E7]" : "text-[#2B1B12]"
+              }`}
+            >
               {t("exp.section_title", "Day Slow Bar • Night Lounge.")}
             </h2>
-          
           </div>
 
-          {/* Interactive Mood Toggle */}
-          <div className="flex items-center bg-[#EDE4DA] border border-[#D5C2B0] rounded-full p-1.5 shadow-md">
+          <div
+            className={`flex items-center rounded-full p-1.5 border shadow-sm self-start md:self-auto ${
+              isNight
+                ? "bg-[#1C110B] border-[#FFC629]/30"
+                : "bg-[#E9D8C0]/70 border-[#B8743A]/20"
+            }`}
+          >
             <button
               onClick={() => setActiveMood("day")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 ${
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                 activeMood === "day"
-                  ? "bg-[#8B5E33] text-[#FFF9F2] font-semibold shadow-[0_4px_15px_rgba(139,94,51,0.35)]"
-                  : "text-[#5A453A] hover:text-[#2C1F18]"
+                  ? "bg-[#B8743A] text-white font-semibold shadow-md"
+                  : isNight
+                  ? "text-[#E9D8C0]/75 hover:text-white"
+                  : "text-[#644C3D] hover:text-[#2B1B12]"
               }`}
             >
               <Sun className="w-3.5 h-3.5" />
@@ -126,71 +136,103 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
             </button>
             <button
               onClick={() => setActiveMood("night")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 ${
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                 activeMood === "night"
-                  ? "bg-[#2C1F18] text-[#FFF9F2] font-semibold shadow-[0_4px_15px_rgba(44,31,24,0.35)]"
-                  : "text-[#5A453A] hover:text-[#2C1F18]"
+                  ? "bg-[#FFC629] text-[#2B1B12] font-semibold shadow-md"
+                  : "text-[#644C3D] hover:text-[#2B1B12]"
               }`}
             >
               <Moon className="w-3.5 h-3.5" />
-              {t("exp.tab_night", "Twilight Cafe & Bar")}
+              {t("exp.tab_night", "Night Salon")}
             </button>
           </div>
         </div>
 
-        {/* Cinematic Split Experience Showcase */}
+        {/* Split Showcase */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeMood}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
+            exit={{ opacity: 0, y: -18 }}
+            transition={{ duration: 0.45, ease: "easeInOut" }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
-            {/* Cinematic Image Side */}
-            <div className="lg:col-span-7 relative">
-              <div className="relative aspect-[4/3] w-full min-h-[440px] sm:min-h-[500px] lg:min-h-[520px] rounded-2xl overflow-hidden border border-[#D5C2B0] shadow-[0_20px_50px_rgba(44,31,24,0.2),0_0_35px_rgba(212,155,85,0.15)]">
+            {/* Image Side */}
+            <div className="lg:col-span-7">
+              <div
+                className={`relative aspect-[4/3] w-full min-h-[380px] sm:min-h-[460px] rounded-[28px] overflow-hidden border shadow-[0_24px_55px_-12px_rgba(43,27,18,0.22)] ${
+                  isNight ? "border-[#FFC629]/30" : "border-[#E9D8C0]"
+                }`}
+              >
                 <Image
                   src={current.image}
                   alt={current.title}
                   fill
-                  className="object-cover object-center filter contrast-105 brightness-95"
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-70 pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
+                <div className="absolute bottom-5 left-5 px-4 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-mono text-[#FBF3E7] border border-white/15">
+                  {current.subtitle}
+                </div>
               </div>
             </div>
 
-            {/* Narrative & Rich Feature Cards Grid */}
+            {/* Content & Feature Cards */}
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <h3 className="font-serif text-3xl sm:text-4xl text-[#2C1F18] leading-tight mt-1 mb-2 font-normal">
+                <h3
+                  className={`font-serif text-3xl sm:text-4xl font-semibold leading-tight mb-2 ${
+                    isNight ? "text-[#FBF3E7]" : "text-[#2B1B12]"
+                  }`}
+                >
                   {current.title}
                 </h3>
-
-                <p className="text-xs sm:text-sm text-[#5A453A] font-light leading-relaxed">
+                <p
+                  className={`text-sm leading-relaxed ${
+                    isNight ? "text-[#E9D8C0]/85" : "text-[#644C3D]"
+                  }`}
+                >
                   {current.description}
                 </p>
               </div>
 
-              {/* 2x2 Feature Cards Grid (Warm White & Cream Card Style) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {current.features.map((feat, idx) => {
                   const Icon = feat.icon;
                   return (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-xl bg-white/90 backdrop-blur-sm border border-[#E2D5C8] hover:border-[#D49B55] hover:shadow-[0_8px_25px_rgba(139,94,51,0.18)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group shadow-sm"
+                      className={`p-4 rounded-[20px] border transition-all duration-300 hover:-translate-y-1 ${
+                        isNight
+                          ? "bg-[#3B261A] border-[#FFC629]/20 hover:border-[#FFC629]/50"
+                          : "pinterest-card"
+                      }`}
                     >
                       <div className="flex items-center gap-2.5 mb-2">
-                        <div className="p-1.5 rounded-lg bg-[#F7F2EC] border border-[#D5C2B0] text-[#8B5E33] group-hover:scale-110 transition-transform">
-                          <Icon className="w-3.5 h-3.5" />
+                        <div
+                          className={`p-1.5 rounded-xl ${
+                            isNight
+                              ? "bg-[#2B1B12] text-[#FFC629]"
+                              : "bg-[#FBF3E7] text-[#B8743A]"
+                          }`}
+                        >
+                          <Icon className="w-4 h-4" />
                         </div>
-                        <h4 className="font-serif text-sm font-semibold text-[#2C1F18] group-hover:text-[#8B5E33] transition-colors">
+                        <h4
+                          className={`font-serif text-sm font-semibold ${
+                            isNight ? "text-[#FBF3E7]" : "text-[#2B1B12]"
+                          }`}
+                        >
                           {feat.title}
                         </h4>
                       </div>
-                      <p className="text-[11px] text-[#6D5345] font-light leading-relaxed">
+                      <p
+                        className={`text-xs leading-relaxed ${
+                          isNight ? "text-[#E9D8C0]/75" : "text-[#644C3D]"
+                        }`}
+                      >
                         {feat.desc}
                       </p>
                     </div>
@@ -198,10 +240,28 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
                 })}
               </div>
 
-              {/* Cafe Walk-in Note */}
-              <div className="pt-4 border-t border-[#D5C2B0] flex items-center justify-between text-xs font-mono text-[#6D5345]">
+              <div
+                className={`pt-4 border-t flex flex-wrap items-center justify-between gap-3 text-xs font-mono ${
+                  isNight
+                    ? "border-white/10 text-[#E9D8C0]/75"
+                    : "border-[#E9D8C0] text-[#644C3D]"
+                }`}
+              >
                 <span>{t("exp.walkin_note", "No reservation required for slow bar counter")}</span>
-                <span className="text-[#8B5E33] font-semibold">{t("exp.walkins_welcome", "Walk-ins welcome")}</span>
+                {onOpenReservation ? (
+                  <button
+                    onClick={onOpenReservation}
+                    className={`font-semibold underline underline-offset-4 cursor-pointer ${
+                      isNight ? "text-[#FFC629]" : "text-[#B8743A]"
+                    }`}
+                  >
+                    {t("nav.book_table", "Book a Table")}
+                  </button>
+                ) : (
+                  <span className={isNight ? "text-[#FFC629]" : "text-[#B8743A]"}>
+                    {t("exp.walkins_welcome", "Walk-ins welcome")}
+                  </span>
+                )}
               </div>
             </div>
           </motion.div>
