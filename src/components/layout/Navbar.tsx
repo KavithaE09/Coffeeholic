@@ -73,7 +73,7 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || mobileMenuOpen
-          ? "bg-[#FBF3E7]/90 backdrop-blur-xl border-b border-[#E9D8C0] py-2.5 sm:py-3 shadow-[0_8px_30px_rgba(43,27,18,0.06)]"
+          ? "bg-[#F6E9D7]/90 backdrop-blur-xl border-b border-[#C9A27A]/35 py-2.5 sm:py-3 shadow-[0_8px_30px_rgba(43,27,18,0.08)]"
           : "bg-transparent py-3.5 sm:py-5"
       }`}
     >
@@ -101,7 +101,7 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
             <LanguageSwitcher variant="desktop" />
             <MagneticButton
               onClick={onOpenReservation}
-              className="px-5 py-2.5 rounded-full bg-[#B8743A] hover:bg-[#9B5D28] text-white text-xs font-semibold uppercase tracking-[0.14em] transition-all shadow-[0_6px_18px_rgba(184,116,58,0.28)] cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-[linear-gradient(135deg,#C98A4B_0%,#8A5330_100%)] text-white text-xs font-semibold uppercase tracking-[0.14em] shadow-[0_10px_26px_-4px_rgba(138,83,48,0.45)] hover:brightness-105 hover:-translate-y-0.5 transition-all cursor-pointer"
             >
               {t("nav.book_table", "Book a Table")}
             </MagneticButton>
@@ -130,7 +130,7 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="lg:hidden fixed inset-x-0 top-[62px] bottom-0 bg-[#FBF3E7]/98 backdrop-blur-2xl px-6 pt-6 pb-10 overflow-y-auto flex flex-col justify-between z-40"
+            className="lg:hidden fixed inset-x-0 top-[62px] bottom-0 bg-[#F6E9D7]/98 backdrop-blur-2xl px-6 pt-6 pb-10 overflow-y-auto flex flex-col justify-between z-40"
           >
             <div>
               <nav className="flex flex-col divide-y divide-[#E9D8C0]">
@@ -156,7 +156,7 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
                     setMobileMenuOpen(false);
                     onOpenReservation();
                   }}
-                  className="w-full py-3.5 rounded-full bg-[#B8743A] hover:bg-[#9B5D28] text-white font-semibold text-xs uppercase tracking-[0.18em] shadow-md"
+                  className="w-full py-3.5 rounded-full bg-[linear-gradient(135deg,#C98A4B_0%,#8A5330_100%)] text-white font-semibold text-xs uppercase tracking-[0.18em] shadow-[0_10px_26px_-4px_rgba(138,83,48,0.45)]"
                 >
                   {t("nav.book_table", "Book a Table")}
                 </button>
@@ -164,7 +164,7 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
             </div>
 
             <div className="pt-6 border-t border-[#E9D8C0] space-y-4">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#644C3D] block">
+              <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#4F3626] block">
                 Language / ภาษา / Язык / 语言
               </span>
               <div className="grid grid-cols-2 gap-2">

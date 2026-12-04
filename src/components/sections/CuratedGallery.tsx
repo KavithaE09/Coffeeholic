@@ -31,16 +31,13 @@ export default function CuratedGallery() {
   return (
     <section
       id="gallery"
-      className="relative py-16 sm:py-24 bg-[#FBF3E7] bg-paper-grain text-[#2B1B12] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-latte-gradient text-[#2B1B12] overflow-hidden"
     >
       <CafeDoodlesBg variant="gallery" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="mb-10">
-          <span className="inline-block text-[11px] font-mono uppercase tracking-[0.2em] text-[#B8743A] font-semibold mb-2">
-            {t("gallery.eyebrow", "Moodboard & Archive")}
-          </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#2B1B12]">
             {t("gallery.title", "Scenes from the Cafe.")}
           </h2>
@@ -95,10 +92,10 @@ export default function CuratedGallery() {
 
                 {/* Caption */}
                 <div className="absolute bottom-4 left-5 right-5 z-10">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#FFC629]">
+                  <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#FFC629]">
                     {item.category}
                   </span>
-                  <h3 className="font-serif text-lg sm:text-xl text-[#FBF3E7] font-semibold leading-snug">
+                  <h3 className="font-serif text-lg sm:text-xl text-[#F6E9D7] font-semibold leading-snug">
                     {t(`gallery.${item.id}.title`, item.title)}
                   </h3>
                 </div>

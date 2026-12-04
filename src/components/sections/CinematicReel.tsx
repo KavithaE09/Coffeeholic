@@ -100,16 +100,13 @@ export default function CinematicReel() {
     <section
       ref={sectionRef}
       id="motion"
-      className="relative py-16 sm:py-24 bg-[#FBF3E7] bg-paper-grain text-[#2B1B12] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-latte-gradient text-[#2B1B12] overflow-hidden"
     >
       <CafeDoodlesBg variant="motion" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         {/* Section Header */}
         <div className="mb-10">
-          <span className="inline-block text-[11px] font-mono uppercase tracking-[0.2em] text-[#B8743A] font-semibold mb-2">
-            {t("reel.eyebrow", "Behind the Bar")}
-          </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#2B1B12]">
             {t("reel.title", "The Craft in Motion.")}
           </h2>
@@ -175,13 +172,13 @@ export default function CinematicReel() {
                 onClick={() => setActiveClip(clip)}
                 className={`text-left rounded-[22px] p-5 transition-all duration-300 border cursor-pointer ${
                   isActive
-                    ? "bg-[#2B1B12] text-[#FBF3E7] border-[#2B1B12] shadow-lg"
+                    ? "bg-roasted-gradient text-[#F6E9D7] border-[#4A2E1C] shadow-lg"
                     : "pinterest-card text-[#2B1B12]"
                 }`}
               >
                 <span
-                  className={`text-[10px] font-mono uppercase tracking-[0.18em] ${
-                    isActive ? "text-[#FFC629]" : "text-[#B8743A]"
+                  className={`text-xs font-mono uppercase tracking-[0.14em] ${
+                    isActive ? "text-[#FFC629]" : "text-[#8A5330]"
                   }`}
                 >
                   {clip.subtitle}

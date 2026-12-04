@@ -16,7 +16,7 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
   const location = locationsData[0];
 
   return (
-    <section id="locations" className="relative py-16 sm:py-24 bg-[#FBF3E7] bg-paper-grain text-[#2B1B12] overflow-hidden">
+    <section id="locations" className="relative py-16 sm:py-24 bg-latte-gradient text-[#2B1B12] overflow-hidden">
       <CafeDoodlesBg variant="locations" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -28,9 +28,6 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
           transition={{ duration: 0.6 }}
           className="mb-10"
         >
-          <span className="inline-block text-[11px] font-mono uppercase tracking-[0.2em] text-[#B8743A] font-semibold mb-2">
-            {t("loc.subheading", "Jomtien, Pattaya — Thailand")}
-          </span>
           <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#2B1B12]">
             {t("loc.title", "Visit Our Cafe.")}
           </h2>
@@ -117,7 +114,7 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
                 href={location.directGoogleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 rounded-full bg-[#B8743A] hover:bg-[#9B5D28] text-white font-semibold text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-md"
+                className="btn-caramel px-6 py-3 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2"
               >
                 <MapPin className="w-3.5 h-3.5 text-white" />
                 {t("loc.directions", "Open in Google Maps")}

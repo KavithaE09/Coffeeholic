@@ -54,7 +54,7 @@ export default function BrandStory() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative py-16 sm:py-24 bg-[#FBF3E7] bg-paper-grain text-[#2B1B12] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-latte-gradient text-[#2B1B12] overflow-hidden"
     >
       <CafeDoodlesBg variant="story" />
 
@@ -79,17 +79,13 @@ export default function BrandStory() {
 
           {/* Right: Editorial Narrative + 3 Pillars */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-            <div className="story-reveal inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-[#E9D8C0]/70 border border-[#B8743A]/20 text-[11px] font-mono uppercase tracking-[0.2em] text-[#B8743A] font-semibold">
-              <span>{t("story.eyebrow", "Our Philosophy")}</span>
-            </div>
-
             <h2 className="story-reveal font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight text-[#2B1B12] leading-[1.12]">
               {t("story.title", "From Sacred Highlands to Pattaya Shores")}
             </h2>
 
-            <div className="story-reveal w-20 h-0.5 bg-[#B8743A] rounded-full" />
+            <div className="story-reveal w-20 h-0.5 bg-[#8A5330] rounded-full" />
 
-            <div className="story-reveal space-y-4 text-[#644C3D] text-sm sm:text-base leading-relaxed">
+            <div className="story-reveal space-y-4 text-[#4F3626] text-sm sm:text-base leading-relaxed">
               <p>
                 {t(
                   "story.p1",

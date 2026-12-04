@@ -19,9 +19,9 @@ export default function BrandTicker() {
   const duplicated = [...items, ...items, ...items, ...items];
 
   return (
-    <div className="relative w-full overflow-hidden bg-[#E9D8C0]/65 border-y border-[#B8743A]/20 py-3.5 select-none z-20">
-      <div className="absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-[#FBF3E7] to-transparent z-10 pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-[#FBF3E7] to-transparent z-10 pointer-events-none" />
+    <div className="relative w-full overflow-hidden bg-gradient-to-r from-[#E8CFAE]/90 via-[#DFBC93]/90 to-[#E8CFAE]/90 border-y border-[#8A5330]/20 py-3.5 select-none z-20">
+      <div className="absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-[#E8CFAE] to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-[#E8CFAE] to-transparent z-10 pointer-events-none" />
 
       <motion.div
         animate={{ x: ["0%", "-50%"] }}
@@ -35,13 +35,13 @@ export default function BrandTicker() {
         {duplicated.map((item, idx) => (
           <div
             key={idx}
-            className="flex items-center gap-4 text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] text-[#2B1B12]"
+            className="flex items-center gap-4 text-xs font-mono uppercase tracking-[0.18em] text-[#2B1B12]"
           >
-            <span className="hover:text-[#B8743A] transition-colors font-medium">{item}</span>
+            <span className="hover:text-[#8A5330] transition-colors font-medium">{item}</span>
             {idx % 2 === 0 ? (
-              <Star className="w-3 h-3 text-[#B8743A] fill-[#FFC629]" />
+              <Star className="w-3.5 h-3.5 text-[#8A5330] fill-[#FFC629]" />
             ) : (
-              <Sparkles className="w-3 h-3 text-[#B8743A]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#8A5330]" />
             )}
           </div>
         ))}

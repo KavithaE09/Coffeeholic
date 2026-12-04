@@ -27,7 +27,7 @@ export default function Home() {
   };
 
   return (
-    <main className="relative bg-[#FBF3E7] min-h-screen text-[#2B1B12] overflow-x-clip">
+    <main className="relative bg-latte-gradient min-h-screen text-[#2B1B12] overflow-x-clip">
       {/* Navigation */}
       <Navbar onOpenReservation={() => handleOpenReservation()} />
 

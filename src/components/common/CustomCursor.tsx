@@ -18,27 +18,32 @@ export default function CustomCursor() {
 
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
     };
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
+      if (target?.closest("[data-no-cursor]")) {
+        setIsHovered(false);
+        setIsVisible(false);
+        return;
+      }
+
       if (
         target?.closest("button") ||
         target?.closest("a") ||
-        target?.closest("[data-cursor-hover]") ||
-        target?.tagName === "INPUT" ||
-        target?.tagName === "SELECT" ||
-        target?.tagName === "TEXTAREA"
+        target?.closest("[data-cursor-hover]")
       ) {
         setIsHovered(true);
+        setIsVisible(true);
       } else {
         setIsHovered(false);
+        setIsVisible(false);
       }
     };
 
     const handleMouseLeave = () => {
       setIsVisible(false);
+      setIsHovered(false);
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
@@ -50,36 +55,20 @@ export default function CustomCursor() {
       window.removeEventListener("mouseover", handleMouseOver);
       document.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [isVisible]);
+  }, []);
 
-  if (!isVisible) return null;
+  if (!isVisible || !isHovered) return null;
 
   return (
-    <>
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[60]"
-        animate={{
-          x: mousePosition.x - 4,
-          y: mousePosition.y - 4,
-          scale: isHovered ? 1.8 : 1,
-        }}
-        transition={{ type: "spring", damping: 32, stiffness: 380, mass: 0.12 }}
-      >
-        <div className="w-2 h-2 rounded-full bg-[#B8743A] shadow-[0_0_8px_rgba(184,116,58,0.45)]" />
-      </motion.div>
-
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[59] rounded-full border"
-        animate={{
-          x: mousePosition.x - (isHovered ? 24 : 15),
-          y: mousePosition.y - (isHovered ? 24 : 15),
-          width: isHovered ? 48 : 30,
-          height: isHovered ? 48 : 30,
-          borderColor: isHovered ? "rgba(184, 116, 58, 0.75)" : "rgba(43, 27, 18, 0.25)",
-          backgroundColor: isHovered ? "rgba(184, 116, 58, 0.08)" : "rgba(184, 116, 58, 0)",
-        }}
-        transition={{ type: "spring", damping: 24, stiffness: 220, mass: 0.45 }}
-      />
-    </>
+    <motion.div
+      className="fixed top-0 left-0 pointer-events-none z-[59] rounded-full border border-[#8A5330]/60 bg-[#C98A4B]/10"
+      animate={{
+        x: mousePosition.x - 20,
+        y: mousePosition.y - 20,
+        width: 40,
+        height: 40,
+      }}
+      transition={{ type: "spring", damping: 26, stiffness: 280, mass: 0.3 }}
+    />
   );
 }

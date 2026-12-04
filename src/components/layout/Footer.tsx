@@ -13,7 +13,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#2B1B12] text-[#FBF3E7] pt-16 pb-10 overflow-hidden">
+    <footer className="relative bg-roasted-gradient text-[#F6E9D7] pt-16 pb-10 overflow-hidden">
       {/* Top Caramel Hairline Accent */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FFC629]/50 to-transparent" />
 
@@ -61,7 +61,7 @@ export default function Footer() {
 
           {/* Column 2: Cafe Directory (3 cols) */}
           <div className="md:col-span-3 space-y-4">
-            <h4 className="text-[11px] uppercase font-mono tracking-[0.22em] text-[#FFA827]">
+            <h4 className="text-xs uppercase font-mono tracking-[0.2em] text-[#FFC629]">
               {t("footer.directory", "Cafe Directory")}
             </h4>
             <ul className="space-y-3 text-xs sm:text-sm text-[#E8DBCE]/80 font-light">
@@ -101,11 +101,11 @@ export default function Footer() {
           {/* Column 3: Visit & Hours (4 cols) */}
           <div className="md:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <h4 className="text-[11px] uppercase font-mono tracking-[0.22em] text-[#FFA827]">
+              <h4 className="text-xs uppercase font-mono tracking-[0.2em] text-[#FFC629]">
                 {t("footer.visit", "Visit & Hours")}
               </h4>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#FFA827]/15 text-[#FFA827] border border-[#FFA827]/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FFA827] animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono tracking-wide bg-[#FFC629]/15 text-[#FFC629] border border-[#FFC629]/30">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FFC629] animate-pulse" />
                 {t("footer.open_daily", "Open Daily")}
               </span>
             </div>
@@ -147,7 +147,7 @@ export default function Footer() {
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D49B55]/25 bg-white/[0.02] hover:border-[#FFA827]/60 hover:text-[#FFA827] transition-all text-[11px] font-mono uppercase tracking-wider group cursor-pointer"
+            className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D49B55]/30 bg-white/[0.04] hover:border-[#FFC629]/70 hover:text-[#FFC629] transition-all text-xs font-mono uppercase tracking-wider group cursor-pointer"
           >
             <span>{t("footer.back_to_top", "Back to top")}</span>
             <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform text-[#FFA827]" />

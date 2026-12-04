@@ -88,8 +88,8 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
       id="experience"
       className={`relative py-16 sm:py-24 overflow-hidden transition-colors duration-700 ${
         isNight
-          ? "bg-[#2B1B12] text-[#FBF3E7]"
-          : "bg-[#FBF3E7] bg-paper-grain text-[#2B1B12]"
+          ? "bg-roasted-gradient text-[#F6E9D7]"
+          : "bg-latte-gradient text-[#2B1B12]"
       }`}
     >
       {!isNight && <CafeDoodlesBg variant="experience" />}
@@ -98,16 +98,9 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
         {/* Section Header + Day/Night Toggle */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
-            <span
-              className={`inline-block text-[11px] font-mono uppercase tracking-[0.2em] font-semibold mb-2 ${
-                isNight ? "text-[#FFC629]" : "text-[#B8743A]"
-              }`}
-            >
-              {t("exp.eyebrow", "Daylight Cafe • Night Salon")}
-            </span>
             <h2
               className={`font-serif text-3xl sm:text-5xl font-semibold tracking-tight ${
-                isNight ? "text-[#FBF3E7]" : "text-[#2B1B12]"
+                isNight ? "text-[#F6E9D7]" : "text-[#2B1B12]"
               }`}
             >
               {t("exp.section_title", "Day Slow Bar • Night Lounge.")}
@@ -117,18 +110,18 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
           <div
             className={`flex items-center rounded-full p-1.5 border shadow-sm self-start md:self-auto ${
               isNight
-                ? "bg-[#1C110B] border-[#FFC629]/30"
-                : "bg-[#E9D8C0]/70 border-[#B8743A]/20"
+                ? "bg-[#2B1B12]/75 border-[#C98A4B]/35"
+                : "bg-[#FFFDF9]/75 border-[#8A5330]/20"
             }`}
           >
             <button
               onClick={() => setActiveMood("day")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                 activeMood === "day"
-                  ? "bg-[#B8743A] text-white font-semibold shadow-md"
+                  ? "btn-caramel font-semibold"
                   : isNight
-                  ? "text-[#E9D8C0]/75 hover:text-white"
-                  : "text-[#644C3D] hover:text-[#2B1B12]"
+                  ? "text-[#E8CFAE]/80 hover:text-white"
+                  : "text-[#4F3626] hover:text-[#2B1B12]"
               }`}
             >
               <Sun className="w-3.5 h-3.5" />
@@ -173,7 +166,7 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
                   className="object-cover object-center"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
-                <div className="absolute bottom-5 left-5 px-4 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-mono text-[#FBF3E7] border border-white/15">
+                <div className="absolute bottom-5 left-5 px-4 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-xs font-mono text-[#F6E9D7] border border-white/15">
                   {current.subtitle}
                 </div>
               </div>

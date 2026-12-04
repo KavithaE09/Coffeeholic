@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream: #FBF3E7;
-  --bg-latte: #E9D8C0;
-  --color-caramel: #B8743A;
-  --color-caramel-dark: #9B5D28;
+  --bg-page-gradient: linear-gradient(160deg, #F8ECDC 0%, #EBD3B2 45%, #CFA97F 100%);
+  --bg-roasted-gradient: linear-gradient(135deg, #2B1B12 0%, #4A2E1C 55%, #6B4226 100%);
+  --btn-caramel-gradient: linear-gradient(135deg, #C98A4B 0%, #8A5330 100%);
+  --bg-cream: #F8ECDC;
+  --bg-latte: #EBD3B2;
+  --color-caramel: #A66533;
+  --color-caramel-dark: #8A5330;
   --color-espresso: #2B1B12;
-  --color-olive-dark: #3A3A1F;
+  --color-muted-espresso: #4F3626;
   --color-gold-accent: #FFC629;
-  --color-muted-espresso: #644C3D;
-  --color-border-latte: #DFCBB0;
   --radius-card: 24px;
-  --radius-panel: 32px;
 }
 
 @theme inline {
@@ -19,15 +19,14 @@
   --color-latte: var(--bg-latte);
   --color-caramel: var(--color-caramel);
   --color-espresso: var(--color-espresso);
-  --color-olive-dark: var(--color-olive-dark);
   --color-gold-accent: var(--color-gold-accent);
   --font-serif: var(--font-serif), "Fraunces", Georgia, serif;
   --font-sans: var(--font-sans), "DM Sans", system-ui, sans-serif;
 }
 
 html {
-  background-color: var(--bg-cream);
-  color: var(--color-espresso);
+  background: #F8ECDC;
+  color: #2B1B12;
   overflow-x: hidden;
   scroll-behavior: smooth;
 }
@@ -53,8 +52,8 @@ html.lenis, html.lenis body {
 }
 
 body {
-  background-color: var(--bg-cream);
-  color: var(--color-espresso);
+  background: var(--bg-page-gradient);
+  color: #2B1B12;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -62,7 +61,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-caramel);
+  background-color: #8A5330;
   color: #FFFFFF;
 }
 
@@ -74,10 +73,61 @@ body {
   font-family: var(--font-sans), "DM Sans", system-ui, sans-serif;
 }
 
-/* Subtle artisanal paper grain texture */
-.bg-paper-grain {
-  background-image: radial-gradient(rgba(43, 27, 18, 0.035) 1px, transparent 0);
-  background-size: 24px 24px;
+@layer utilities {
+  .bg-latte-gradient {
+    background-color: #F8ECDC;
+    background-image:
+      radial-gradient(rgba(43, 27, 18, 0.045) 1px, transparent 0),
+      linear-gradient(160deg, #F8ECDC 0%, #EBD3B2 45%, #CFA97F 100%);
+    background-size: 20px 20px, 100% 100%;
+  }
+
+  .bg-roasted-gradient {
+    background-color: #2B1B12;
+    background-image: linear-gradient(135deg, #2B1B12 0%, #4A2E1C 55%, #6B4226 100%);
+  }
+
+  .btn-caramel {
+    background-color: #8A5330;
+    background-image: linear-gradient(135deg, #C98A4B 0%, #8A5330 100%);
+    color: #FFFFFF;
+    box-shadow: 0 10px 26px -4px rgba(138, 83, 48, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  }
+
+  .btn-caramel:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -4px rgba(138, 83, 48, 0.58);
+  }
+
+  .text-caramel-gradient {
+    background-image: linear-gradient(135deg, #C98A4B 0%, #8A5330 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer components {
+  .pinterest-card {
+    background: rgba(255, 250, 243, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(138, 83, 48, 0.22);
+    border-radius: var(--radius-card);
+    box-shadow:
+      0 12px 30px -10px rgba(43, 27, 18, 0.12),
+      0 2px 6px rgba(43, 27, 18, 0.05);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.35s ease;
+  }
+
+  .pinterest-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(138, 83, 48, 0.48);
+    box-shadow:
+      0 22px 45px -12px rgba(43, 27, 18, 0.2),
+      0 6px 16px -4px rgba(138, 83, 48, 0.18);
+  }
 }
 
 /* Custom scrollbar */
@@ -85,94 +135,16 @@ body {
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F3E8D8;
+  background: #EBD3B2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C6AD8F;
+  background: #A66533;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-caramel);
+  background: #8A5330;
 }
 
-/* Editorial Pinterest Card */
-.pinterest-card {
-  background: #FFFDF9;
-  border: 1px solid rgba(184, 116, 58, 0.16);
-  border-radius: var(--radius-card);
-  box-shadow:
-    0 10px 30px -10px rgba(43, 27, 18, 0.08),
-    0 2px 6px rgba(43, 27, 18, 0.04);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.35s ease;
-}
-
-.pinterest-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(184, 116, 58, 0.42);
-  box-shadow:
-    0 22px 45px -12px rgba(43, 27, 18, 0.14),
-    0 6px 16px -4px rgba(184, 116, 58, 0.12);
-}
-
-/* Keep compatibility for any legacy classes */
-.card-3d {
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-}
-.card-3d:hover {
-  transform: translateY(-6px);
-}
-
-.dual-glow-card {
-  background: #FFFDF9;
-  border: 1px solid rgba(184, 116, 58, 0.18);
-  box-shadow: 0 12px 32px -10px rgba(43, 27, 18, 0.09);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.35s ease;
-}
-.dual-glow-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(184, 116, 58, 0.48);
-  box-shadow: 0 22px 48px -12px rgba(43, 27, 18, 0.16);
-}
-
-.glass-luxury {
-  background: rgba(251, 243, 231, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(184, 116, 58, 0.22);
-}
-
-/* Animations */
-@keyframes spinSlow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spinSlow 24s linear infinite;
-}
-
-@keyframes floatGentle {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-float {
-  animation: floatGentle 5.5s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: floatGentle 6.5s ease-in-out infinite 1.8s;
-}
-
-/* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

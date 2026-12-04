@@ -61,16 +61,13 @@ export default function Collection() {
   return (
     <section
       id="collection"
-      className="relative py-16 sm:py-24 bg-[#FBF3E7] bg-paper-grain text-[#2B1B12] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-latte-gradient text-[#2B1B12] overflow-hidden"
     >
       <CafeDoodlesBg variant="collection" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
-            <span className="inline-block text-[11px] font-mono uppercase tracking-[0.2em] text-[#B8743A] font-semibold mb-2">
-              {t("collection.eyebrow", "Curated Menu")}
-            </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#2B1B12]">
               {t("collection.title", "Single-Origin Brews & Crafted Beverages")}
             </h2>
@@ -86,8 +83,8 @@ export default function Collection() {
                 }}
                 className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                   activeCategory === cat.id
-                    ? "bg-[#B8743A] text-white font-semibold shadow-[0_6px_18px_rgba(184,116,58,0.28)]"
-                    : "bg-[#FFFDF9] text-[#644C3D] border border-[#E9D8C0] hover:border-[#B8743A] hover:text-[#2B1B12]"
+                    ? "btn-caramel font-semibold"
+                    : "bg-[#FFFDF9]/85 text-[#4F3626] border border-[#8A5330]/20 hover:border-[#8A5330] hover:text-[#2B1B12]"
                 }`}
               >
                 {cat.label}
@@ -153,7 +150,7 @@ export default function Collection() {
                   </div>
 
                   <div className="pt-3 border-t border-[#E9D8C0]/80 flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-[#644C3D]">
+                    <span className="text-xs font-mono text-[#4F3626]">
                       {item.servingTemp === "Both"
                         ? t("collection.hot_iced", "Hot & Iced")
                         : item.servingTemp === "Hot"
@@ -234,13 +231,13 @@ export default function Collection() {
               <div className="p-5 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-[#B8743A] font-semibold">
+                    <span className="text-xs uppercase font-mono tracking-[0.16em] text-[#8A5330] font-semibold">
                       {selectedProduct.origin}
                     </span>
                     <h3 className="font-serif text-xl font-semibold text-[#2B1B12] mt-0.5 leading-tight">
                       {getItemName(selectedProduct)}
                     </h3>
-                    <p className="text-[10px] text-[#644C3D] font-mono mt-0.5">
+                    <p className="text-xs text-[#4F3626] font-mono mt-0.5">
                       {selectedProduct.servingTemp === "Both"
                         ? t("collection.hot_iced_available", "Hot & Iced Available")
                         : `${getServingTemp(selectedProduct.servingTemp)} ${t("collection.served", "Served")}`}
@@ -271,7 +268,7 @@ export default function Collection() {
                     {selectedProduct.notes.map((note, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wider text-[#B8743A] bg-[#FBF3E7] border border-[#E9D8C0]"
+                        className="px-2.5 py-0.5 rounded-full text-xs font-mono text-[#8A5330] bg-[#F6E9D7] border border-[#C9A27A]/40"
                       >
                         {note}
                       </span>
