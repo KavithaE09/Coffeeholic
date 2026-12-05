@@ -100,20 +100,20 @@ export default function CinematicReel() {
     <section
       ref={sectionRef}
       id="motion"
-      className="relative py-16 sm:py-24 bg-latte-gradient text-[#2B1B12] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-coffee-b text-[#FFF4E3] overflow-hidden"
     >
       <CafeDoodlesBg variant="motion" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         {/* Section Header */}
         <div className="mb-10">
-          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#2B1B12]">
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#FFF4E3]">
             {t("reel.title", "The Craft in Motion.")}
           </h2>
         </div>
 
         {/* Master Cinema Screen */}
-        <div className="relative rounded-[28px] overflow-hidden bg-[#2B1B12] border border-[#E9D8C0] shadow-[0_24px_60px_-12px_rgba(43,27,18,0.2)] mb-7">
+        <div className="relative rounded-[28px] overflow-hidden bg-[#1E120B] border border-[#FFF4E3]/15 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.5)] mb-7">
           <div className="relative aspect-video sm:aspect-[21/9] w-full overflow-hidden flex items-center justify-center">
             <video
               ref={videoRef}
@@ -172,23 +172,19 @@ export default function CinematicReel() {
                 onClick={() => setActiveClip(clip)}
                 className={`text-left rounded-[22px] p-5 transition-all duration-300 border cursor-pointer ${
                   isActive
-                    ? "bg-roasted-gradient text-[#F6E9D7] border-[#4A2E1C] shadow-lg"
-                    : "pinterest-card text-[#2B1B12]"
+                    ? "bg-[#1E120B] text-[#FFF4E3] border-[#C98A4B]/50 shadow-lg"
+                    : "pinterest-card text-[#FFF4E3]"
                 }`}
               >
                 <span
                   className={`text-xs font-mono uppercase tracking-[0.14em] ${
-                    isActive ? "text-[#FFC629]" : "text-[#8A5330]"
+                    isActive ? "text-[#FFC629]" : "text-[#E3A86B]"
                   }`}
                 >
                   {clip.subtitle}
                 </span>
-                <h4 className="font-serif text-lg font-semibold mt-1">{clip.title}</h4>
-                <p
-                  className={`text-xs mt-1 line-clamp-2 ${
-                    isActive ? "text-[#E9D8C0]/80" : "text-[#644C3D]"
-                  }`}
-                >
+                <h4 className="font-serif text-lg font-semibold mt-1 text-[#FFF4E3]">{clip.title}</h4>
+                <p className="text-xs mt-1 line-clamp-2 text-[#FFF4E3]/75">
                   {clip.description}
                 </p>
               </button>

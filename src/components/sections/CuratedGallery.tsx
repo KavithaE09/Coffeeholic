@@ -31,14 +31,14 @@ export default function CuratedGallery() {
   return (
     <section
       id="gallery"
-      className="relative py-16 sm:py-24 bg-latte-gradient text-[#2B1B12] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-coffee-a text-[#FFF4E3] overflow-hidden"
     >
       <CafeDoodlesBg variant="gallery" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="mb-10">
-          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#2B1B12]">
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#FFF4E3]">
             {t("gallery.title", "Scenes from the Cafe.")}
           </h2>
         </div>
@@ -57,7 +57,7 @@ export default function CuratedGallery() {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.55, delay: index * 0.06 }}
                 onClick={() => setActiveItem(item)}
-                className={`w-full break-inside-avoid group relative rounded-[24px] overflow-hidden cursor-pointer border border-[#E9D8C0] shadow-[0_14px_34px_-12px_rgba(43,27,18,0.16)] ${aspectClass}`}
+                className={`w-full break-inside-avoid group relative rounded-[24px] overflow-hidden cursor-pointer border border-[#FFF4E3]/15 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.45)] ${aspectClass}`}
               >
                 <Image
                   src={item.image}
@@ -120,7 +120,7 @@ export default function CuratedGallery() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative max-w-3xl w-full bg-[#FFFDF9] border border-[#E9D8C0] rounded-[28px] overflow-hidden shadow-2xl z-10 text-[#2B1B12]"
+              className="relative max-w-3xl w-full bg-[#2B1B12] border border-[#FFF4E3]/20 rounded-[28px] overflow-hidden shadow-2xl z-10 text-[#FFF4E3]"
             >
               <div className="relative aspect-[16/10] w-full">
                 <Image
@@ -132,7 +132,7 @@ export default function CuratedGallery() {
                 />
                 <button
                   onClick={() => setActiveItem(null)}
-                  className="absolute top-4 right-4 p-2 rounded-full bg-[#2B1B12]/80 text-white hover:bg-[#B8743A] transition-colors cursor-pointer"
+                  className="absolute top-4 right-4 p-2 rounded-full bg-[#1E120B]/80 text-[#FFF4E3] hover:bg-[#C98A4B] transition-colors cursor-pointer"
                   aria-label="Close lightbox"
                 >
                   <X className="w-5 h-5" />
@@ -141,19 +141,19 @@ export default function CuratedGallery() {
 
               <div className="p-6 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs font-mono text-[#B8743A] uppercase tracking-wider font-semibold">
+                  <span className="text-xs font-mono text-[#E3A86B] uppercase tracking-wider font-semibold">
                     {activeItem.category} • CoffeeHOLIC Archive
                   </span>
-                  <h3 className="font-serif text-2xl font-semibold text-[#2B1B12]">
+                  <h3 className="font-serif text-2xl font-semibold text-[#FFF4E3]">
                     {t(`gallery.${activeItem.id}.title`, activeItem.title)}
                   </h3>
-                  <p className="text-xs text-[#644C3D] mt-1">
+                  <p className="text-xs text-[#FFF4E3]/75 mt-1">
                     {t(`gallery.${activeItem.id}.subtitle`, activeItem.subtitle)}
                   </p>
                 </div>
                 <button
                   onClick={() => setActiveItem(null)}
-                  className="px-5 py-2 rounded-full border border-[#E9D8C0] text-xs uppercase tracking-wider text-[#2B1B12] hover:border-[#B8743A] hover:text-[#B8743A] cursor-pointer"
+                  className="px-5 py-2 rounded-full border border-[#FFF4E3]/25 text-xs uppercase tracking-wider text-[#FFF4E3] hover:border-[#E3A86B] hover:text-[#E3A86B] cursor-pointer"
                 >
                   {t("common.close", "Close")}
                 </button>

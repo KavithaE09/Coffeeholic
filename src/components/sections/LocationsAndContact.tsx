@@ -16,7 +16,7 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
   const location = locationsData[0];
 
   return (
-    <section id="locations" className="relative py-16 sm:py-24 bg-latte-gradient text-[#2B1B12] overflow-hidden">
+    <section id="locations" className="relative py-16 sm:py-24 bg-coffee-b text-[#FFF4E3] overflow-hidden">
       <CafeDoodlesBg variant="locations" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -28,7 +28,7 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
           transition={{ duration: 0.6 }}
           className="mb-10"
         >
-          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#2B1B12]">
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#FFF4E3]">
             {t("loc.title", "Visit Our Cafe.")}
           </h2>
         </motion.div>
@@ -42,64 +42,63 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pinterest-card rounded-[28px] p-6 sm:p-10 relative overflow-hidden"
         >
           {/* Top Amber Light Bar */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#8B5E33] to-transparent opacity-80" />
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#C98A4B] to-transparent opacity-80" />
 
           {/* Left: Location Details & Contact */}
           <div className="lg:col-span-6 space-y-6 flex flex-col justify-between">
             <div>
-              
-              <h3 className="font-serif text-3xl sm:text-4xl text-[#2C1F18] mb-2 font-normal">
+              <h3 className="font-serif text-3xl sm:text-4xl text-[#FFF4E3] mb-2 font-normal">
                 {location.name}
               </h3>
-              <p className="text-sm text-[#6D5345] font-light italic mb-6">
+              <p className="text-sm text-[#FFF4E3]/75 font-light italic mb-6">
                 &ldquo;{t("loc.tagline", location.tagline)}&rdquo;
               </p>
 
-              <div className="space-y-4 text-xs sm:text-sm text-[#4A352B]">
+              <div className="space-y-4 text-xs sm:text-sm text-[#FFF4E3]/80">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#8B5E33] mt-1 shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#FFC629] mt-1 shrink-0" />
                   <div>
-                    <p className="font-medium text-[#2C1F18]">{t("loc.district", location.district)}</p>
-                    <p className="opacity-80 font-light text-[#5A453A]">{location.address}</p>
-                    <p className="opacity-80 font-light text-[#5A453A]">{t("loc.city", location.city)}</p>
+                    <p className="font-medium text-[#FFF4E3]">{t("loc.district", location.district)}</p>
+                    <p className="opacity-80 font-light">{location.address}</p>
+                    <p className="opacity-80 font-light">{t("loc.city", location.city)}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#8B5E33] mt-1 shrink-0" />
+                  <Clock className="w-4 h-4 text-[#FFC629] mt-1 shrink-0" />
                   <div>
-                    <p className="font-medium text-[#2C1F18]">{t("loc.hours_label", "Operating Hours")}</p>
-                    <p className="opacity-80 font-light text-[#5A453A]">{t("loc.hours_val", location.hours)}</p>
+                    <p className="font-medium text-[#FFF4E3]">{t("loc.hours_label", "Operating Hours")}</p>
+                    <p className="opacity-80 font-light">{t("loc.hours_val", location.hours)}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#8B5E33] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#FFC629] shrink-0" />
                   <a
                     href={`tel:${location.phone.replace(/[^0-9+]/g, "")}`}
-                    className="hover:text-[#8B5E33] transition-colors font-mono text-[#5A453A]"
+                    className="hover:text-[#E3A86B] transition-colors font-mono"
                   >
                     {location.phone}
                   </a>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-[#8B5E33] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#FFC629] shrink-0" />
                   <a
                     href={`mailto:${location.email}`}
-                    className="hover:text-[#8B5E33] transition-colors font-mono text-[#5A453A]"
+                    className="hover:text-[#E3A86B] transition-colors font-mono"
                   >
                     {location.email}
                   </a>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <InstagramIcon className="w-4 h-4 text-[#8B5E33] shrink-0" />
+                  <InstagramIcon className="w-4 h-4 text-[#FFC629] shrink-0" />
                   <a
                     href={`https://instagram.com/${location.instagram.replace("@", "")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#8B5E33] transition-colors font-mono flex items-center gap-1.5 text-[#5A453A]"
+                    className="hover:text-[#E3A86B] transition-colors font-mono flex items-center gap-1.5"
                   >
                     {location.instagram}
                     <ExternalLink className="w-3 h-3 opacity-60" />
@@ -119,19 +118,13 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
                 <MapPin className="w-3.5 h-3.5 text-white" />
                 {t("loc.directions", "Open in Google Maps")}
               </a>
-              <button
-                onClick={onOpenReservation}
-                className="px-6 py-3 rounded-full border border-[#2B1B12]/25 hover:border-[#B8743A] text-[#2B1B12] hover:text-[#B8743A] font-medium text-xs uppercase tracking-widest transition-all cursor-pointer"
-              >
-                {t("nav.book_table", "Book a Table")}
-              </button>
             </div>
           </div>
 
           {/* Right: Map & Photo */}
           <div className="lg:col-span-6 flex flex-col gap-4">
             {/* Google Maps Embed */}
-            <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#E2D5C8] bg-[#F7F2EC]">
+            <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[#FFF4E3]/15 bg-[#1E120B]">
               <iframe
                 title="CoffeeHolic Pattaya Google Map"
                 src={location.mapEmbedUrl}

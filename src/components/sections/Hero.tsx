@@ -126,23 +126,26 @@ export default function Hero({ onOpenReservation }: HeroProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[linear-gradient(160deg,#F8ECDC_0%,#EBD3B2_45%,#CFA97F_100%)] text-[#2B1B12] pt-24 sm:pt-28 lg:pt-24 pb-12 sm:pb-16 overflow-x-hidden"
+      style={{
+        background: "linear-gradient(135deg, #6B4226 0%, #4A2E1C 45%, #2B1B12 100%)",
+      }}
+      className="relative text-[#FFF4E3] pt-24 sm:pt-28 lg:pt-24 pb-12 sm:pb-16 overflow-x-hidden"
     >
-      {/* Subtle 4.5% Paper Grain Overlay */}
+      {/* Subtle 5% lighter-brown coffee-bean grain texture */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
         style={{
-          backgroundImage: "radial-gradient(rgba(43, 27, 18, 0.045) 1px, transparent 0)",
+          backgroundImage: "radial-gradient(rgba(201, 138, 75, 0.055) 1.2px, transparent 0)",
           backgroundSize: "20px 20px",
         }}
         aria-hidden="true"
       />
-      {/* Soft radial glow of #FFF4E3 near the blob */}
+      {/* Soft warm glow behind the blob */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
         style={{
           background:
-            "radial-gradient(circle at 72% 40%, rgba(255, 244, 227, 0.78) 0%, rgba(255, 244, 227, 0.25) 38%, transparent 65%)",
+            "radial-gradient(ellipse 55% 65% at 75% 45%, rgba(201, 138, 75, 0.35) 0%, rgba(201, 138, 75, 0) 70%)",
         }}
         aria-hidden="true"
       />
@@ -173,8 +176,8 @@ export default function Hero({ onOpenReservation }: HeroProps) {
         <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-6">
           {/* LEFT COLUMN (~45%) */}
           <div className="w-full lg:w-[45%] min-w-0 text-center lg:text-left flex flex-col items-center lg:items-start">
-            {/* Clean 2-Line Editorial Headline (no orphan 'of') */}
-            <h1 className="font-serif text-[2rem] sm:text-[2.75rem] lg:text-[2.95rem] xl:text-[3.45rem] font-semibold tracking-tight text-[#2B1B12] leading-[1.1] mb-5 w-full">
+            {/* Clean 2-Line Editorial Headline */}
+            <h1 className="font-serif text-[2rem] sm:text-[2.75rem] lg:text-[2.95rem] xl:text-[3.45rem] font-semibold tracking-tight text-[#FFF4E3] leading-[1.1] mb-5 w-full">
               <span className="block overflow-hidden">
                 <motion.span
                   initial={{ y: "100%" }}
@@ -192,7 +195,7 @@ export default function Hero({ onOpenReservation }: HeroProps) {
                   transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                   className="block"
                 >
-                  <span className="italic font-medium text-caramel-gradient">
+                  <span className="italic font-medium bg-[linear-gradient(135deg,#E3A86B_0%,#C98A4B_100%)] bg-clip-text text-transparent">
                     {t("hero.headline_coffee", "Coffee")}
                   </span>{" "}
                   {t("hero.headline_ritual", "Ritual.")}
@@ -205,7 +208,7 @@ export default function Hero({ onOpenReservation }: HeroProps) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.22 }}
-              className="text-sm sm:text-base text-[#4F3626] max-w-md leading-relaxed line-clamp-2 mb-7"
+              className="text-sm sm:text-base text-[#FFF4E3]/80 max-w-md leading-relaxed line-clamp-2 mb-7"
             >
               {t(
                 "hero.subtext",
@@ -221,24 +224,24 @@ export default function Hero({ onOpenReservation }: HeroProps) {
               className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 sm:gap-4"
             >
               <a href="#collection" className="inline-block">
-                <MagneticButton className="px-7 py-3.5 rounded-full bg-[linear-gradient(135deg,#C98A4B_0%,#8A5330_100%)] text-white font-semibold text-xs uppercase tracking-[0.16em] shadow-[0_10px_26px_-4px_rgba(138,83,48,0.45)] hover:brightness-105 hover:-translate-y-0.5 transition-all cursor-pointer">
+                <MagneticButton className="px-7 py-3.5 rounded-full bg-[linear-gradient(135deg,#C98A4B_0%,#8A5330_100%)] text-white font-semibold text-xs uppercase tracking-[0.16em] shadow-[0_10px_26px_-4px_rgba(201,138,75,0.35)] hover:brightness-105 hover:-translate-y-0.5 transition-all cursor-pointer">
                   {t("hero.explore", "Explore Collection")}
                 </MagneticButton>
               </a>
 
               <a
                 href="#experience"
-                className="px-6 py-3.5 rounded-full border border-[#8A5330]/45 hover:border-[#8A5330] text-[#4F3626] hover:text-[#2B1B12] font-medium text-xs uppercase tracking-[0.15em] transition-all bg-[#FFF4E3]/70"
+                className="px-6 py-3.5 rounded-full border border-[#FFF4E3]/65 hover:border-[#FFF4E3] text-[#FFF4E3] hover:bg-[#FFF4E3]/10 font-medium text-xs uppercase tracking-[0.15em] transition-all bg-transparent"
               >
                 {t("hero.cafe_bar", "Cafe & Bar")}
               </a>
 
               <a
                 href="#motion"
-                className="inline-flex items-center gap-2.5 pl-1 pr-3 py-1.5 rounded-full group text-[#2B1B12] hover:text-[#8A5330] transition-colors"
+                className="inline-flex items-center gap-2.5 pl-1 pr-3 py-1.5 rounded-full group text-[#FFF4E3] hover:text-[#E3A86B] transition-colors"
                 aria-label="Watch Video"
               >
-                <span className="w-10 h-10 rounded-full border border-[#2B1B12]/30 group-hover:border-[#8A5330] group-hover:bg-[#8A5330] group-hover:text-white flex items-center justify-center transition-all shadow-sm">
+                <span className="w-10 h-10 rounded-full border border-[#FFF4E3]/65 group-hover:border-[#E3A86B] group-hover:bg-[#E3A86B] group-hover:text-[#1E120B] flex items-center justify-center transition-all">
                   <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />
                 </span>
                 <span className="text-xs font-medium tracking-wide">
@@ -309,14 +312,14 @@ export default function Hero({ onOpenReservation }: HeroProps) {
               <motion.div
                 animate={{ y: [0, -7, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                className="hidden sm:flex items-center gap-3 absolute top-12 left-2 lg:-left-4 px-4 py-3 rounded-2xl bg-[#FFFDF9]/92 backdrop-blur-md border border-[#E8CFAE] shadow-[0_14px_32px_rgba(43,27,18,0.14)] z-30"
+                className="hidden sm:flex items-center gap-3 absolute top-12 left-2 lg:-left-4 px-4 py-3 rounded-2xl bg-[#FFF4E3]/12 backdrop-blur-md border border-[#FFF4E3]/20 shadow-[0_14px_32px_rgba(0,0,0,0.3)] z-30"
               >
-                <div className="w-9 h-9 rounded-xl bg-[#FFC629]/20 flex items-center justify-center text-[#8A5330]">
-                  <Star className="w-4 h-4 fill-[#FFC629] text-[#8A5330]" />
+                <div className="w-9 h-9 rounded-xl bg-[#FFC629]/20 flex items-center justify-center text-[#FFC629]">
+                  <Star className="w-4 h-4 fill-[#FFC629] text-[#FFC629]" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#2B1B12] leading-none">5.0 ★</p>
-                  <p className="text-xs text-[#4F3626] mt-0.5">
+                  <p className="text-sm font-bold text-[#FFF4E3] leading-none">5.0 ★</p>
+                  <p className="text-xs text-[#FFF4E3]/80 mt-0.5">
                     {t("hero.google_verified", "Google Verified")}
                   </p>
                 </div>

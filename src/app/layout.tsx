@@ -122,7 +122,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#FBF3E7] text-[#2B1B12] font-sans selection:bg-[#B8743A] selection:text-[#FFFFFF]">
+      <body className="min-h-screen bg-[#2B1B12] text-[#FFF4E3] font-sans selection:bg-[#C98A4B] selection:text-[#1E120B]">
         <LanguageProvider>
           <LenisProvider>
             <CustomCursor />

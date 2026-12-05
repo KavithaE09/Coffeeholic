@@ -62,13 +62,13 @@ export default function LanguageSwitcher({
         aria-haspopup="listbox"
         className={`flex items-center gap-2 rounded-full transition-all duration-300 focus:outline-none cursor-pointer ${
           variant === "mobile"
-            ? "p-2 bg-[#E9D8C0]/70 border border-[#B8743A]/25 text-[#2B1B12] hover:text-[#B8743A]"
-            : "px-3 py-2 rounded-full bg-[#FBF3E7]/90 border border-[#B8743A]/30 hover:border-[#B8743A] hover:bg-[#E9D8C0]/50 text-[#2B1B12] shadow-sm"
-        } ${isOpen ? "border-[#B8743A] text-[#B8743A]" : ""}`}
+            ? "p-2 bg-[#FFF4E3]/10 border border-[#FFF4E3]/20 text-[#FFF4E3] hover:text-[#E3A86B]"
+            : "px-3 py-2 rounded-full bg-[#FFF4E3]/10 border border-[#FFF4E3]/20 hover:border-[#E3A86B] hover:bg-[#FFF4E3]/15 text-[#FFF4E3] shadow-sm"
+        } ${isOpen ? "border-[#E3A86B] text-[#E3A86B]" : ""}`}
       >
-        <Languages className="w-4 h-4 text-[#B8743A]" />
+        <Languages className="w-4 h-4 text-[#E3A86B]" />
         {variant === "desktop" && (
-          <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-[#2B1B12]">
+          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#FFF4E3]">
             {currentLang.countryCode}
           </span>
         )}

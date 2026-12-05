@@ -54,7 +54,7 @@ export default function BrandStory() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative py-16 sm:py-24 bg-latte-gradient text-[#2B1B12] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-coffee-a text-[#FFF4E3] overflow-hidden"
     >
       <CafeDoodlesBg variant="story" />
 
@@ -62,7 +62,7 @@ export default function BrandStory() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left: Rounded Editorial Image */}
           <div className="lg:col-span-6 story-reveal">
-            <div className="relative w-full h-[420px] sm:h-[520px] lg:h-[580px] rounded-[32px] overflow-hidden border border-[#E9D8C0] shadow-[0_24px_60px_-15px_rgba(43,27,18,0.18)]">
+            <div className="relative w-full h-[420px] sm:h-[520px] lg:h-[580px] rounded-[32px] overflow-hidden border border-[#FFF4E3]/15 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.5)]">
               <Image
                 src="/assets/real/storefront.jpeg"
                 alt="CoffeeHOLIC Cafe & Bar - Pattaya"
@@ -70,8 +70,8 @@ export default function BrandStory() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center hover:scale-[1.03] transition-transform duration-700 ease-out"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#2B1B12]/35 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-5 left-5 px-4 py-2 rounded-full bg-[#FBF3E7]/90 backdrop-blur-md border border-[#E9D8C0] text-xs font-mono text-[#2B1B12] shadow-sm">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1E120B]/45 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-5 left-5 px-4 py-2 rounded-full bg-[#1E120B]/80 backdrop-blur-md border border-[#FFF4E3]/15 text-xs font-mono text-[#FFF4E3] shadow-sm">
                 Jomtien • Pattaya
               </div>
             </div>
@@ -79,13 +79,13 @@ export default function BrandStory() {
 
           {/* Right: Editorial Narrative + 3 Pillars */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-            <h2 className="story-reveal font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight text-[#2B1B12] leading-[1.12]">
+            <h2 className="story-reveal font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight text-[#FFF4E3] leading-[1.12]">
               {t("story.title", "From Sacred Highlands to Pattaya Shores")}
             </h2>
 
-            <div className="story-reveal w-20 h-0.5 bg-[#8A5330] rounded-full" />
+            <div className="story-reveal w-20 h-0.5 bg-[#C98A4B] rounded-full" />
 
-            <div className="story-reveal space-y-4 text-[#4F3626] text-sm sm:text-base leading-relaxed">
+            <div className="story-reveal space-y-4 text-[#FFF4E3]/75 text-sm sm:text-base leading-relaxed">
               <p>
                 {t(
                   "story.p1",
@@ -109,13 +109,13 @@ export default function BrandStory() {
                     key={idx}
                     className="pinterest-card p-4 flex flex-col gap-2"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-[#FBF3E7] border border-[#E9D8C0] flex items-center justify-center text-[#B8743A]">
+                    <div className="w-8 h-8 rounded-xl bg-[#FFF4E3]/10 border border-[#FFF4E3]/15 flex items-center justify-center text-[#FFC629]">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="font-serif text-sm font-semibold text-[#2B1B12]">
+                    <h3 className="font-serif text-sm font-semibold text-[#FFF4E3]">
                       {p.title}
                     </h3>
-                    <p className="text-xs text-[#644C3D] leading-snug">
+                    <p className="text-xs text-[#FFF4E3]/75 leading-snug">
                       {p.desc}
                     </p>
                   </div>

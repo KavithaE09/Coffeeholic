@@ -86,42 +86,28 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
   return (
     <section
       id="experience"
-      className={`relative py-16 sm:py-24 overflow-hidden transition-colors duration-700 ${
-        isNight
-          ? "bg-roasted-gradient text-[#F6E9D7]"
-          : "bg-latte-gradient text-[#2B1B12]"
+      className={`relative py-16 sm:py-24 overflow-hidden transition-colors duration-700 text-[#FFF4E3] ${
+        isNight ? "bg-[#1E120B]" : "bg-coffee-a"
       }`}
     >
-      {!isNight && <CafeDoodlesBg variant="experience" />}
+      <CafeDoodlesBg variant="experience" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header + Day/Night Toggle */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
-            <h2
-              className={`font-serif text-3xl sm:text-5xl font-semibold tracking-tight ${
-                isNight ? "text-[#F6E9D7]" : "text-[#2B1B12]"
-              }`}
-            >
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#FFF4E3]">
               {t("exp.section_title", "Day Slow Bar • Night Lounge.")}
             </h2>
           </div>
 
-          <div
-            className={`flex items-center rounded-full p-1.5 border shadow-sm self-start md:self-auto ${
-              isNight
-                ? "bg-[#2B1B12]/75 border-[#C98A4B]/35"
-                : "bg-[#FFFDF9]/75 border-[#8A5330]/20"
-            }`}
-          >
+          <div className="flex items-center rounded-full p-1.5 border border-[#FFF4E3]/15 bg-[#1E120B]/55 shadow-sm self-start md:self-auto">
             <button
               onClick={() => setActiveMood("day")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                 activeMood === "day"
                   ? "btn-caramel font-semibold"
-                  : isNight
-                  ? "text-[#E8CFAE]/80 hover:text-white"
-                  : "text-[#4F3626] hover:text-[#2B1B12]"
+                  : "text-[#FFF4E3]/75 hover:text-[#FFF4E3]"
               }`}
             >
               <Sun className="w-3.5 h-3.5" />
@@ -131,8 +117,8 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
               onClick={() => setActiveMood("night")}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                 activeMood === "night"
-                  ? "bg-[#FFC629] text-[#2B1B12] font-semibold shadow-md"
-                  : "text-[#644C3D] hover:text-[#2B1B12]"
+                  ? "bg-[#FFC629] text-[#1E120B] font-semibold shadow-md"
+                  : "text-[#FFF4E3]/75 hover:text-[#FFF4E3]"
               }`}
             >
               <Moon className="w-3.5 h-3.5" />
@@ -153,11 +139,7 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
           >
             {/* Image Side */}
             <div className="lg:col-span-7">
-              <div
-                className={`relative aspect-[4/3] w-full min-h-[380px] sm:min-h-[460px] rounded-[28px] overflow-hidden border shadow-[0_24px_55px_-12px_rgba(43,27,18,0.22)] ${
-                  isNight ? "border-[#FFC629]/30" : "border-[#E9D8C0]"
-                }`}
-              >
+              <div className="relative aspect-[4/3] w-full min-h-[380px] sm:min-h-[460px] rounded-[28px] overflow-hidden border border-[#FFF4E3]/15 shadow-[0_24px_55px_-12px_rgba(0,0,0,0.45)]">
                 <Image
                   src={current.image}
                   alt={current.title}
@@ -166,7 +148,7 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
                   className="object-cover object-center"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
-                <div className="absolute bottom-5 left-5 px-4 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-xs font-mono text-[#F6E9D7] border border-white/15">
+                <div className="absolute bottom-5 left-5 px-4 py-1.5 rounded-full bg-[#1E120B]/75 backdrop-blur-md text-xs font-mono text-[#FFF4E3] border border-white/15">
                   {current.subtitle}
                 </div>
               </div>
@@ -175,18 +157,10 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
             {/* Content & Feature Cards */}
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <h3
-                  className={`font-serif text-3xl sm:text-4xl font-semibold leading-tight mb-2 ${
-                    isNight ? "text-[#FBF3E7]" : "text-[#2B1B12]"
-                  }`}
-                >
+                <h3 className="font-serif text-3xl sm:text-4xl font-semibold leading-tight mb-2 text-[#FFF4E3]">
                   {current.title}
                 </h3>
-                <p
-                  className={`text-sm leading-relaxed ${
-                    isNight ? "text-[#E9D8C0]/85" : "text-[#644C3D]"
-                  }`}
-                >
+                <p className="text-sm leading-relaxed text-[#FFF4E3]/75">
                   {current.description}
                 </p>
               </div>
@@ -197,35 +171,17 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
                   return (
                     <div
                       key={idx}
-                      className={`p-4 rounded-[20px] border transition-all duration-300 hover:-translate-y-1 ${
-                        isNight
-                          ? "bg-[#3B261A] border-[#FFC629]/20 hover:border-[#FFC629]/50"
-                          : "pinterest-card"
-                      }`}
+                      className="pinterest-card p-4"
                     >
                       <div className="flex items-center gap-2.5 mb-2">
-                        <div
-                          className={`p-1.5 rounded-xl ${
-                            isNight
-                              ? "bg-[#2B1B12] text-[#FFC629]"
-                              : "bg-[#FBF3E7] text-[#B8743A]"
-                          }`}
-                        >
+                        <div className="p-1.5 rounded-xl bg-[#FFF4E3]/10 text-[#FFC629]">
                           <Icon className="w-4 h-4" />
                         </div>
-                        <h4
-                          className={`font-serif text-sm font-semibold ${
-                            isNight ? "text-[#FBF3E7]" : "text-[#2B1B12]"
-                          }`}
-                        >
+                        <h4 className="font-serif text-sm font-semibold text-[#FFF4E3]">
                           {feat.title}
                         </h4>
                       </div>
-                      <p
-                        className={`text-xs leading-relaxed ${
-                          isNight ? "text-[#E9D8C0]/75" : "text-[#644C3D]"
-                        }`}
-                      >
+                      <p className="text-xs leading-relaxed text-[#FFF4E3]/75">
                         {feat.desc}
                       </p>
                     </div>
@@ -233,28 +189,11 @@ export default function AtelierExperience({ onOpenReservation }: AtelierExperien
                 })}
               </div>
 
-              <div
-                className={`pt-4 border-t flex flex-wrap items-center justify-between gap-3 text-xs font-mono ${
-                  isNight
-                    ? "border-white/10 text-[#E9D8C0]/75"
-                    : "border-[#E9D8C0] text-[#644C3D]"
-                }`}
-              >
+              <div className="pt-4 border-t border-[#FFF4E3]/12 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#FFF4E3]/75">
                 <span>{t("exp.walkin_note", "No reservation required for slow bar counter")}</span>
-                {onOpenReservation ? (
-                  <button
-                    onClick={onOpenReservation}
-                    className={`font-semibold underline underline-offset-4 cursor-pointer ${
-                      isNight ? "text-[#FFC629]" : "text-[#B8743A]"
-                    }`}
-                  >
-                    {t("nav.book_table", "Book a Table")}
-                  </button>
-                ) : (
-                  <span className={isNight ? "text-[#FFC629]" : "text-[#B8743A]"}>
-                    {t("exp.walkins_welcome", "Walk-ins welcome")}
-                  </span>
-                )}
+                <span className="text-[#E3A86B] font-semibold">
+                  {t("exp.walkins_welcome", "Walk-ins welcome")}
+                </span>
               </div>
             </div>
           </motion.div>

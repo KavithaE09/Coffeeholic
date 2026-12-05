@@ -13,7 +13,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-roasted-gradient text-[#F6E9D7] pt-16 pb-10 overflow-hidden">
+    <footer className="relative bg-[#1E120B] text-[#FFF4E3] pt-16 pb-10 overflow-hidden">
       {/* Top Caramel Hairline Accent */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FFC629]/50 to-transparent" />
 

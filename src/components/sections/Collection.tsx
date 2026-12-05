@@ -61,14 +61,14 @@ export default function Collection() {
   return (
     <section
       id="collection"
-      className="relative py-16 sm:py-24 bg-latte-gradient text-[#2B1B12] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-coffee-b text-[#FFF4E3] overflow-hidden"
     >
       <CafeDoodlesBg variant="collection" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#2B1B12]">
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#FFF4E3]">
               {t("collection.title", "Single-Origin Brews & Crafted Beverages")}
             </h2>
           </div>
@@ -84,7 +84,7 @@ export default function Collection() {
                 className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                   activeCategory === cat.id
                     ? "btn-caramel font-semibold"
-                    : "bg-[#FFFDF9]/85 text-[#4F3626] border border-[#8A5330]/20 hover:border-[#8A5330] hover:text-[#2B1B12]"
+                    : "bg-[#FFF4E3]/10 text-[#FFF4E3]/80 border border-[#FFF4E3]/15 hover:border-[#E3A86B] hover:text-[#FFF4E3]"
                 }`}
               >
                 {cat.label}
@@ -108,7 +108,7 @@ export default function Collection() {
                 className="pinterest-card group relative overflow-hidden cursor-pointer flex flex-col justify-between"
               >
                 {/* Product Image Container */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E9D8C0]/40">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#2B1B12]/40">
                   <Image
                     src={item.image}
                     alt={item.name}
@@ -122,35 +122,35 @@ export default function Collection() {
                 <div className="p-6 flex flex-col flex-grow justify-between">
                   <div>
                     <div className="flex items-baseline justify-between gap-2 mb-1.5">
-                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#2B1B12] group-hover:text-[#B8743A] transition-colors leading-snug">
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#FFF4E3] group-hover:text-[#E3A86B] transition-colors leading-snug">
                         {getItemName(item)}
                       </h3>
                       <div className="text-right shrink-0">
                         {item.priceHotTHB && item.priceIcedTHB ? (
-                          <div className="text-xs sm:text-sm font-mono text-[#B8743A] font-semibold whitespace-nowrap">
-                            <span className="text-[#644C3D] text-[10px]">{t("common.hot", "HOT")} </span>฿{item.priceHotTHB}
-                            <span className="text-[#E9D8C0] mx-1">/</span>
-                            <span className="text-[#644C3D] text-[10px]">{t("common.iced", "ICED")} </span>฿{item.priceIcedTHB}
+                          <div className="text-xs sm:text-sm font-mono text-[#E3A86B] font-semibold whitespace-nowrap">
+                            <span className="text-[#FFF4E3]/70 text-xs">{t("common.hot", "HOT")} </span>฿{item.priceHotTHB}
+                            <span className="text-[#FFF4E3]/30 mx-1">/</span>
+                            <span className="text-[#FFF4E3]/70 text-xs">{t("common.iced", "ICED")} </span>฿{item.priceIcedTHB}
                           </div>
                         ) : (
-                          <span className="font-mono text-base font-semibold text-[#B8743A]">
+                          <span className="font-mono text-base font-semibold text-[#E3A86B]">
                             ฿{item.priceTHB}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <p className="text-xs font-mono text-[#B8743A] tracking-wider mb-2">
+                    <p className="text-xs font-mono text-[#C98A4B] tracking-wider mb-2">
                       {item.origin}
                     </p>
 
-                    <p className="text-xs sm:text-sm text-[#644C3D] line-clamp-2 leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm text-[#FFF4E3]/75 line-clamp-2 leading-relaxed mb-4">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-[#E9D8C0]/80 flex items-center justify-between">
-                    <span className="text-xs font-mono text-[#4F3626]">
+                  <div className="pt-3 border-t border-[#FFF4E3]/12 flex items-center justify-between">
+                    <span className="text-xs font-mono text-[#FFF4E3]/70">
                       {item.servingTemp === "Both"
                         ? t("collection.hot_iced", "Hot & Iced")
                         : item.servingTemp === "Hot"
@@ -164,7 +164,7 @@ export default function Collection() {
                         : item.servingTemp}
                     </span>
 
-                    <span className="text-xs font-mono uppercase tracking-wider text-[#B8743A] group-hover:translate-x-1 transition-transform font-semibold">
+                    <span className="text-xs font-mono uppercase tracking-wider text-[#E3A86B] group-hover:translate-x-1 transition-transform font-semibold">
                       {t("collection.details", "Details")} &rarr;
                     </span>
                   </div>
@@ -179,7 +179,7 @@ export default function Collection() {
           <div className="mt-12 flex justify-center">
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="px-8 py-3.5 rounded-full bg-[#2B1B12] hover:bg-[#B8743A] text-[#FBF3E7] font-semibold text-xs uppercase tracking-[0.2em] transition-all duration-300 shadow-md flex items-center gap-3 cursor-pointer"
+              className="btn-caramel px-8 py-3.5 rounded-full font-semibold text-xs uppercase tracking-[0.2em] flex items-center gap-3 cursor-pointer"
             >
               <span>
                 {isExpanded
@@ -209,7 +209,7 @@ export default function Collection() {
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="relative w-full max-w-sm bg-[#FFFDF9] border border-[#E9D8C0] rounded-[28px] overflow-hidden shadow-2xl z-10 text-[#2B1B12]"
+              className="relative w-full max-w-sm bg-[#2B1B12] border border-[#FFF4E3]/20 rounded-[28px] overflow-hidden shadow-2xl z-10 text-[#FFF4E3]"
             >
               <div className="relative aspect-[4/3] w-full">
                 <Image
@@ -221,7 +221,7 @@ export default function Collection() {
                 />
                 <button
                   onClick={() => setSelectedProduct(null)}
-                  className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-[#2B1B12]/75 text-white hover:bg-[#B8743A] transition-colors text-base cursor-pointer"
+                  className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-[#1E120B]/80 text-[#FFF4E3] hover:bg-[#C98A4B] transition-colors text-base cursor-pointer"
                   aria-label="Close modal"
                 >
                   &times;
@@ -231,13 +231,13 @@ export default function Collection() {
               <div className="p-5 space-y-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="text-xs uppercase font-mono tracking-[0.16em] text-[#8A5330] font-semibold">
+                    <span className="text-xs uppercase font-mono tracking-[0.16em] text-[#E3A86B] font-semibold">
                       {selectedProduct.origin}
                     </span>
-                    <h3 className="font-serif text-xl font-semibold text-[#2B1B12] mt-0.5 leading-tight">
+                    <h3 className="font-serif text-xl font-semibold text-[#FFF4E3] mt-0.5 leading-tight">
                       {getItemName(selectedProduct)}
                     </h3>
-                    <p className="text-xs text-[#4F3626] font-mono mt-0.5">
+                    <p className="text-xs text-[#FFF4E3]/70 font-mono mt-0.5">
                       {selectedProduct.servingTemp === "Both"
                         ? t("collection.hot_iced_available", "Hot & Iced Available")
                         : `${getServingTemp(selectedProduct.servingTemp)} ${t("collection.served", "Served")}`}
@@ -245,12 +245,12 @@ export default function Collection() {
                   </div>
                   <div className="text-right shrink-0">
                     {selectedProduct.priceHotTHB && selectedProduct.priceIcedTHB ? (
-                      <div className="font-mono text-sm font-bold text-[#B8743A] leading-snug">
-                        <div><span className="text-[9px] text-[#644C3D] mr-0.5 font-normal">{t("common.hot", "HOT")}</span>฿{selectedProduct.priceHotTHB}</div>
-                        <div><span className="text-[9px] text-[#644C3D] mr-0.5 font-normal">{t("common.iced", "ICED")}</span>฿{selectedProduct.priceIcedTHB}</div>
+                      <div className="font-mono text-sm font-bold text-[#E3A86B] leading-snug">
+                        <div><span className="text-xs text-[#FFF4E3]/70 mr-1 font-normal">{t("common.hot", "HOT")}</span>฿{selectedProduct.priceHotTHB}</div>
+                        <div><span className="text-xs text-[#FFF4E3]/70 mr-1 font-normal">{t("common.iced", "ICED")}</span>฿{selectedProduct.priceIcedTHB}</div>
                       </div>
                     ) : (
-                      <span className="font-mono text-lg font-bold text-[#B8743A]">
+                      <span className="font-mono text-lg font-bold text-[#E3A86B]">
                         ฿{selectedProduct.priceTHB}
                       </span>
                     )}
@@ -258,17 +258,17 @@ export default function Collection() {
                 </div>
 
                 {selectedProduct.description && (
-                  <p className="text-xs text-[#644C3D] leading-relaxed line-clamp-2">
+                  <p className="text-xs text-[#FFF4E3]/75 leading-relaxed line-clamp-2">
                     {selectedProduct.description}
                   </p>
                 )}
 
                 {selectedProduct.notes && selectedProduct.notes.length > 0 && (
-                  <div className="pt-2 border-t border-[#E9D8C0] flex flex-wrap gap-1.5">
+                  <div className="pt-2 border-t border-[#FFF4E3]/12 flex flex-wrap gap-1.5">
                     {selectedProduct.notes.map((note, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-0.5 rounded-full text-xs font-mono text-[#8A5330] bg-[#F6E9D7] border border-[#C9A27A]/40"
+                        className="px-2.5 py-0.5 rounded-full text-xs font-mono text-[#E3A86B] bg-[#FFF4E3]/10 border border-[#FFF4E3]/15"
                       >
                         {note}
                       </span>
