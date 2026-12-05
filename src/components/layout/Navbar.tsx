@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronRight, Check } from "lucide-react";
+import MagneticButton from "@/components/common/MagneticButton";
 import BrandLogo from "@/components/common/BrandLogo";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import { useLanguage } from "@/context/LanguageContext";
@@ -98,6 +99,12 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
           {/* Desktop Right Controls */}
           <div className="hidden lg:flex items-center gap-3">
             <LanguageSwitcher variant="desktop" />
+            <MagneticButton
+              onClick={onOpenReservation}
+              className="px-5 py-2.5 rounded-full bg-[linear-gradient(135deg,#C98A4B_0%,#8A5330_100%)] text-white text-xs font-semibold uppercase tracking-[0.14em] shadow-[0_10px_26px_-4px_rgba(138,83,48,0.45)] hover:brightness-105 hover:-translate-y-0.5 transition-all cursor-pointer"
+            >
+              {t("nav.book_table", "Book a Table")}
+            </MagneticButton>
           </div>
 
           {/* Mobile Controls */}
@@ -142,6 +149,18 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
                   </motion.a>
                 ))}
               </nav>
+
+              <div className="mt-6">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenReservation();
+                  }}
+                  className="w-full py-3.5 rounded-full bg-[linear-gradient(135deg,#C98A4B_0%,#8A5330_100%)] text-white font-semibold text-xs uppercase tracking-[0.18em] shadow-[0_10px_26px_-4px_rgba(138,83,48,0.45)]"
+                >
+                  {t("nav.book_table", "Book a Table")}
+                </button>
+              </div>
             </div>
 
             <div className="pt-6 border-t border-white/10 space-y-4">
