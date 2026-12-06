@@ -17,10 +17,11 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
   const location = locationsData[0];
 
   return (
-    <section id="locations" data-theme="dark" className="relative theme-section overflow-hidden">
+    <section data-theme="dark" className="relative theme-section overflow-hidden">
       <CafeDoodlesBg variant="locations" tone="dark" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+        <span id="locations" data-nav-id="#locations" className="anchor-target" aria-hidden="true" />
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

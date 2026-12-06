@@ -36,13 +36,13 @@ export default function BrandStory() {
 
   return (
     <section
-      id="about"
       data-theme="light"
       className="relative theme-section overflow-hidden"
     >
       <CafeDoodlesBg variant="story" tone="light" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 z-10">
+        <span id="about" data-nav-id="#about" className="anchor-target" aria-hidden="true" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left: Arch-inspired Rounded Storefront Photo */}
           <motion.div

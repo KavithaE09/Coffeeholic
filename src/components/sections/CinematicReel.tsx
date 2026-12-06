@@ -100,13 +100,13 @@ export default function CinematicReel() {
   return (
     <section
       ref={sectionRef}
-      id="motion"
       data-theme="dark"
       className="relative theme-section overflow-hidden"
     >
       <CafeDoodlesBg variant="motion" tone="dark" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 z-10">
+        <span id="motion" data-nav-id="#motion" className="anchor-target" aria-hidden="true" />
         {/* Section Header */}
         <div className="mb-10">
           <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight theme-heading">
@@ -172,16 +172,14 @@ export default function CinematicReel() {
               <button
                 key={clip.id}
                 onClick={() => setActiveClip(clip)}
-                className={`text-left rounded-[22px] p-5 transition-all duration-300 border cursor-pointer ${
-                  isActive
-                    ? "bg-[#1E120B] text-[#FFF4E3] border-[#C98A4B]/50 shadow-lg"
-                    : "pinterest-card text-[#FFF4E3]"
-                }`}
+                className={`text-left rounded-[22px] p-5 transition-all duration-300 border cursor-pointer ${isActive
+                  ? "bg-[#1E120B] text-[#FFF4E3] border-[#C98A4B]/50 shadow-lg"
+                  : "pinterest-card text-[#FFF4E3]"
+                  }`}
               >
                 <span
-                  className={`text-xs font-mono uppercase tracking-[0.14em] ${
-                    isActive ? "text-[#FFC629]" : "text-[#E3A86B]"
-                  }`}
+                  className={`text-xs font-mono uppercase tracking-[0.14em] ${isActive ? "text-[#FFC629]" : "text-[#E3A86B]"
+                    }`}
                 >
                   {clip.subtitle}
                 </span>

@@ -12,7 +12,7 @@ interface AtelierExperienceProps {
   onOpenReservation?: () => void;
 }
 
-export default function AtelierExperience({}: AtelierExperienceProps) {
+export default function AtelierExperience({ }: AtelierExperienceProps) {
   const { t } = useLanguage();
   const [activeMood, setActiveMood] = useState<"day" | "night">("day");
   const isNight = activeMood === "night";
@@ -86,13 +86,13 @@ export default function AtelierExperience({}: AtelierExperienceProps) {
 
   return (
     <section
-      id="experience"
       data-theme={isNight ? "dark" : "light"}
       className="relative theme-section overflow-hidden transition-colors duration-500"
     >
       <CafeDoodlesBg variant="experience" tone={isNight ? "dark" : "light"} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+        <span id="experience" data-nav-id="#experience" className="anchor-target" aria-hidden="true" />
         {/* Section Header + Day/Night Toggle */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
@@ -102,32 +102,29 @@ export default function AtelierExperience({}: AtelierExperienceProps) {
           </div>
 
           <div
-            className={`flex items-center rounded-full p-1.5 border shadow-sm self-start md:self-auto ${
-              isNight
-                ? "border-[#FFF4E3]/15 bg-[#1E120B]/55"
-                : "border-[#8A5330]/20 bg-white/75"
-            }`}
+            className={`flex items-center rounded-full p-1.5 border shadow-sm self-start md:self-auto ${isNight
+              ? "border-[#FFF4E3]/15 bg-[#1E120B]/55"
+              : "border-[#8A5330]/20 bg-white/75"
+              }`}
           >
             <button
               onClick={() => setActiveMood("day")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                activeMood === "day"
-                  ? "btn-caramel font-semibold"
-                  : isNight
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeMood === "day"
+                ? "btn-caramel font-semibold"
+                : isNight
                   ? "text-[#FFF4E3]/75 hover:text-[#FFF4E3]"
                   : "text-[#5A4130] hover:text-[#2B1B12]"
-              }`}
+                }`}
             >
               <Sun className="w-3.5 h-3.5" />
               {t("exp.tab_day", "Daylight Sanctuary")}
             </button>
             <button
               onClick={() => setActiveMood("night")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                activeMood === "night"
-                  ? "bg-[#FFC629] text-[#1E120B] font-semibold shadow-md"
-                  : "text-[#5A4130] hover:text-[#2B1B12]"
-              }`}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeMood === "night"
+                ? "bg-[#FFC629] text-[#1E120B] font-semibold shadow-md"
+                : "text-[#5A4130] hover:text-[#2B1B12]"
+                }`}
             >
               <Moon className="w-3.5 h-3.5" />
               {t("exp.tab_night", "Night Salon")}
@@ -148,9 +145,8 @@ export default function AtelierExperience({}: AtelierExperienceProps) {
             {/* Image Side */}
             <div className="lg:col-span-7">
               <div
-                className={`relative aspect-[4/3] w-full min-h-[380px] sm:min-h-[460px] rounded-[28px] overflow-hidden border shadow-[0_24px_55px_-12px_rgba(43,27,18,0.2)] ${
-                  isNight ? "border-[#FFF4E3]/15" : "border-[#8A5330]/20"
-                }`}
+                className={`relative aspect-[4/3] w-full min-h-[380px] sm:min-h-[460px] rounded-[28px] overflow-hidden border shadow-[0_24px_55px_-12px_rgba(43,27,18,0.2)] ${isNight ? "border-[#FFF4E3]/15" : "border-[#8A5330]/20"
+                  }`}
               >
                 <Image
                   src={current.image}
@@ -184,11 +180,10 @@ export default function AtelierExperience({}: AtelierExperienceProps) {
                     <div key={idx} className="pinterest-card p-4">
                       <div className="flex items-center gap-2.5 mb-2">
                         <div
-                          className={`p-1.5 rounded-xl ${
-                            isNight
-                              ? "bg-[#FFF4E3]/10 text-[#FFC629]"
-                              : "bg-[#FBF3E7] text-[#9E5B29]"
-                          }`}
+                          className={`p-1.5 rounded-xl ${isNight
+                            ? "bg-[#FFF4E3]/10 text-[#FFC629]"
+                            : "bg-[#FBF3E7] text-[#9E5B29]"
+                            }`}
                         >
                           <Icon className="w-4 h-4" />
                         </div>
@@ -203,9 +198,8 @@ export default function AtelierExperience({}: AtelierExperienceProps) {
               </div>
 
               <div
-                className={`pt-4 border-t flex flex-wrap items-center justify-between gap-3 text-xs font-mono theme-body ${
-                  isNight ? "border-[#FFF4E3]/12" : "border-[#8A5330]/20"
-                }`}
+                className={`pt-4 border-t flex flex-wrap items-center justify-between gap-3 text-xs font-mono theme-body ${isNight ? "border-[#FFF4E3]/12" : "border-[#8A5330]/20"
+                  }`}
               >
                 <span>{t("exp.walkin_note", "No reservation required for slow bar counter")}</span>
                 <span className="theme-accent font-semibold">

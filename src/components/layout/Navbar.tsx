@@ -11,7 +11,7 @@ interface NavbarProps {
   onOpenReservation?: () => void;
 }
 
-export default function Navbar({}: NavbarProps) {
+export default function Navbar({ }: NavbarProps) {
   const { t, language, setLanguage, languages } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -48,25 +48,36 @@ export default function Navbar({}: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["about", "collection", "experience", "motion", "gallery", "locations"];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const anchors = Array.from(
+      document.querySelectorAll<HTMLElement>(".anchor-target[data-nav-id]")
+    );
+    const sectionToNavId = new Map<Element, string>();
 
-    if (elements.length === 0) return;
+    for (const anchor of anchors) {
+      const section = anchor.closest("section");
+      const navId = anchor.dataset.navId;
+      if (section && navId) {
+        sectionToNavId.set(section, navId);
+      }
+    }
+
+    if (sectionToNavId.size === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`);
+            const matchedNavId = sectionToNavId.get(entry.target);
+            if (matchedNavId) {
+              setActiveSection(matchedNavId);
+            }
           }
         }
       },
       { rootMargin: "-40% 0px -50% 0px" }
     );
 
-    elements.forEach((el) => observer.observe(el));
+    sectionToNavId.forEach((_, section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
@@ -120,11 +131,10 @@ export default function Navbar({}: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || mobileMenuOpen
-          ? "bg-[#1E120B]/75 backdrop-blur-xl border-b border-[#FFF4E3]/10 py-2.5 sm:py-3 shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
-          : "bg-transparent py-3.5 sm:py-5"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || mobileMenuOpen
+        ? "bg-[#1E120B]/75 backdrop-blur-xl border-b border-[#FFF4E3]/10 py-2.5 sm:py-3 shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
+        : "bg-transparent py-3.5 sm:py-5"
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
@@ -140,15 +150,13 @@ export default function Navbar({}: NavbarProps) {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`text-xs uppercase tracking-[0.12em] xl:tracking-[0.14em] transition-colors relative py-1 group font-medium whitespace-nowrap ${
-                    isActive ? "text-[#E3A86B]" : "text-[#FFF4E3] hover:text-[#E3A86B]"
-                  }`}
+                  className={`text-xs uppercase tracking-[0.12em] xl:tracking-[0.14em] transition-colors relative py-1 group font-medium whitespace-nowrap ${isActive ? "text-[#E3A86B]" : "text-[#FFF4E3] hover:text-[#E3A86B]"
+                    }`}
                 >
                   {link.name}
                   <span
-                    className={`absolute bottom-0 left-0 h-0.5 bg-[#E3A86B] rounded-full transition-all duration-300 ${
-                      isActive ? "w-full" : "w-0 group-hover:w-full"
-                    }`}
+                    className={`absolute bottom-0 left-0 h-0.5 bg-[#E3A86B] rounded-full transition-all duration-300 ${isActive ? "w-full" : "w-0 group-hover:w-full"
+                      }`}
                   />
                 </a>
               );
@@ -199,9 +207,8 @@ export default function Navbar({}: NavbarProps) {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.04 }}
                       onClick={(e) => handleMobileNavClick(e, link.href)}
-                      className={`group flex items-center justify-between font-serif text-2xl py-4 transition-colors ${
-                        isActive ? "text-[#E3A86B]" : "text-[#FFF4E3] hover:text-[#E3A86B]"
-                      }`}
+                      className={`group flex items-center justify-between font-serif text-2xl py-4 transition-colors ${isActive ? "text-[#E3A86B]" : "text-[#FFF4E3] hover:text-[#E3A86B]"
+                        }`}
                     >
                       <span>{link.name}</span>
                       <ChevronRight className="w-5 h-5 text-[#E3A86B]/70 group-hover:translate-x-1 transition-transform" />
@@ -222,11 +229,10 @@ export default function Navbar({}: NavbarProps) {
                     <button
                       key={l.code}
                       onClick={() => setLanguage(l.code)}
-                      className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-mono transition-all ${
-                        isSelected
-                          ? "bg-[#C98A4B] text-[#1E120B] font-semibold"
-                          : "bg-white/10 text-[#FFF4E3] hover:bg-white/15"
-                      }`}
+                      className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-mono transition-all ${isSelected
+                        ? "bg-[#C98A4B] text-[#1E120B] font-semibold"
+                        : "bg-white/10 text-[#FFF4E3] hover:bg-white/15"
+                        }`}
                     >
                       <div className="flex items-center gap-2">
                         <span className="font-bold opacity-75">{l.countryCode}</span>

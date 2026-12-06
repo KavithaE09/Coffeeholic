@@ -10,34 +10,21 @@ const HASH_ALIASES: Record<string, string> = {
   "#cafe-bar": "#locations",
 };
 
-function readNavOffset(): number {
-  const raw = getComputedStyle(document.documentElement)
-    .getPropertyValue("--nav-offset")
-    .trim();
-  const parsed = parseFloat(raw);
-  if (!Number.isNaN(parsed) && parsed > 0) return parsed;
-  if (window.innerWidth >= 1024) return 170;
-  if (window.innerWidth >= 768) return 150;
-  return 104;
+function getHeaderHeight(): number {
+  const header = document.querySelector("header");
+  if (header) {
+    const height = Math.round(header.getBoundingClientRect().height);
+    if (height > 0) return height;
+  }
+  return window.innerWidth >= 1024 ? 82 : 64;
 }
 
-function getScrollTargetY(hash: string): number | HTMLElement | null {
+function resolveAnchorTarget(hash: string): HTMLElement | null {
   const normalized = HASH_ALIASES[hash] ?? hash;
   if (!normalized || !normalized.startsWith("#") || normalized.length < 2) {
     return null;
   }
-  const section = document.querySelector(normalized) as HTMLElement | null;
-  if (!section) return null;
-
-  // Use layout top + container paddingTop (immune to Framer whileInView y-transforms
-  // such as on #locations) so every section stops at the exact same --nav-offset.
-  const container = section.querySelector(".max-w-7xl") as HTMLElement | null;
-  if (container) {
-    const padTop = parseFloat(getComputedStyle(container).paddingTop || "0") || 0;
-    return container.getBoundingClientRect().top + window.scrollY + padTop;
-  }
-
-  return section;
+  return document.querySelector(normalized) as HTMLElement | null;
 }
 
 export default function LenisProvider({ children }: { children: React.ReactNode }) {
@@ -70,15 +57,18 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
 
     const scrollToHash = (hash: string, immediate = false) => {
       lenis.resize();
-      const target = getScrollTargetY(hash);
-      if (target === null) return false;
+      const targetElement = resolveAnchorTarget(hash);
+      if (!targetElement) return false;
 
-      const navOffset = readNavOffset();
-      const destination =
-        typeof target === "number" ? Math.max(0, target - navOffset) : target;
+      const navHeight = getHeaderHeight();
+      // Pass numeric document Y rather than HTMLElement so Lenis does not
+      // double-apply .anchor-target's CSS scroll-margin-top on top of offset.
+      const targetY = Math.max(
+        0,
+        targetElement.getBoundingClientRect().top + window.scrollY - (navHeight + 40)
+      );
 
-      lenis.scrollTo(destination, {
-        offset: typeof target === "number" ? 0 : -navOffset,
+      lenis.scrollTo(targetY, {
         duration: immediate || reducedMotion ? 0 : 1.2,
         immediate: immediate || reducedMotion,
         force: true,
@@ -90,7 +80,7 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
     const handleAnchorClick = (e: MouseEvent) => {
       const anchor = (e.target as HTMLElement).closest("a");
       if (!anchor) return;
-      // Mobile hamburger menu handles closing first, then triggers scroll via custom event
+      // Mobile hamburger menu closes first before triggering deferred scroll
       if (anchor.dataset.mobileNav === "true") return;
 
       const href = anchor.getAttribute("href");
@@ -123,20 +113,36 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
     window.addEventListener("coffeeholic:scrollto", handleCustomScroll);
     window.addEventListener("hashchange", handleHashChange);
 
-    // Handle initial load with URL hash (e.g. /#gallery) after fonts & layout settle
+    // Handle direct page load with a URL hash (e.g. /#gallery) after fonts & images finish loading
     let cancelled = false;
     const scrollInitialHash = async () => {
       const initialHash = window.location.hash;
       if (!initialHash || initialHash.length <= 1) return;
 
-      const waitForLoad =
+      const waitForWindowLoad =
         document.readyState === "complete"
           ? Promise.resolve()
           : new Promise<void>((res) =>
-              window.addEventListener("load", () => res(), { once: true })
-            );
+            window.addEventListener("load", () => res(), { once: true })
+          );
 
-      await Promise.all([waitForLoad, document.fonts?.ready ?? Promise.resolve()]);
+      const waitForImages = Promise.all(
+        Array.from(document.images)
+          .filter((img) => !img.complete && img.loading !== "lazy")
+          .map(
+            (img) =>
+              new Promise<void>((res) => {
+                img.addEventListener("load", () => res(), { once: true });
+                img.addEventListener("error", () => res(), { once: true });
+              })
+          )
+      );
+
+      await Promise.all([
+        waitForWindowLoad,
+        waitForImages,
+        document.fonts?.ready ?? Promise.resolve(),
+      ]);
       if (cancelled) return;
 
       requestAnimationFrame(() => {

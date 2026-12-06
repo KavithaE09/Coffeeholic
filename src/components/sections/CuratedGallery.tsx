@@ -31,13 +31,13 @@ export default function CuratedGallery() {
 
   return (
     <section
-      id="gallery"
       data-theme="light"
       className="relative theme-section overflow-hidden"
     >
       <CafeDoodlesBg variant="gallery" tone="light" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+        <span id="gallery" data-nav-id="#gallery" className="anchor-target" aria-hidden="true" />
         {/* Section Header */}
         <div className="mb-10">
           <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight theme-heading">
@@ -77,11 +77,10 @@ export default function CuratedGallery() {
                   <button
                     onClick={(e) => toggleSave(e, item.id)}
                     aria-label={isSaved ? "Unsave photo" : "Save photo"}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer ${
-                      isSaved
-                        ? "bg-[#B8743A] text-white opacity-100"
-                        : "bg-[#FBF3E7]/90 text-[#2B1B12] opacity-0 group-hover:opacity-100 hover:bg-[#B8743A] hover:text-white"
-                    }`}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 backdrop-blur-md transition-all cursor-pointer ${isSaved
+                      ? "bg-[#B8743A] text-white opacity-100"
+                      : "bg-[#FBF3E7]/90 text-[#2B1B12] opacity-0 group-hover:opacity-100 hover:bg-[#B8743A] hover:text-white"
+                      }`}
                   >
                     <Heart className={`w-3.5 h-3.5 ${isSaved ? "fill-current" : ""}`} />
                     <span>{isSaved ? t("gallery.saved", "Saved") : t("gallery.save", "Save")}</span>

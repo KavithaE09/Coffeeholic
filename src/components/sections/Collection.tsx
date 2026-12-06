@@ -35,9 +35,9 @@ export default function Collection() {
   const filteredItems =
     activeCategory === "all"
       ? [
-          ...menuItems.filter((item) => featuredRealIds.includes(item.id)),
-          ...menuItems.filter((item) => !featuredRealIds.includes(item.id)),
-        ]
+        ...menuItems.filter((item) => featuredRealIds.includes(item.id)),
+        ...menuItems.filter((item) => !featuredRealIds.includes(item.id)),
+      ]
       : menuItems.filter((item) => item.category === activeCategory);
 
   const displayedItems = isExpanded ? filteredItems : filteredItems.slice(0, 6);
@@ -61,13 +61,13 @@ export default function Collection() {
 
   return (
     <section
-      id="collection"
       data-theme="dark"
       className="relative theme-section overflow-hidden"
     >
       <CafeDoodlesBg variant="collection" tone="dark" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+        <span id="collection" data-nav-id="#collection" className="anchor-target" aria-hidden="true" />
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
             <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight theme-heading">
@@ -83,11 +83,10 @@ export default function Collection() {
                   setActiveCategory(cat.id);
                   setIsExpanded(false);
                 }}
-                className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                  activeCategory === cat.id
-                    ? "btn-caramel font-semibold"
-                    : "bg-[#FFF4E3]/10 text-[#FFF4E3]/80 border border-[#FFF4E3]/15 hover:border-[#E3A86B] hover:text-[#FFF4E3]"
-                }`}
+                className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeCategory === cat.id
+                  ? "btn-caramel font-semibold"
+                  : "bg-[#FFF4E3]/10 text-[#FFF4E3]/80 border border-[#FFF4E3]/15 hover:border-[#E3A86B] hover:text-[#FFF4E3]"
+                  }`}
               >
                 {cat.label}
               </button>
@@ -154,14 +153,14 @@ export default function Collection() {
                       {item.servingTemp === "Both"
                         ? t("collection.hot_iced", "Hot & Iced")
                         : item.servingTemp === "Hot"
-                        ? t("collection.hot_only", "Hot Only")
-                        : item.servingTemp === "Iced"
-                        ? t("collection.iced_only", "Iced Only")
-                        : item.servingTemp === "Frappe"
-                        ? t("collection.frappe_blended", "Frappe Blended")
-                        : item.servingTemp === "Sparkling"
-                        ? t("collection.sparkling_soda", "Sparkling Soda")
-                        : item.servingTemp}
+                          ? t("collection.hot_only", "Hot Only")
+                          : item.servingTemp === "Iced"
+                            ? t("collection.iced_only", "Iced Only")
+                            : item.servingTemp === "Frappe"
+                              ? t("collection.frappe_blended", "Frappe Blended")
+                              : item.servingTemp === "Sparkling"
+                                ? t("collection.sparkling_soda", "Sparkling Soda")
+                                : item.servingTemp}
                     </span>
 
                     <span className="text-xs font-mono uppercase tracking-wider text-[#E3A86B] group-hover:translate-x-1 transition-transform font-semibold">
