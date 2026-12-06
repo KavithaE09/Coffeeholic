@@ -50,7 +50,7 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
           <div className="lg:col-span-6 space-y-6 flex flex-col justify-between">
             <div>
               <h3 className="font-serif text-3xl sm:text-4xl text-[#FFF4E3] mb-2 font-normal">
-                {location.name}
+                {t("loc.name", location.name)}
               </h3>
               <p className="text-sm text-[#FFF4E3]/75 font-light italic mb-6">
                 &ldquo;{t("loc.tagline", location.tagline)}&rdquo;
@@ -61,7 +61,7 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
                   <MapPin className="w-4 h-4 text-[#FFC629] mt-1 shrink-0" />
                   <div>
                     <p className="font-medium text-[#FFF4E3]">{t("loc.district", location.district)}</p>
-                    <p className="opacity-80 font-light">{location.address}</p>
+                    <p className="opacity-80 font-light">{t("loc.address_val", location.address)}</p>
                     <p className="opacity-80 font-light">{t("loc.city", location.city)}</p>
                   </div>
                 </div>

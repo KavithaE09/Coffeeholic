@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { menuItems } from "@/data/menuData";
+import { menuItemTranslations } from "@/data/menuTranslations";
 import { MenuItem } from "@/types";
 import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
@@ -44,16 +45,41 @@ export default function Collection() {
   const hasMore = filteredItems.length > 6;
 
   const getItemName = (item: MenuItem) => {
-    if (language === "th") return item.thaiName || item.name;
-    if (language === "ru") return item.ruName || item.name;
-    if (language === "zh") return item.zhName || item.name;
+    if (language !== "en") {
+      const translated = menuItemTranslations[item.id]?.[language]?.name;
+      if (translated) return translated;
+      if (language === "th") return item.thaiName || item.name;
+      if (language === "ru") return item.ruName || item.name;
+      if (language === "zh") return item.zhName || item.name;
+    }
     return item.name;
   };
 
+  const getItemOrigin = (item: MenuItem) => {
+    if (language !== "en") {
+      return menuItemTranslations[item.id]?.[language]?.origin || item.origin;
+    }
+    return item.origin;
+  };
+
+  const getItemDescription = (item: MenuItem) => {
+    if (language !== "en") {
+      return menuItemTranslations[item.id]?.[language]?.description || item.description || "";
+    }
+    return item.description || "";
+  };
+
+  const getItemNotes = (item: MenuItem) => {
+    if (language !== "en") {
+      return menuItemTranslations[item.id]?.[language]?.notes || item.notes || [];
+    }
+    return item.notes || [];
+  };
+
   const getServingTemp = (temp: string) => {
-    if (temp === "Both") return t("temp.both", "Hot / Iced");
-    if (temp === "Hot") return t("temp.hot", "Hot");
-    if (temp === "Iced") return t("temp.iced", "Iced");
+    if (temp === "Both" || temp === "Hot & Cold") return t("temp.both", "Hot / Iced");
+    if (temp === "Hot") return t("temp.hot", "Hot Only");
+    if (temp === "Iced") return t("temp.iced", "Iced Only");
     if (temp === "Frappe") return t("temp.frappe", "Frappe");
     if (temp === "Sparkling") return t("temp.sparkling", "Sparkling");
     return temp;
@@ -111,7 +137,7 @@ export default function Collection() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#2B1B12]/40">
                   <Image
                     src={item.image}
-                    alt={item.name}
+                    alt={getItemName(item)}
                     fill
                     quality={95}
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -141,17 +167,17 @@ export default function Collection() {
                     </div>
 
                     <p className="text-xs font-mono text-[#C98A4B] tracking-wider mb-2">
-                      {item.origin}
+                      {getItemOrigin(item)}
                     </p>
 
                     <p className="text-xs sm:text-sm theme-body line-clamp-2 leading-relaxed mb-4">
-                      {item.description}
+                      {getItemDescription(item)}
                     </p>
                   </div>
 
                   <div className="pt-3 border-t border-[#FFF4E3]/12 flex items-center justify-between">
                     <span className="text-xs font-mono text-[#FFF4E3]/70">
-                      {item.servingTemp === "Both"
+                      {item.servingTemp === "Both" || item.servingTemp === "Hot & Cold"
                         ? t("collection.hot_iced", "Hot & Iced")
                         : item.servingTemp === "Hot"
                           ? t("collection.hot_only", "Hot Only")
@@ -216,7 +242,7 @@ export default function Collection() {
               <div className="relative aspect-[4/3] w-full">
                 <Image
                   src={selectedProduct.image}
-                  alt={selectedProduct.name}
+                  alt={getItemName(selectedProduct)}
                   fill
                   quality={95}
                   sizes="400px"
@@ -235,15 +261,15 @@ export default function Collection() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <span className="text-xs uppercase font-mono tracking-[0.16em] text-[#E3A86B] font-semibold">
-                      {selectedProduct.origin}
+                      {getItemOrigin(selectedProduct)}
                     </span>
                     <h3 className="font-serif text-xl font-semibold text-[#FFF4E3] mt-0.5 leading-tight">
                       {getItemName(selectedProduct)}
                     </h3>
                     <p className="text-xs text-[#FFF4E3]/70 font-mono mt-0.5">
-                      {selectedProduct.servingTemp === "Both"
+                      {selectedProduct.servingTemp === "Both" || selectedProduct.servingTemp === "Hot & Cold"
                         ? t("collection.hot_iced_available", "Hot & Iced Available")
-                        : `${getServingTemp(selectedProduct.servingTemp)} ${t("collection.served", "Served")}`}
+                        : `${getServingTemp(selectedProduct.servingTemp)} • ${t("collection.served", "Served")}`}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
@@ -260,15 +286,15 @@ export default function Collection() {
                   </div>
                 </div>
 
-                {selectedProduct.description && (
+                {getItemDescription(selectedProduct) && (
                   <p className="text-xs text-[#FFF4E3]/75 leading-relaxed line-clamp-2">
-                    {selectedProduct.description}
+                    {getItemDescription(selectedProduct)}
                   </p>
                 )}
 
-                {selectedProduct.notes && selectedProduct.notes.length > 0 && (
+                {getItemNotes(selectedProduct).length > 0 && (
                   <div className="pt-2 border-t border-[#FFF4E3]/12 flex flex-wrap gap-1.5">
-                    {selectedProduct.notes.map((note, idx) => (
+                    {getItemNotes(selectedProduct).map((note, idx) => (
                       <span
                         key={idx}
                         className="px-2.5 py-0.5 rounded-full text-xs font-mono text-[#E3A86B] bg-[#FFF4E3]/10 border border-[#FFF4E3]/15"

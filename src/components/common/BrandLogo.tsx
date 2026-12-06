@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface BrandLogoProps {
   className?: string;
@@ -23,6 +24,7 @@ export default function BrandLogo({
   priority = false,
   href,
 }: BrandLogoProps) {
+  const { t } = useLanguage();
   // Dimension presets for the cutout image (aspect ratio ~ 1.71 : 1)
   const dimensions = {
     sm: { width: 100, height: 42, text: "text-base", subText: "text-[8px]" },
@@ -83,7 +85,7 @@ export default function BrandLogo({
                   theme === "light" ? "text-[#644C3D]" : "text-[#E9D8C0]/80"
                 }`}
               >
-                Cafe & Bar • Pattaya
+                {t("brand.tagline", "Cafe & Bar • Pattaya")}
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#FFC629] animate-pulse" />
             </div>

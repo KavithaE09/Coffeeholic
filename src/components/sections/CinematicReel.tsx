@@ -53,7 +53,8 @@ export default function CinematicReel() {
     },
   ];
 
-  const [activeClip, setActiveClip] = useState<VideoClip>(clips[0]);
+  const [activeClipId, setActiveClipId] = useState<string>(clips[0].id);
+  const activeClip = clips.find((c) => c.id === activeClipId) ?? clips[0];
   const [isPlaying, setIsPlaying] = useState(true);
   const [isInView, setIsInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -171,7 +172,7 @@ export default function CinematicReel() {
             return (
               <button
                 key={clip.id}
-                onClick={() => setActiveClip(clip)}
+                onClick={() => setActiveClipId(clip.id)}
                 className={`text-left rounded-[22px] p-5 transition-all duration-300 border cursor-pointer ${isActive
                   ? "bg-[#1E120B] text-[#FFF4E3] border-[#C98A4B]/50 shadow-lg"
                   : "pinterest-card text-[#FFF4E3]"

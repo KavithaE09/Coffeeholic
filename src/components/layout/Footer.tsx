@@ -113,11 +113,11 @@ export default function Footer() {
             <div className="space-y-3 text-xs sm:text-sm text-[#E8DBCE]/85 font-light">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#D49B55] shrink-0 mt-0.5" />
-                <span>353/109 Moo 12, Nong Prue, Jomtien, Pattaya 20150</span>
+                <span>{t("footer.address", "353/109 Moo 12, Nong Prue, Jomtien, Pattaya 20150")}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-[#D49B55] shrink-0" />
-                <span className="font-mono text-xs text-[#F5EAD9]">08:00 AM – 08:00 PM</span>
+                <span className="font-mono text-xs text-[#F5EAD9]">{t("footer.hours_short", "08:00 AM – 08:00 PM")}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#D49B55] shrink-0" />

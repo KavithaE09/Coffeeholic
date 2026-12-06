@@ -63,7 +63,7 @@ export default function BrandStory() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#2B1B12]/35 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-5 left-5 px-4 py-2 rounded-full bg-[#FBF3E7]/92 backdrop-blur-md border border-[#8A5330]/20 text-xs font-mono text-[#2B1B12] shadow-sm">
-                Jomtien • Pattaya
+                {t("story.location_badge", "Jomtien • Pattaya")}
               </div>
             </div>
           </motion.div>

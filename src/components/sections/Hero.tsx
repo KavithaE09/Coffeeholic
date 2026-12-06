@@ -14,7 +14,8 @@ interface HeroProps {
 
 interface HeroVideo {
   id: string;
-  label: string;
+  labelKey: string;
+  fallbackLabel: string;
   mp4: string;
   webm: string;
   poster: string;
@@ -24,7 +25,8 @@ interface HeroVideo {
 const HERO_VIDEOS: HeroVideo[] = [
   {
     id: "latte-art",
-    label: "Signature Latte Art",
+    labelKey: "hero.vid_latte",
+    fallbackLabel: "Signature Latte Art",
     mp4: "/assets/videos/hero-latte-art.mp4",
     webm: "/assets/videos/hero-latte-art.webm",
     poster: "/assets/videos/posters/hero-latte-art.jpg",
@@ -32,7 +34,8 @@ const HERO_VIDEOS: HeroVideo[] = [
   },
   {
     id: "iced-barista",
-    label: "Daily Dose of Iced",
+    labelKey: "hero.vid_iced",
+    fallbackLabel: "Daily Dose of Iced",
     mp4: "/assets/videos/hero-iced-barista.mp4",
     webm: "/assets/videos/hero-iced-barista.webm",
     poster: "/assets/videos/posters/hero-iced-barista.jpg",
@@ -40,7 +43,8 @@ const HERO_VIDEOS: HeroVideo[] = [
   },
   {
     id: "orange-ice",
-    label: "Fresh Orange Booster",
+    labelKey: "hero.vid_orange",
+    fallbackLabel: "Fresh Orange Booster",
     mp4: "/assets/videos/hero-orange-ice.mp4",
     webm: "/assets/videos/hero-orange-ice.webm",
     poster: "/assets/videos/posters/hero-orange-ice.jpg",
@@ -48,7 +52,8 @@ const HERO_VIDEOS: HeroVideo[] = [
   },
   {
     id: "cocktail-ice",
-    label: "Evening Night Salon",
+    labelKey: "hero.vid_cocktail",
+    fallbackLabel: "Evening Night Salon",
     mp4: "/assets/videos/hero-cocktail-ice.mp4",
     webm: "/assets/videos/hero-cocktail-ice.webm",
     poster: "/assets/videos/posters/hero-cocktail-ice.jpg",
@@ -56,7 +61,8 @@ const HERO_VIDEOS: HeroVideo[] = [
   },
   {
     id: "cappuccino",
-    label: "Artisan Cappuccino",
+    labelKey: "hero.vid_cappuccino",
+    fallbackLabel: "Artisan Cappuccino",
     mp4: "/assets/videos/hero-sparkling-cappuccino.mp4",
     webm: "/assets/videos/hero-sparkling-cappuccino.webm",
     poster: "/assets/videos/posters/hero-sparkling-cappuccino.jpg",
@@ -149,6 +155,7 @@ export default function Hero({ onOpenReservation }: HeroProps) {
   };
 
   const currentVideo = HERO_VIDEOS[currentIndex];
+  const currentVideoLabel = t(currentVideo.labelKey, currentVideo.fallbackLabel);
   const pausedClass = !isInView || reducedMotion ? "anim-paused" : "";
 
   return (
@@ -274,7 +281,7 @@ export default function Hero({ onOpenReservation }: HeroProps) {
         >
           <img
             src={currentVideo.poster}
-            alt={currentVideo.label}
+            alt={currentVideoLabel}
             style={{ objectPosition: currentVideo.objectPos || "center center" }}
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -309,7 +316,7 @@ export default function Hero({ onOpenReservation }: HeroProps) {
           >
             <span className="w-2 h-2 rounded-full bg-[#FFC629]" />
             <span className="text-xs font-medium tracking-wide text-[#FFF4E3]">
-              {currentVideo.label}
+              {currentVideoLabel}
             </span>
           </button>
         </div>
@@ -450,7 +457,7 @@ export default function Hero({ onOpenReservation }: HeroProps) {
           />
         </div>
         <span className="text-[10px] tracking-[0.26em] uppercase text-[#FFF4E3]/70 group-hover:text-[#FFF4E3] transition-colors">
-          SCROLL
+          {t("hero.scroll", "SCROLL")}
         </span>
       </a>
 
@@ -466,7 +473,7 @@ export default function Hero({ onOpenReservation }: HeroProps) {
         >
           <img
             src={currentVideo.poster}
-            alt={currentVideo.label}
+            alt={currentVideoLabel}
             style={{ objectPosition: currentVideo.objectPos || "center center" }}
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -500,7 +507,7 @@ export default function Hero({ onOpenReservation }: HeroProps) {
           >
             <span className="w-2 h-2 rounded-full bg-[#FFC629]" />
             <span className="text-xs font-medium tracking-wide text-[#FFF4E3]">
-              {currentVideo.label}
+              {currentVideoLabel}
             </span>
           </button>
         </div>

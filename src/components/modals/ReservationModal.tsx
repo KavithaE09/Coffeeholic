@@ -102,8 +102,8 @@ export default function ReservationModal({
                   <div className="p-3 rounded-lg border border-[#FFA827]/30 bg-[#FFA827]/5 flex items-center gap-3">
                     <MapPin className="w-4 h-4 text-[#FFA827] shrink-0" />
                     <div>
-                      <p className="text-xs font-semibold text-[#FFA827] uppercase tracking-wider">CoffeeHolic Pattaya</p>
-                      <p className="text-xs text-[#D9CBB8]/70">353/109 Nong Prue, Jomtien • Chon Buri, Thailand</p>
+                      <p className="text-xs font-semibold text-[#FFA827] uppercase tracking-wider">{t("loc.name", "CoffeeHolic Pattaya")}</p>
+                      <p className="text-xs text-[#D9CBB8]/70">{t("loc.address_short", "353/109 Nong Prue, Jomtien • Chon Buri, Thailand")}</p>
                     </div>
                   </div>
 
@@ -151,9 +151,9 @@ export default function ReservationModal({
                         <option value="11:00">11:00 AM</option>
                         <option value="13:30">01:30 PM</option>
                         <option value="15:30">03:30 PM</option>
-                        <option value="18:00">06:00 PM (Bar)</option>
-                        <option value="20:00">08:00 PM (Bar)</option>
-                        <option value="21:30">09:30 PM (Bar)</option>
+                        <option value="18:00">06:00 PM {t("modal.bar_suffix", "(Bar)")}</option>
+                        <option value="20:00">08:00 PM {t("modal.bar_suffix", "(Bar)")}</option>
+                        <option value="21:30">09:30 PM {t("modal.bar_suffix", "(Bar)")}</option>
                       </select>
                     </div>
                     <div>

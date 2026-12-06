@@ -24,6 +24,11 @@ export default function CuratedGallery() {
   const [activeItem, setActiveItem] = useState<GalleryItem | null>(null);
   const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
 
+  const getCategoryLabel = (cat: string) => {
+    const key = `gallery.cat_${cat.toLowerCase()}`;
+    return t(key, cat);
+  };
+
   const toggleSave = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
     setSavedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -95,7 +100,7 @@ export default function CuratedGallery() {
                 {/* Caption */}
                 <div className="absolute bottom-4 left-5 right-5 z-10">
                   <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#FFC629]">
-                    {item.category}
+                    {getCategoryLabel(item.category)}
                   </span>
                   <h3 className="font-serif text-lg sm:text-xl text-[#F6E9D7] font-semibold leading-snug">
                     {t(`gallery.${item.id}.title`, item.title)}
@@ -148,7 +153,7 @@ export default function CuratedGallery() {
               <div className="p-6 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <span className="text-xs font-mono text-[#E3A86B] uppercase tracking-wider font-semibold">
-                    {activeItem.category} • CoffeeHOLIC Archive
+                    {getCategoryLabel(activeItem.category)} • {t("gallery.archive", "CoffeeHOLIC Archive")}
                   </span>
                   <h3 className="font-serif text-2xl font-semibold text-[#FFF4E3]">
                     {t(`gallery.${activeItem.id}.title`, activeItem.title)}
