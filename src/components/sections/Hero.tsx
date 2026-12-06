@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
-import { Play, Star, ArrowUpRight } from "lucide-react";
+import { Play } from "lucide-react";
 import MagneticButton from "@/components/common/MagneticButton";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 import HeroCoffeeBeans from "@/components/common/HeroCoffeeBeans";
@@ -62,23 +62,6 @@ const HERO_VIDEOS: HeroVideo[] = [
     poster: "/assets/videos/posters/hero-sparkling-cappuccino.jpg",
     objectPos: "center center",
   },
-];
-
-function CustomerAvatarSvg({ bg, tone, hair }: { bg: string; tone: string; hair: string }) {
-  return (
-    <svg viewBox="0 0 36 36" fill="none" className="w-full h-full" aria-hidden="true">
-      <rect width="36" height="36" fill={bg} />
-      <path d="M9 17 C9 9, 27 9, 27 17 C27 13, 9 13, 9 17 Z" fill={hair} />
-      <circle cx="18" cy="15.5" r="5.5" fill={tone} />
-      <path d="M7 36 C7 27, 29 27, 29 36 Z" fill={hair} />
-    </svg>
-  );
-}
-
-const AVATAR_SPECS = [
-  { bg: "#6B4226", tone: "#F2C6A0", hair: "#2B1B12" },
-  { bg: "#8A5330", tone: "#E0AC80", hair: "#1E120B" },
-  { bg: "#4A2E1C", tone: "#F7D9BC", hair: "#6B4226" },
 ];
 
 export default function Hero({ onOpenReservation }: HeroProps) {
@@ -271,33 +254,6 @@ export default function Hero({ onOpenReservation }: HeroProps) {
       {/* FLOATING 3D SVG COFFEE BEANS (bottom-left + crossing left arch edge) */}
       <HeroCoffeeBeans isPaused={!isInView} reducedMotion={reducedMotion} />
 
-      {/* FLOATING GLASS "SIGNATURE DRINK" MINI CARD (left shoulder of arch, clear of headline) */}
-      <motion.button
-        type="button"
-        data-no-cursor="true"
-        onClick={() => setCurrentIndex((prev) => (prev + 1) % HERO_VIDEOS.length)}
-        initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: 0.45, ease: "easeOut" }}
-        whileHover={reducedMotion ? undefined : { y: -3 }}
-        aria-label={`Next signature drink: ${currentVideo.label}`}
-        className="hidden lg:flex items-center gap-3 absolute top-[128px] xl:top-[146px] right-[calc(40px+min(49vw,780px)-170px)] xl:right-[calc(40px+min(49vw,780px)-220px)] z-30 p-2 pr-3.5 rounded-2xl bg-[#FFF4E3]/10 backdrop-blur-[16px] border border-[#FFF4E3]/[0.18] shadow-[0_14px_34px_rgba(0,0,0,0.28)] cursor-pointer hover:bg-[#FFF4E3]/[0.14] transition-colors"
-      >
-        <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#FFF4E3]/20 bg-[#231409]">
-          <img
-            src={currentVideo.poster}
-            alt={currentVideo.label}
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <span className="text-xs xl:text-[13px] font-medium text-[#FFF4E3] whitespace-nowrap drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">
-          {currentVideo.label}
-        </span>
-        <span className="w-6 h-6 rounded-full bg-[#C98A4B]/35 text-[#E3A86B] flex items-center justify-center shrink-0">
-          <ArrowUpRight className="w-3.5 h-3.5" />
-        </span>
-      </motion.button>
-
       {/* DESKTOP RIGHT ARCH VIDEO PANEL — FINAL & UNCHANGED */}
       <motion.div
         initial={reducedMotion ? false : { opacity: 0, x: 40 }}
@@ -357,23 +313,6 @@ export default function Hero({ onOpenReservation }: HeroProps) {
             </span>
           </button>
         </div>
-
-        {/* Glass Card: "5.0 Google Verified" overlapping panel's left edge at 62% from top */}
-        <motion.div
-          animate={reducedMotion || !isInView ? { y: 0 } : { y: [0, -6, 0] }}
-          transition={{ duration: 4.5, repeat: reducedMotion || !isInView ? 0 : Infinity, ease: "easeInOut" }}
-          className="flex items-center gap-3 absolute top-[62%] -left-6 xl:-left-10 -translate-y-1/2 px-4 py-3 rounded-2xl bg-[#1E120B]/85 backdrop-blur-md border border-[#FFF4E3]/25 shadow-[0_14px_32px_rgba(0,0,0,0.4)] z-30"
-        >
-          <div className="w-9 h-9 rounded-xl bg-[#FFC629]/20 flex items-center justify-center text-[#FFC629]">
-            <Star className="w-4 h-4 fill-[#FFC629] text-[#FFC629]" />
-          </div>
-          <div>
-            <p className="text-sm font-bold text-[#FFF4E3] leading-none">5.0 ★</p>
-            <p className="text-xs text-[#FFF4E3]/80 mt-0.5">
-              {t("hero.google_verified", "Google Verified")}
-            </p>
-          </div>
-        </motion.div>
       </motion.div>
 
       {/* LEFT CONTENT COLUMN (~44% width, completely clear of doodles & arch) */}
@@ -454,69 +393,44 @@ export default function Hero({ onOpenReservation }: HeroProps) {
             )}
           </motion.p>
 
-          {/* All Three Action Buttons on ONE Single Row (Magnetic hover on first two) */}
+          {/* Action Buttons + Watch Video Below */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.26 }}
-            className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-start gap-3 lg:gap-2.5 xl:gap-4"
+            className="flex flex-col items-center lg:items-start gap-5"
           >
-            <MagneticButton
-              href="#collection"
-              data-no-cursor="true"
-              className="px-4 lg:px-3.5 xl:px-5 py-3 lg:py-2.5 xl:py-3 rounded-full bg-[linear-gradient(135deg,#C98A4B_0%,#8A5330_100%)] text-white font-semibold text-xs lg:text-[11px] xl:text-xs uppercase tracking-[0.12em] xl:tracking-[0.14em] shadow-[0_10px_26px_-4px_rgba(201,138,75,0.38)] hover:shadow-[0_14px_34px_-2px_rgba(227,168,107,0.55)] hover:brightness-105 cursor-pointer whitespace-nowrap shrink-0"
-            >
-              {t("hero.explore", "Explore Collection")}
-            </MagneticButton>
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+              <MagneticButton
+                href="#collection"
+                data-no-cursor="true"
+                className="px-4 sm:px-5 py-3 rounded-full bg-[linear-gradient(135deg,#C98A4B_0%,#8A5330_100%)] text-white font-semibold text-xs uppercase tracking-[0.14em] shadow-[0_10px_26px_-4px_rgba(201,138,75,0.38)] hover:shadow-[0_14px_34px_-2px_rgba(227,168,107,0.55)] hover:brightness-105 cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {t("hero.explore", "Explore Collection")}
+              </MagneticButton>
 
-            <MagneticButton
-              href="#experience"
-              data-no-cursor="true"
-              className="px-4 lg:px-3.5 xl:px-5 py-3 lg:py-2.5 xl:py-3 rounded-full border border-[#FFF4E3]/65 hover:border-[#FFF4E3] text-[#FFF4E3] hover:bg-[#FFF4E3]/10 hover:shadow-[0_10px_28px_-4px_rgba(255,244,227,0.22)] font-medium text-xs lg:text-[11px] xl:text-xs uppercase tracking-[0.11em] xl:tracking-[0.13em] bg-transparent cursor-pointer whitespace-nowrap shrink-0"
-            >
-              {t("hero.cafe_bar", "Cafe & Bar")}
-            </MagneticButton>
+              <MagneticButton
+                href="#experience"
+                data-no-cursor="true"
+                className="px-4 sm:px-5 py-3 rounded-full border border-[#FFF4E3]/65 hover:border-[#FFF4E3] text-[#FFF4E3] hover:bg-[#FFF4E3]/10 hover:shadow-[0_10px_28px_-4px_rgba(255,244,227,0.22)] font-medium text-xs uppercase tracking-[0.13em] bg-transparent cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {t("hero.cafe_bar", "Cafe & Bar")}
+              </MagneticButton>
+            </div>
 
             <a
               href="#motion"
               data-no-cursor="true"
-              className="inline-flex items-center gap-2 pr-1 py-1 rounded-full group text-[#FFF4E3] hover:text-[#E3A86B] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2.5 pr-1 py-1 rounded-full group text-[#FFF4E3] hover:text-[#E3A86B] transition-colors whitespace-nowrap shrink-0"
               aria-label="Watch Video"
             >
-              <span className="w-9 h-9 lg:w-8 lg:h-8 xl:w-9 xl:h-9 rounded-full border border-[#FFF4E3]/65 group-hover:border-[#E3A86B] group-hover:bg-[#E3A86B] group-hover:text-[#1E120B] flex items-center justify-center transition-all shrink-0">
+              <span className="w-9 h-9 rounded-full border border-[#FFF4E3]/65 group-hover:border-[#E3A86B] group-hover:bg-[#E3A86B] group-hover:text-[#1E120B] flex items-center justify-center transition-all shrink-0">
                 <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />
               </span>
-              <span className="text-xs lg:text-[11px] xl:text-xs font-medium tracking-wide">
+              <span className="text-xs font-medium tracking-wide">
                 {t("hero.watch_video", "Watch Video")}
               </span>
             </a>
-          </motion.div>
-
-          {/* Social Proof Single Row: 3 overlapping avatars + 5 gold stars + "10K+ happy customers" */}
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.36 }}
-            className="mt-6 flex items-center justify-center lg:justify-start gap-3 flex-wrap sm:flex-nowrap"
-          >
-            <div className="flex items-center -space-x-2 shrink-0" aria-hidden="true">
-              {AVATAR_SPECS.map((av, idx) => (
-                <div
-                  key={idx}
-                  className="w-8 h-8 rounded-full border-2 border-[#3A2213] overflow-hidden shadow-md"
-                >
-                  <CustomerAvatarSvg bg={av.bg} tone={av.tone} hair={av.hair} />
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center gap-0.5 shrink-0" aria-label="5 out of 5 stars">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-[#FFC629] text-[#FFC629]" />
-              ))}
-            </div>
-            <span className="text-[14px] font-medium text-[#FFF4E3] whitespace-nowrap">
-              {t("hero.social_proof", "10K+ happy customers")}
-            </span>
           </motion.div>
         </div>
       </div>
