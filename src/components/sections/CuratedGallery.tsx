@@ -8,6 +8,7 @@ import { GalleryItem } from "@/types";
 import { Heart, Maximize2, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
+import SectionWaveDivider from "@/components/common/SectionWaveDivider";
 
 const MASONRY_ASPECTS = [
   "aspect-[3/4]",
@@ -31,14 +32,15 @@ export default function CuratedGallery() {
   return (
     <section
       id="gallery"
-      className="relative py-16 sm:py-24 bg-coffee-a text-[#FFF4E3] overflow-hidden"
+      data-theme="light"
+      className="relative theme-section overflow-hidden"
     >
-      <CafeDoodlesBg variant="gallery" />
+      <CafeDoodlesBg variant="gallery" tone="light" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
         {/* Section Header */}
         <div className="mb-10">
-          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#FFF4E3]">
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight theme-heading">
             {t("gallery.title", "Scenes from the Cafe.")}
           </h2>
         </div>
@@ -57,7 +59,7 @@ export default function CuratedGallery() {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.55, delay: index * 0.06 }}
                 onClick={() => setActiveItem(item)}
-                className={`w-full break-inside-avoid group relative rounded-[24px] overflow-hidden cursor-pointer border border-[#FFF4E3]/15 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.45)] ${aspectClass}`}
+                className={`w-full break-inside-avoid group relative rounded-[24px] overflow-hidden cursor-pointer border border-[#8A5330]/20 shadow-[0_14px_34px_-12px_rgba(43,27,18,0.18)] ${aspectClass}`}
               >
                 <Image
                   src={item.image}
@@ -104,6 +106,9 @@ export default function CuratedGallery() {
           })}
         </div>
       </div>
+
+      {/* Smooth Wave Transition into Dark Cafe & Bar Section */}
+      <SectionWaveDivider fillColor="#4A2E1C" />
 
       {/* Lightbox Modal */}
       <AnimatePresence>

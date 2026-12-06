@@ -6,6 +6,7 @@ import { MapPin, Clock, Phone, Mail, ExternalLink } from "lucide-react";
 import { InstagramIcon } from "@/components/common/BrandIcons";
 import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
+import SectionWaveDivider from "@/components/common/SectionWaveDivider";
 
 interface LocationsAndContactProps {
   onOpenReservation: () => void;
@@ -16,10 +17,10 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
   const location = locationsData[0];
 
   return (
-    <section id="locations" className="relative py-16 sm:py-24 bg-coffee-b text-[#FFF4E3] overflow-hidden">
-      <CafeDoodlesBg variant="locations" />
+    <section id="locations" data-theme="dark" className="relative theme-section overflow-hidden">
+      <CafeDoodlesBg variant="locations" tone="dark" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -28,7 +29,7 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
           transition={{ duration: 0.6 }}
           className="mb-10"
         >
-          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#FFF4E3]">
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight theme-heading">
             {t("loc.title", "Visit Our Cafe.")}
           </h2>
         </motion.div>
@@ -140,6 +141,9 @@ export default function LocationsAndContact({ onOpenReservation }: LocationsAndC
           </div>
         </motion.div>
       </div>
+
+      {/* Smooth Wave Transition into Dark Espresso Footer */}
+      <SectionWaveDivider fillColor="#1E120B" />
     </section>
   );
 }

@@ -22,17 +22,17 @@ export default function CustomCursor() {
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target?.closest("[data-no-cursor]")) {
+      if (
+        target?.closest("[data-no-cursor]") ||
+        target?.closest("button") ||
+        target?.closest("h1, h2, h3, h4, h5, h6, p")
+      ) {
         setIsHovered(false);
         setIsVisible(false);
         return;
       }
 
-      if (
-        target?.closest("button") ||
-        target?.closest("a") ||
-        target?.closest("[data-cursor-hover]")
-      ) {
+      if (target?.closest("[data-cursor-hover]")) {
         setIsHovered(true);
         setIsVisible(true);
       } else {

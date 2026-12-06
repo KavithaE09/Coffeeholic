@@ -7,6 +7,7 @@ import { menuItems } from "@/data/menuData";
 import { MenuItem } from "@/types";
 import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
+import SectionWaveDivider from "@/components/common/SectionWaveDivider";
 
 export default function Collection() {
   const { t, language } = useLanguage();
@@ -61,14 +62,15 @@ export default function Collection() {
   return (
     <section
       id="collection"
-      className="relative py-16 sm:py-24 bg-coffee-b text-[#FFF4E3] overflow-hidden"
+      data-theme="dark"
+      className="relative theme-section overflow-hidden"
     >
-      <CafeDoodlesBg variant="collection" />
+      <CafeDoodlesBg variant="collection" tone="dark" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#FFF4E3]">
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight theme-heading">
               {t("collection.title", "Single-Origin Brews & Crafted Beverages")}
             </h2>
           </div>
@@ -107,7 +109,6 @@ export default function Collection() {
                 onClick={() => setSelectedProduct(item)}
                 className="pinterest-card group relative overflow-hidden cursor-pointer flex flex-col justify-between"
               >
-                {/* Product Image Container */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#2B1B12]/40">
                   <Image
                     src={item.image}
@@ -118,11 +119,10 @@ export default function Collection() {
                   />
                 </div>
 
-                {/* Product Info */}
                 <div className="p-6 flex flex-col flex-grow justify-between">
                   <div>
                     <div className="flex items-baseline justify-between gap-2 mb-1.5">
-                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#FFF4E3] group-hover:text-[#E3A86B] transition-colors leading-snug">
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold theme-heading group-hover:text-[#E3A86B] transition-colors leading-snug">
                         {getItemName(item)}
                       </h3>
                       <div className="text-right shrink-0">
@@ -144,7 +144,7 @@ export default function Collection() {
                       {item.origin}
                     </p>
 
-                    <p className="text-xs sm:text-sm text-[#FFF4E3]/75 line-clamp-2 leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm theme-body line-clamp-2 leading-relaxed mb-4">
                       {item.description}
                     </p>
                   </div>
@@ -174,7 +174,6 @@ export default function Collection() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Explore Full Menu / Show Less Button */}
         {hasMore && (
           <div className="mt-12 flex justify-center">
             <button
@@ -194,6 +193,9 @@ export default function Collection() {
         )}
       </div>
 
+      {/* Smooth Wave Transition into Cream Experience Section */}
+      <SectionWaveDivider fillColor="#FBF3E7" flip />
+
       {/* Compact Product Detail Modal */}
       <AnimatePresence>
         {selectedProduct && (
@@ -203,7 +205,7 @@ export default function Collection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProduct(null)}
-              className="fixed inset-0 bg-[#2B1B12]/70 backdrop-blur-md"
+              className="fixed inset-0 bg-[#1E120B]/80 backdrop-blur-md"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}

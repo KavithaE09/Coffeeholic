@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { Play, Pause, Maximize2 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
+import SectionWaveDivider from "@/components/common/SectionWaveDivider";
 
 interface VideoClip {
   id: string;
@@ -100,14 +101,15 @@ export default function CinematicReel() {
     <section
       ref={sectionRef}
       id="motion"
-      className="relative py-16 sm:py-24 bg-coffee-b text-[#FFF4E3] overflow-hidden"
+      data-theme="dark"
+      className="relative theme-section overflow-hidden"
     >
-      <CafeDoodlesBg variant="motion" />
+      <CafeDoodlesBg variant="motion" tone="dark" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 z-10">
         {/* Section Header */}
         <div className="mb-10">
-          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-[#FFF4E3]">
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold tracking-tight theme-heading">
             {t("reel.title", "The Craft in Motion.")}
           </h2>
         </div>
@@ -192,6 +194,9 @@ export default function CinematicReel() {
           })}
         </div>
       </div>
+
+      {/* Smooth Wave Transition into Cream Gallery Section */}
+      <SectionWaveDivider fillColor="#FBF3E7" flip />
     </section>
   );
 }

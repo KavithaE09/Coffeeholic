@@ -1,22 +1,23 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronRight, Check } from "lucide-react";
-import MagneticButton from "@/components/common/MagneticButton";
 import BrandLogo from "@/components/common/BrandLogo";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface NavbarProps {
-  onOpenReservation: () => void;
+  onOpenReservation?: () => void;
 }
 
-export default function Navbar({ onOpenReservation }: NavbarProps) {
+export default function Navbar({}: NavbarProps) {
   const { t, language, setLanguage, languages } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
   const [bkkTime, setBkkTime] = useState("");
+  const mobileScrollTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const updateTime = () => {
@@ -38,10 +39,58 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
+      if (window.scrollY < 160) {
+        setActiveSection("");
+      }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    const sectionIds = ["about", "collection", "experience", "motion", "gallery", "locations"];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -50% 0px" }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (mobileScrollTimerRef.current !== null) {
+        window.clearTimeout(mobileScrollTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleMobileNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    if (mobileScrollTimerRef.current !== null) {
+      window.clearTimeout(mobileScrollTimerRef.current);
+    }
+    setMobileMenuOpen(false);
+    // Wait ~300ms for the mobile menu close animation and body overflow restore
+    mobileScrollTimerRef.current = window.setTimeout(() => {
+      window.history.replaceState(null, "", href);
+      window.dispatchEvent(new CustomEvent("coffeeholic:scrollto", { detail: { href } }));
+      mobileScrollTimerRef.current = null;
+    }, 300);
+  };
 
   useEffect(() => {
     const handleResize = () => {
@@ -82,29 +131,33 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
           {/* Brand Logo */}
           <BrandLogo href="/" size="md" variant="combined" theme="dark" priority />
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-xs uppercase tracking-[0.14em] text-[#FFF4E3] hover:text-[#E3A86B] transition-colors relative py-1 group font-medium"
-              >
-                {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#E3A86B] rounded-full transition-all duration-300 group-hover:w-full" />
-              </a>
-            ))}
+          {/* Desktop Navigation (Balanced & Centered) */}
+          <nav className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-8" aria-label="Main navigation">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`text-xs uppercase tracking-[0.12em] xl:tracking-[0.14em] transition-colors relative py-1 group font-medium whitespace-nowrap ${
+                    isActive ? "text-[#E3A86B]" : "text-[#FFF4E3] hover:text-[#E3A86B]"
+                  }`}
+                >
+                  {link.name}
+                  <span
+                    className={`absolute bottom-0 left-0 h-0.5 bg-[#E3A86B] rounded-full transition-all duration-300 ${
+                      isActive ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
+                  />
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Desktop Right Controls */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Desktop Right Control: Language Switcher */}
+          <div className="hidden lg:flex items-center">
             <LanguageSwitcher variant="desktop" />
-            <MagneticButton
-              onClick={onOpenReservation}
-              className="px-5 py-2.5 rounded-full bg-[linear-gradient(135deg,#C98A4B_0%,#8A5330_100%)] text-white text-xs font-semibold uppercase tracking-[0.14em] shadow-[0_10px_26px_-4px_rgba(138,83,48,0.45)] hover:brightness-105 hover:-translate-y-0.5 transition-all cursor-pointer"
-            >
-              {t("nav.book_table", "Book a Table")}
-            </MagneticButton>
           </div>
 
           {/* Mobile Controls */}
@@ -134,33 +187,28 @@ export default function Navbar({ onOpenReservation }: NavbarProps) {
           >
             <div>
               <nav className="flex flex-col divide-y divide-white/10">
-                {navLinks.map((link, idx) => (
-                  <motion.a
-                    key={link.href}
-                    href={link.href}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.04 }}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="group flex items-center justify-between font-serif text-2xl text-[#FFF4E3] hover:text-[#E3A86B] py-4 transition-colors"
-                  >
-                    <span>{link.name}</span>
-                    <ChevronRight className="w-5 h-5 text-[#E3A86B]/70 group-hover:translate-x-1 transition-transform" />
-                  </motion.a>
-                ))}
+                {navLinks.map((link, idx) => {
+                  const isActive = activeSection === link.href;
+                  return (
+                    <motion.a
+                      key={link.href}
+                      href={link.href}
+                      data-mobile-nav="true"
+                      aria-current={isActive ? "location" : undefined}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.04 }}
+                      onClick={(e) => handleMobileNavClick(e, link.href)}
+                      className={`group flex items-center justify-between font-serif text-2xl py-4 transition-colors ${
+                        isActive ? "text-[#E3A86B]" : "text-[#FFF4E3] hover:text-[#E3A86B]"
+                      }`}
+                    >
+                      <span>{link.name}</span>
+                      <ChevronRight className="w-5 h-5 text-[#E3A86B]/70 group-hover:translate-x-1 transition-transform" />
+                    </motion.a>
+                  );
+                })}
               </nav>
-
-              <div className="mt-6">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenReservation();
-                  }}
-                  className="w-full py-3.5 rounded-full bg-[linear-gradient(135deg,#C98A4B_0%,#8A5330_100%)] text-white font-semibold text-xs uppercase tracking-[0.18em] shadow-[0_10px_26px_-4px_rgba(138,83,48,0.45)]"
-                >
-                  {t("nav.book_table", "Book a Table")}
-                </button>
-              </div>
             </div>
 
             <div className="pt-6 border-t border-white/10 space-y-4">

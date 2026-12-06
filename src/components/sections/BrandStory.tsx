@@ -1,35 +1,19 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 import { Sparkles, Coffee, Moon } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
+import SectionWaveDivider from "@/components/common/SectionWaveDivider";
 
 export default function BrandStory() {
   const { t } = useLanguage();
-  const sectionRef = useRef<HTMLElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      gsap.from(".story-reveal", {
-        y: 28,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 78%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
   const pillars = [
@@ -52,17 +36,23 @@ export default function BrandStory() {
 
   return (
     <section
-      ref={sectionRef}
       id="about"
-      className="relative py-16 sm:py-24 bg-coffee-a text-[#FFF4E3] overflow-hidden"
+      data-theme="light"
+      className="relative theme-section overflow-hidden"
     >
-      <CafeDoodlesBg variant="story" />
+      <CafeDoodlesBg variant="story" tone="light" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Left: Rounded Editorial Image */}
-          <div className="lg:col-span-6 story-reveal">
-            <div className="relative w-full h-[420px] sm:h-[520px] lg:h-[580px] rounded-[32px] overflow-hidden border border-[#FFF4E3]/15 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.5)]">
+          {/* Left: Arch-inspired Rounded Storefront Photo */}
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="lg:col-span-6"
+          >
+            <div className="relative w-full h-[420px] sm:h-[520px] lg:h-[580px] rounded-[32px] overflow-hidden border border-[#8A5330]/20 shadow-[0_24px_60px_-15px_rgba(43,27,18,0.18)]">
               <Image
                 src="/assets/real/storefront.jpeg"
                 alt="CoffeeHOLIC Cafe & Bar - Pattaya"
@@ -70,22 +60,28 @@ export default function BrandStory() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center hover:scale-[1.03] transition-transform duration-700 ease-out"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1E120B]/45 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-5 left-5 px-4 py-2 rounded-full bg-[#1E120B]/80 backdrop-blur-md border border-[#FFF4E3]/15 text-xs font-mono text-[#FFF4E3] shadow-sm">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2B1B12]/35 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-5 left-5 px-4 py-2 rounded-full bg-[#FBF3E7]/92 backdrop-blur-md border border-[#8A5330]/20 text-xs font-mono text-[#2B1B12] shadow-sm">
                 Jomtien • Pattaya
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Editorial Narrative + 3 Pillars */}
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-            <h2 className="story-reveal font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight text-[#FFF4E3] leading-[1.12]">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+            className="lg:col-span-6 flex flex-col justify-center space-y-6"
+          >
+            <h2 className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight theme-heading leading-[1.12]">
               {t("story.title", "From Sacred Highlands to Pattaya Shores")}
             </h2>
 
-            <div className="story-reveal w-20 h-0.5 bg-[#C98A4B] rounded-full" />
+            <div className="w-20 h-0.5 bg-[#8A5330] rounded-full" />
 
-            <div className="story-reveal space-y-4 text-[#FFF4E3]/75 text-sm sm:text-base leading-relaxed">
+            <div className="space-y-4 theme-body text-sm sm:text-base leading-relaxed">
               <p>
                 {t(
                   "story.p1",
@@ -100,31 +96,29 @@ export default function BrandStory() {
               </p>
             </div>
 
-            {/* 3 Editorial Pillar Pills */}
-            <div className="story-reveal grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+            {/* 3 Editorial Pillar Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
               {pillars.map((p, idx) => {
                 const Icon = p.icon;
                 return (
-                  <div
-                    key={idx}
-                    className="pinterest-card p-4 flex flex-col gap-2"
-                  >
-                    <div className="w-8 h-8 rounded-xl bg-[#FFF4E3]/10 border border-[#FFF4E3]/15 flex items-center justify-center text-[#FFC629]">
+                  <div key={idx} className="pinterest-card p-4 flex flex-col gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-[#FBF3E7] border border-[#8A5330]/20 flex items-center justify-center text-[#9E5B29]">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="font-serif text-sm font-semibold text-[#FFF4E3]">
+                    <h3 className="font-serif text-sm font-semibold theme-heading">
                       {p.title}
                     </h3>
-                    <p className="text-xs text-[#FFF4E3]/75 leading-snug">
-                      {p.desc}
-                    </p>
+                    <p className="text-xs theme-body leading-snug">{p.desc}</p>
                   </div>
                 );
               })}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
+
+      {/* Smooth Wave Transition into Dark Collection Section */}
+      <SectionWaveDivider fillColor="#4A2E1C" />
     </section>
   );
 }

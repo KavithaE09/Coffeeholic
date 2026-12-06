@@ -151,7 +151,6 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     
     "footer.rights": "All rights reserved.",
     "ticker.brand": "CoffeeHolic Pattaya",
-    "ticker.google_verified": "5.0 ★ Google Verified",
     "ticker.location": "Jomtien, Bang Lamung",
     "ticker.hours": "Open Daily • 08:00–20:00",
     "hero.cafe_bar": "Cafe & Bar",
