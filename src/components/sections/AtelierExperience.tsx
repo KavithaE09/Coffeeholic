@@ -142,10 +142,10 @@ export default function AtelierExperience({ }: AtelierExperienceProps) {
             transition={{ duration: 0.45, ease: "easeInOut" }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
-            {/* Image Side — exact 3:4 full-frame portrait so 100% of photo shows uncropped */}
+            {/* Image Side — compact 3:4 portrait so full photo stays visible at balanced height */}
             <div className="lg:col-span-5 flex justify-center">
               <div
-                className={`relative aspect-[3/4] w-full max-w-[440px] rounded-[28px] overflow-hidden border shadow-[0_24px_55px_-12px_rgba(43,27,18,0.22)] ${isNight ? "border-[#FFF4E3]/15 bg-[#1E120B]" : "border-[#8A5330]/20 bg-[#2B1B12]"
+                className={`relative aspect-[3/4] w-full max-w-[320px] sm:max-w-[360px] rounded-[28px] overflow-hidden border shadow-[0_24px_55px_-12px_rgba(43,27,18,0.22)] ${isNight ? "border-[#FFF4E3]/15 bg-[#1E120B]" : "border-[#8A5330]/20 bg-[#2B1B12]"
                   }`}
               >
                 <Image
@@ -153,7 +153,7 @@ export default function AtelierExperience({ }: AtelierExperienceProps) {
                   alt={current.title}
                   fill
                   quality={95}
-                  sizes="(max-width: 1024px) 92vw, 440px"
+                  sizes="(max-width: 1024px) 340px, 360px"
                   className="object-contain object-center"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
