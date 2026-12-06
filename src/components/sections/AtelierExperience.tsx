@@ -25,7 +25,7 @@ export default function AtelierExperience({ }: AtelierExperienceProps) {
         "exp.day_desc",
         "Bathed in natural morning coastal sunlight, our cafe invites stillness, focus, and sensory delight. Watch baristas orchestrate delicate pour-overs and matcha ceremonies with whisper-quiet precision."
       ),
-      image: "/assets/real/storefront-entry.jpg",
+      image: "/assets/cafe6.webp",
       features: [
         {
           icon: Coffee,
@@ -56,7 +56,7 @@ export default function AtelierExperience({ }: AtelierExperienceProps) {
         "exp.night_desc",
         "As twilight settles over Jomtien, warm amber illumination transforms CoffeeHOLIC into an intimate night salon. Discover coffee-infused mixology, botanical citrus tonics, and curated single malts."
       ),
-      image: "/assets/real/glass-facade-neon.jpg",
+      image: "/assets/real/chain-lamp-lounge.jpg",
       features: [
         {
           icon: GlassWater,
@@ -142,28 +142,29 @@ export default function AtelierExperience({ }: AtelierExperienceProps) {
             transition={{ duration: 0.45, ease: "easeInOut" }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
-            {/* Image Side */}
-            <div className="lg:col-span-7">
+            {/* Image Side — exact 3:4 full-frame portrait so 100% of photo shows uncropped */}
+            <div className="lg:col-span-5 flex justify-center">
               <div
-                className={`relative aspect-[4/3] w-full min-h-[380px] sm:min-h-[460px] rounded-[28px] overflow-hidden border shadow-[0_24px_55px_-12px_rgba(43,27,18,0.2)] ${isNight ? "border-[#FFF4E3]/15" : "border-[#8A5330]/20"
+                className={`relative aspect-[3/4] w-full max-w-[440px] rounded-[28px] overflow-hidden border shadow-[0_24px_55px_-12px_rgba(43,27,18,0.22)] ${isNight ? "border-[#FFF4E3]/15 bg-[#1E120B]" : "border-[#8A5330]/20 bg-[#2B1B12]"
                   }`}
               >
                 <Image
                   src={current.image}
                   alt={current.title}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover object-center"
+                  quality={95}
+                  sizes="(max-width: 1024px) 92vw, 440px"
+                  className="object-contain object-center"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
-                <div className="absolute bottom-5 left-5 px-4 py-1.5 rounded-full bg-[#1E120B]/75 backdrop-blur-md text-xs font-mono text-[#FFF4E3] border border-white/15">
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
+                <div className="absolute bottom-4 left-4 right-4 sm:right-auto px-4 py-1.5 rounded-full bg-[#1E120B]/75 backdrop-blur-md text-xs font-mono text-[#FFF4E3] border border-white/15">
                   {current.subtitle}
                 </div>
               </div>
             </div>
 
             {/* Content & Feature Cards */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="lg:col-span-7 space-y-6">
               <div>
                 <h3 className="font-serif text-3xl sm:text-4xl font-semibold leading-tight mb-2 theme-heading">
                   {current.title}

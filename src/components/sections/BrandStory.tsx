@@ -57,6 +57,7 @@ export default function BrandStory() {
                 src="/assets/real/storefront.jpeg"
                 alt="CoffeeHOLIC Cafe & Bar - Pattaya"
                 fill
+                quality={95}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center hover:scale-[1.03] transition-transform duration-700 ease-out"
               />

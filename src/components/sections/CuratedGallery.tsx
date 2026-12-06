@@ -65,6 +65,7 @@ export default function CuratedGallery() {
                   src={item.image}
                   alt={item.title}
                   fill
+                  quality={95}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                 />
@@ -126,13 +127,14 @@ export default function CuratedGallery() {
               exit={{ opacity: 0, scale: 0.95 }}
               className="relative max-w-3xl w-full bg-[#2B1B12] border border-[#FFF4E3]/20 rounded-[28px] overflow-hidden shadow-2xl z-10 text-[#FFF4E3]"
             >
-              <div className="relative aspect-[16/10] w-full">
+              <div className="relative aspect-[16/10] w-full bg-[#1E120B]">
                 <Image
                   src={activeItem.image}
                   alt={activeItem.title}
                   fill
+                  quality={95}
                   sizes="(max-width: 1024px) 100vw, 800px"
-                  className="object-cover"
+                  className="object-contain"
                 />
                 <button
                   onClick={() => setActiveItem(null)}

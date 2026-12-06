@@ -45,6 +45,7 @@ export default function BrandLogo({
           src="/assets/logo/coffeeholic-cutout.webp"
           alt="CoffeeHOLIC Cafe & Bar Pattaya"
           fill
+          quality={95}
           priority={priority}
           sizes="(max-width: 640px) 180px, 260px"
           className="object-contain filter drop-shadow-[0_0_12px_rgba(255,168,39,0.45)] group-hover:drop-shadow-[0_0_20px_rgba(255,168,39,0.7)] transition-all duration-300"

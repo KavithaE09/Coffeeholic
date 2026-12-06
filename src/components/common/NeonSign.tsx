@@ -35,6 +35,7 @@ export default function NeonSign({
           src="/assets/logo/coffeeholic-cutout.webp"
           alt="CoffeeHOLIC – Cafe & Bar"
           fill
+          quality={95}
           priority
           sizes="(max-width: 640px) 320px, (max-width: 768px) 480px, (max-width: 1024px) 640px, 800px"
           className={`object-contain ${objectPosition} filter drop-shadow-[0_0_20px_rgba(255,168,39,0.55)] drop-shadow-[0_0_45px_rgba(255,168,39,0.25)]`}

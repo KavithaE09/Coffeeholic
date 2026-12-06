@@ -113,6 +113,7 @@ export default function Collection() {
                     src={item.image}
                     alt={item.name}
                     fill
+                    quality={95}
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                   />
@@ -217,6 +218,7 @@ export default function Collection() {
                   src={selectedProduct.image}
                   alt={selectedProduct.name}
                   fill
+                  quality={95}
                   sizes="400px"
                   className="object-cover"
                 />
