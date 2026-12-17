@@ -41,7 +41,7 @@ export default function BrandLogo({
     >
       {/* Authentic Transparent Neon Cutout Asset */}
       <div
-        className="relative flex-shrink-0 transition-all duration-300 group-hover:brightness-110 w-[90px] h-[36px] sm:w-[125px] sm:h-[50px]"
+        className="relative flex-shrink-0 transition-all duration-300 group-hover:brightness-110 w-[82px] h-[33px] min-[375px]:w-[96px] min-[375px]:h-[38px] sm:w-[125px] sm:h-[50px]"
       >
         <Image
           src="/assets/logo/coffeeholic-cutout.webp"

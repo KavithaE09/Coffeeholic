@@ -17,7 +17,6 @@ interface HeroVideo {
   labelKey: string;
   fallbackLabel: string;
   mp4: string;
-  webm: string;
   poster: string;
   objectPos?: string;
 }
@@ -28,7 +27,6 @@ const HERO_VIDEOS: HeroVideo[] = [
     labelKey: "hero.vid_latte",
     fallbackLabel: "Signature Latte Art",
     mp4: "/assets/videos/hero-latte-art.mp4",
-    webm: "/assets/videos/hero-latte-art.webm",
     poster: "/assets/videos/posters/hero-latte-art.jpg",
     objectPos: "center center",
   },
@@ -37,7 +35,6 @@ const HERO_VIDEOS: HeroVideo[] = [
     labelKey: "hero.vid_iced",
     fallbackLabel: "Daily Dose of Iced",
     mp4: "/assets/videos/hero-iced-barista.mp4",
-    webm: "/assets/videos/hero-iced-barista.webm",
     poster: "/assets/videos/posters/hero-iced-barista.jpg",
     objectPos: "center center",
   },
@@ -46,7 +43,6 @@ const HERO_VIDEOS: HeroVideo[] = [
     labelKey: "hero.vid_orange",
     fallbackLabel: "Fresh Orange Booster",
     mp4: "/assets/videos/hero-orange-ice.mp4",
-    webm: "/assets/videos/hero-orange-ice.webm",
     poster: "/assets/videos/posters/hero-orange-ice.jpg",
     objectPos: "center 40%",
   },
@@ -55,7 +51,6 @@ const HERO_VIDEOS: HeroVideo[] = [
     labelKey: "hero.vid_cocktail",
     fallbackLabel: "Evening Night Salon",
     mp4: "/assets/videos/hero-cocktail-ice.mp4",
-    webm: "/assets/videos/hero-cocktail-ice.webm",
     poster: "/assets/videos/posters/hero-cocktail-ice.jpg",
     objectPos: "center center",
   },
@@ -64,7 +59,6 @@ const HERO_VIDEOS: HeroVideo[] = [
     labelKey: "hero.vid_cappuccino",
     fallbackLabel: "Artisan Cappuccino",
     mp4: "/assets/videos/hero-sparkling-cappuccino.mp4",
-    webm: "/assets/videos/hero-sparkling-cappuccino.webm",
     poster: "/assets/videos/posters/hero-sparkling-cappuccino.jpg",
     objectPos: "center center",
   },
@@ -76,6 +70,7 @@ export default function Hero({ onOpenReservation }: HeroProps) {
   const [isInView, setIsInView] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isFinePointer, setIsFinePointer] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(true);
   const [spotlightActive, setSpotlightActive] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -97,6 +92,11 @@ export default function Hero({ onOpenReservation }: HeroProps) {
   useEffect(() => {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     setIsFinePointer(window.matchMedia("(pointer: fine)").matches);
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
@@ -169,26 +169,26 @@ export default function Hero({ onOpenReservation }: HeroProps) {
       }}
       className="relative min-h-[88vh] lg:min-h-[700px] lg:h-[94vh] lg:max-h-[960px] flex flex-col lg:flex-row lg:items-center text-[#FFF4E3] pt-24 sm:pt-28 lg:pt-0 pb-10 lg:pb-0 overflow-hidden"
     >
-      {/* DEPTH LAYER 2: 3 Aurora Orbs (caramel #C98A4B, amber #E3A86B, mocha #8A5330), blur 100px, paused offscreen */}
+      {/* DEPTH LAYER 2: 3 Soft Radial Aurora Orbs (zero expensive GPU blur filter, paused offscreen) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
         {/* Glow behind headline */}
         <div
-          className={`animate-aurora-a ${pausedClass} absolute top-[20%] left-[4%] w-[440px] h-[440px] rounded-full blur-[100px] opacity-[0.42]`}
-          style={{ background: "radial-gradient(circle, #E3A86B 0%, rgba(201,138,75,0) 70%)" }}
+          className={`animate-aurora-a ${pausedClass} absolute top-[14%] left-0 w-[520px] h-[520px] rounded-full opacity-[0.42]`}
+          style={{ background: "radial-gradient(circle, rgba(227,168,107,0.75) 0%, rgba(201,138,75,0.22) 42%, transparent 72%)" }}
         />
         {/* Warm mocha depth bottom-left */}
         <div
-          className={`animate-aurora-b ${pausedClass} absolute -bottom-24 -left-16 w-[480px] h-[480px] rounded-full blur-[100px] opacity-[0.48]`}
-          style={{ background: "radial-gradient(circle, #8A5330 0%, rgba(138,83,48,0) 72%)" }}
+          className={`animate-aurora-b ${pausedClass} absolute -bottom-28 -left-24 w-[560px] h-[560px] rounded-full opacity-[0.48]`}
+          style={{ background: "radial-gradient(circle, rgba(138,83,48,0.85) 0%, rgba(138,83,48,0.25) 45%, transparent 72%)" }}
         />
         {/* Caramel bridge orb flowing toward arch edge */}
         <div
-          className={`animate-aurora-c ${pausedClass} absolute top-[18%] left-[38%] w-[400px] h-[400px] rounded-full blur-[100px] opacity-[0.38]`}
-          style={{ background: "radial-gradient(circle, #C98A4B 0%, rgba(201,138,75,0) 70%)" }}
+          className={`animate-aurora-c ${pausedClass} absolute top-[14%] left-[34%] w-[480px] h-[480px] rounded-full opacity-[0.38]`}
+          style={{ background: "radial-gradient(circle, rgba(201,138,75,0.7) 0%, rgba(201,138,75,0.18) 44%, transparent 72%)" }}
         />
       </div>
 
-      {/* DEPTH LAYER 3: Soft radial vignette (edges rgba(0,0,0,0.35)) + 5% Film Grain Noise */}
+      {/* DEPTH LAYER 3: Soft radial vignette */}
       <div
         className="absolute inset-0 pointer-events-none z-[1]"
         style={{
@@ -196,18 +196,14 @@ export default function Hero({ onOpenReservation }: HeroProps) {
         }}
         aria-hidden="true"
       />
-      <div
-        className="hero-film-grain absolute inset-0 opacity-[0.05] pointer-events-none z-[1]"
-        aria-hidden="true"
-      />
 
-      {/* DEPTH LAYER 4: Diagonal Warm Sunlight Beam from top-left (opacity 0.12) */}
+      {/* DEPTH LAYER 4: Diagonal Warm Sunlight Beam from top-left */}
       <div
         aria-hidden="true"
-        className="absolute -top-36 -left-24 w-[76vw] max-w-[960px] h-[420px] rotate-[24deg] origin-top-left pointer-events-none z-[2] opacity-[0.12] blur-[18px]"
+        className="absolute -top-36 -left-24 w-[76vw] max-w-[960px] h-[420px] rotate-[24deg] origin-top-left pointer-events-none z-[2] opacity-[0.12]"
         style={{
           background:
-            "linear-gradient(90deg, rgba(255,244,227,0.85) 0%, rgba(227,168,107,0.55) 45%, rgba(227,168,107,0) 92%)",
+            "linear-gradient(90deg, rgba(255,244,227,0.85) 0%, rgba(227,168,107,0.45) 45%, rgba(227,168,107,0) 92%)",
         }}
       />
 
@@ -285,27 +281,28 @@ export default function Hero({ onOpenReservation }: HeroProps) {
             style={{ objectPosition: currentVideo.objectPos || "center center" }}
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <AnimatePresence initial={false} mode="sync">
-            <motion.video
-              ref={desktopVideoRef}
-              key={currentVideo.id}
-              initial={reducedMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.65, ease: "easeInOut" }}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster={currentVideo.poster}
-              style={{ objectPosition: currentVideo.objectPos || "center center" }}
-              className="absolute inset-0 z-10 w-full h-full object-cover"
-            >
-              <source src={currentVideo.webm} type="video/webm" />
-              <source src={currentVideo.mp4} type="video/mp4" />
-            </motion.video>
-          </AnimatePresence>
+          {isDesktop && (
+            <AnimatePresence initial={false} mode="sync">
+              <motion.video
+                ref={desktopVideoRef}
+                key={currentVideo.id}
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: "easeInOut" }}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={currentVideo.poster}
+                style={{ objectPosition: currentVideo.objectPos || "center center" }}
+                className="absolute inset-0 z-10 w-full h-full object-cover"
+              >
+                <source src={currentVideo.mp4} type="video/mp4" />
+              </motion.video>
+            </AnimatePresence>
+          )}
 
           {/* Clean Drink-Name Pill centered 24px above bottom edge */}
           <button
@@ -477,27 +474,28 @@ export default function Hero({ onOpenReservation }: HeroProps) {
             style={{ objectPosition: currentVideo.objectPos || "center center" }}
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <AnimatePresence initial={false} mode="sync">
-            <motion.video
-              ref={mobileVideoRef}
-              key={`mob-${currentVideo.id}`}
-              initial={reducedMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.65, ease: "easeInOut" }}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster={currentVideo.poster}
-              style={{ objectPosition: currentVideo.objectPos || "center center" }}
-              className="absolute inset-0 z-10 w-full h-full object-cover"
-            >
-              <source src={currentVideo.webm} type="video/webm" />
-              <source src={currentVideo.mp4} type="video/mp4" />
-            </motion.video>
-          </AnimatePresence>
+          {!isDesktop && (
+            <AnimatePresence initial={false} mode="sync">
+              <motion.video
+                ref={mobileVideoRef}
+                key={`mob-${currentVideo.id}`}
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: "easeInOut" }}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={currentVideo.poster}
+                style={{ objectPosition: currentVideo.objectPos || "center center" }}
+                className="absolute inset-0 z-10 w-full h-full object-cover"
+              >
+                <source src={currentVideo.mp4} type="video/mp4" />
+              </motion.video>
+            </AnimatePresence>
+          )}
 
           <button
             type="button"

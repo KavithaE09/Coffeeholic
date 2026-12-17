@@ -46,6 +46,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "nav.gallery": "Gallery",
     "nav.ateliers": "Cafe & Bar",
     "nav.location_time": "Pattaya, Thailand (GMT+7)",
+    "nav.hours_line": "Open daily 08:00-20:00",
 
     // Hero
     "hero.tagline": "Specialty Coffee Sanctuary & Night Mixology",
@@ -235,6 +236,24 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.directions": "Get Directions",
     "footer.rights": "All rights reserved.",
     "footer.back_to_top": "Back to top",
+
+    // Protein Drinks Launch Showcase
+    "protein.pill": "NEW LAUNCH",
+    "protein.heading": "Protein Drinks",
+    "protein.subtitle": "Healthy Sips... Great Taste!",
+    "protein.cta": "Grab Yours Today",
+    "protein.chip_protein": "High Protein",
+    "protein.chip_health": "Good for Your Health",
+    "protein.chip_taste": "Delicious & Refreshing",
+    "protein.latte_name": "Protein Latte",
+    "protein.latte_tagline": "Creamy. Caramel. Charged.",
+    "protein.latte_desc": "Smooth espresso-style latte with a protein boost and a caramel drizzle.",
+    "protein.matcha_name": "Protein Matcha",
+    "protein.matcha_tagline": "Slow whisked, served cold.",
+    "protein.matcha_desc": "Ceremonial-style matcha layered over cold milk with a clean protein lift.",
+    "protein.cocoa_name": "Protein Cocoa",
+    "protein.cocoa_tagline": "Rich. Dark. Refreshing.",
+    "protein.cocoa_desc": "Deep chocolate over ice with a protein boost, finished with chocolate drips.",
   },
 
   th: {
@@ -248,6 +267,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "nav.gallery": "แกลเลอรี",
     "nav.ateliers": "คาเฟ่และบาร์",
     "nav.location_time": "พัทยา, ประเทศไทย (GMT+7)",
+    "nav.hours_line": "เปิดทุกวัน 08:00–20:00 น.",
 
     // Hero
     "hero.tagline": "สวรรค์แห่งกาแฟพิเศษและมิกโซโลจียามค่ำคืน",
@@ -437,6 +457,24 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.directions": "เส้นทางการเดินทาง",
     "footer.rights": "สงวนลิขสิทธิ์ทั้งหมด",
     "footer.back_to_top": "กลับสู่ด้านบน",
+
+    // Protein Drinks Launch Showcase
+    "protein.pill": "เปิดตัวใหม่",
+    "protein.heading": "เครื่องดื่มโปรตีน",
+    "protein.subtitle": "จิบเพื่อสุขภาพ... รสชาติเยี่ยม!",
+    "protein.cta": "ลองเลยวันนี้",
+    "protein.chip_protein": "โปรตีนสูง",
+    "protein.chip_health": "ดีต่อสุขภาพ",
+    "protein.chip_taste": "อร่อยและสดชื่น",
+    "protein.latte_name": "โปรตีน ลาเต้",
+    "protein.latte_tagline": "เนียนนุ่ม หอมคาราเมล เต็มพลัง",
+    "protein.latte_desc": "ลาเต้สไตล์เอสเปรสโซเนื้อนุ่ม ผสานโปรตีนและซอสคาราเมลเข้มข้น",
+    "protein.matcha_name": "โปรตีน มัทฉะ",
+    "protein.matcha_tagline": "ตีอย่างละเมียด เสิร์ฟเย็นสดชื่น",
+    "protein.matcha_desc": "มัทฉะเกรดพิธีชงชาบนชั้นนมเย็น พร้อมคุณค่าโปรตีนบริสุทธิ์",
+    "protein.cocoa_name": "โปรตีน โกโก้",
+    "protein.cocoa_tagline": "เข้มข้น ดาร์กช็อกโกแลต สดชื่นลงตัว",
+    "protein.cocoa_desc": "ช็อกโกแลตเข้มข้นบนน้ำแข็งผสมโปรตีน แต่งซอสช็อกโกแลตสูตรพิเศษ",
   },
 
   ru: {
@@ -450,6 +488,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "nav.gallery": "Галерея",
     "nav.ateliers": "Кафе и бар",
     "nav.location_time": "Паттайя, Таиланд (GMT+7)",
+    "nav.hours_line": "Открыто ежедневно 08:00–20:00",
 
     // Hero
     "hero.tagline": "Святилище спешелти кофе и ночной миксологии",
@@ -639,6 +678,24 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.directions": "Маршрут",
     "footer.rights": "Все права защищены.",
     "footer.back_to_top": "Наверх",
+
+    // Protein Drinks Launch Showcase
+    "protein.pill": "НОВИНКА",
+    "protein.heading": "Протеиновые напитки",
+    "protein.subtitle": "Полезные глотки... Прекрасный вкус!",
+    "protein.cta": "Попробуйте сегодня",
+    "protein.chip_protein": "Высокий белок",
+    "protein.chip_health": "Полезно для здоровья",
+    "protein.chip_taste": "Вкусно и освежающе",
+    "protein.latte_name": "Протеиновый Латте",
+    "protein.latte_tagline": "Кремовый. Карамельный. Бодрящий.",
+    "protein.latte_desc": "Нежный латте в стиле эспрессо с порцией протеина и карамельным соусом.",
+    "protein.matcha_name": "Протеиновый Матча",
+    "protein.matcha_tagline": "Медленно взбит, подан холодным.",
+    "protein.matcha_desc": "Церемониальный матча слоями на холодном молоке с чистым протеином.",
+    "protein.cocoa_name": "Протеиновый Какао",
+    "protein.cocoa_tagline": "Насыщенный. Тёмный. Освежающий.",
+    "protein.cocoa_desc": "Глубокий шоколад со льдом, порцией протеина и шоколадными подтёками.",
   },
 
   zh: {
@@ -652,6 +709,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "nav.gallery": "画廊",
     "nav.ateliers": "咖啡与酒吧",
     "nav.location_time": "芭堤雅，泰国 (GMT+7)",
+    "nav.hours_line": "每日营业 08:00–20:00",
 
     // Hero
     "hero.tagline": "精品咖啡庇护所与夜间特调沙龙",
@@ -841,5 +899,23 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.directions": "获取路线",
     "footer.rights": "版权所有。",
     "footer.back_to_top": "回到顶部",
+
+    // Protein Drinks Launch Showcase
+    "protein.pill": "新品上市",
+    "protein.heading": "蛋白饮品",
+    "protein.subtitle": "健康轻饮… 美味满分！",
+    "protein.cta": "立即品尝",
+    "protein.chip_protein": "高蛋白",
+    "protein.chip_health": "有益健康",
+    "protein.chip_taste": "美味清爽",
+    "protein.latte_name": "蛋白 拿铁",
+    "protein.latte_tagline": "丝滑焦糖，活力满格。",
+    "protein.latte_desc": "柔滑意式拿铁融入优质蛋白与焦糖淋酱。",
+    "protein.matcha_name": "蛋白 抹茶",
+    "protein.matcha_tagline": "慢火细拂，冰爽呈献。",
+    "protein.matcha_desc": "仪式级抹茶层叠冰牛奶，注入纯净蛋白能量。",
+    "protein.cocoa_name": "蛋白 可可",
+    "protein.cocoa_tagline": "浓郁黑巧，清爽冰饮。",
+    "protein.cocoa_desc": "醇厚可可搭配冰块与蛋白能量，点缀丝滑巧克力酱。",
   },
 };

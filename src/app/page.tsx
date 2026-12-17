@@ -4,6 +4,7 @@ import { useState } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import BrandTicker from "@/components/common/BrandTicker";
+import ProteinDrinksShowcase from "@/components/sections/ProteinDrinksShowcase";
 import BrandStory from "@/components/sections/BrandStory";
 import Collection from "@/components/sections/Collection";
 import AtelierExperience from "@/components/sections/AtelierExperience";
@@ -36,6 +37,9 @@ export default function Home() {
 
       {/* Kinetic Brand Marquee */}
       <BrandTicker />
+
+      {/* New Launch - Protein Drinks Showcase */}
+      <ProteinDrinksShowcase />
 
       {/* Brand Story & Philosophy */}
       <BrandStory />

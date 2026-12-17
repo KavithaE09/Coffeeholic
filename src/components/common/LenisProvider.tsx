@@ -2,8 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const HASH_ALIASES: Record<string, string> = {
   "#philosophy": "#about",
@@ -31,22 +29,18 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const lenis = new Lenis({
-      duration: reducedMotion ? 0 : 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: reducedMotion ? 1 : 0.11,
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: !reducedMotion,
       wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.15,
     });
 
     lenisRef.current = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
 
     let rafId: number;
     function raf(time: number) {
@@ -109,8 +103,18 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       }
     };
 
+    const handleScrollLock = (e: Event) => {
+      const locked = Boolean((e as CustomEvent<{ locked?: boolean }>).detail?.locked);
+      if (locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
     document.addEventListener("click", handleAnchorClick);
     window.addEventListener("coffeeholic:scrollto", handleCustomScroll);
+    window.addEventListener("coffeeholic:scrolllock", handleScrollLock);
     window.addEventListener("hashchange", handleHashChange);
 
     // Handle direct page load with a URL hash (e.g. /#gallery) after fonts & images finish loading
@@ -159,6 +163,7 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
       cancelAnimationFrame(rafId);
       document.removeEventListener("click", handleAnchorClick);
       window.removeEventListener("coffeeholic:scrollto", handleCustomScroll);
+      window.removeEventListener("coffeeholic:scrolllock", handleScrollLock);
       window.removeEventListener("hashchange", handleHashChange);
       lenis.destroy();
     };

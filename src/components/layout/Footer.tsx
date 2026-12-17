@@ -13,10 +13,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#1E120B] text-[#FFF4E3] pt-16 pb-10 overflow-hidden">
-      {/* Top Caramel Hairline Accent */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FFC629]/50 to-transparent" />
-
+    <footer className="relative bg-[#1E120B] text-[#FFF4E3] pt-16 pb-10 overflow-hidden -mt-px">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10 items-start">
           {/* Column 1: Brand & Logo (5 cols) */}

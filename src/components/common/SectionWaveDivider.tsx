@@ -8,7 +8,7 @@ interface SectionWaveDividerProps {
 export default function SectionWaveDivider({ fillColor, flip = false }: SectionWaveDividerProps) {
   return (
     <div
-      className="relative w-full overflow-hidden leading-none pointer-events-none select-none -mt-px z-10"
+      className="relative w-full overflow-hidden leading-none pointer-events-none select-none -mt-px -mb-px z-10"
       aria-hidden="true"
     >
       <svg
