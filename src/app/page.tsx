@@ -12,7 +12,7 @@ import CinematicReel from "@/components/sections/CinematicReel";
 import CuratedGallery from "@/components/sections/CuratedGallery";
 import LocationsAndContact from "@/components/sections/LocationsAndContact";
 import Footer from "@/components/layout/Footer";
-import ReservationModal from "@/components/modals/ReservationModal";
+
 
 export default function Home() {
   const [isReservationOpen, setIsReservationOpen] = useState(false);
@@ -62,12 +62,7 @@ export default function Home() {
       {/* Luxury Footer */}
       <Footer />
 
-      {/* Table & Tasting Reservation Modal */}
-      <ReservationModal
-        isOpen={isReservationOpen}
-        onClose={handleCloseReservation}
-        defaultLocation={reservationLocation}
-      />
+     
     </main>
   );
 }
