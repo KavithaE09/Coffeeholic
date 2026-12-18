@@ -114,7 +114,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-[#D49B55] shrink-0" />
-                <span className="font-mono text-xs text-[#F5EAD9]">{t("footer.hours_short", "08:00 AM – 08:00 PM")}</span>
+                <span className="font-mono text-xs text-[#F5EAD9]">{t("footer.hours_short", "09:00 AM – 07:00 PM")}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#D49B55] shrink-0" />
