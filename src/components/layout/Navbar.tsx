@@ -8,24 +8,16 @@ import BrandLogo from "@/components/common/BrandLogo";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 import { useLanguage } from "@/context/LanguageContext";
+import { useIsHydrated, useMediaQuery } from "@/hooks/useMediaQuery";
 
-interface NavbarProps {
-  onOpenReservation?: () => void;
-}
-
-export default function Navbar({ }: NavbarProps) {
+export default function Navbar() {
   const { t, language, setLanguage, languages } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
-  const [isMounted, setIsMounted] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const isMounted = useIsHydrated();
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)", false);
   const mobileScrollTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    setIsMounted(true);
-    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -265,7 +257,7 @@ export default function Navbar({ }: NavbarProps) {
               })}
             </div>
             <p className="text-xs font-sans text-[#FFF4E3]/70 text-center pt-1">
-              {t("nav.hours_line", "Open daily 08:00-20:00")}
+              {t("nav.hours_line", "Open daily 09:00–19:00")}
             </p>
           </div>
         </motion.div>

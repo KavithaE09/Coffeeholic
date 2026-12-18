@@ -8,11 +8,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 import SectionWaveDivider from "@/components/common/SectionWaveDivider";
 
-interface LocationsAndContactProps {
-  onOpenReservation: () => void;
-}
-
-export default function LocationsAndContact({ onOpenReservation }: LocationsAndContactProps) {
+export default function LocationsAndContact() {
   const { t } = useLanguage();
   const location = locationsData[0];
 

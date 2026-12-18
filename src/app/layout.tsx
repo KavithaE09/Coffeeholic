@@ -7,7 +7,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
@@ -22,9 +22,12 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://coffeeholicpattaya.com"),
-  title: "CoffeeHOLIC – Cafe & Bar | Luxury Specialty Coffee Cafe Pattaya",
+  alternates: {
+    canonical: "/",
+  },
+  title: "CoffeeHOLIC Pattaya | Specialty Coffee, Cafe & Bar in Jomtien",
   description:
-    "An ultra-premium specialty coffee sanctuary and evening lounge in Pattaya, Thailand. Japanese-inspired slow drip, single-origin micro-lots, and specialty craft coffee beverages.",
+    "Discover CoffeeHOLIC Pattaya in Jomtien. Enjoy specialty coffee, matcha, fresh citrus drinks, signature beverages and a relaxing cafe experience.",
   keywords: [
     "Specialty coffee in Pattaya",
     "CoffeeHOLIC Pattaya",
@@ -42,9 +45,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://coffeeholicpattaya.com",
     siteName: "CoffeeHOLIC – Cafe & Bar",
-    title: "CoffeeHOLIC – Cafe & Bar | Luxury Specialty Coffee Cafe & Bar",
+    title: "CoffeeHOLIC Pattaya | Specialty Coffee, Cafe & Bar in Jomtien",
     description:
-      "A different kind of coffee ritual. Single-origin micro-lots by day, intimate coffee mixology by night in Pattaya.",
+      "Discover CoffeeHOLIC Pattaya in Jomtien. Enjoy specialty coffee, matcha, fresh citrus drinks, signature beverages and a relaxing cafe experience.",
     images: [
       {
         url: "/assets/logo/coffeeholic-neon.jpg",
@@ -56,9 +59,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CoffeeHOLIC – Cafe & Bar | Luxury Coffee Cafe & Bar",
+    title: "CoffeeHOLIC Pattaya | Specialty Coffee, Cafe & Bar in Jomtien",
     description:
-      "A different kind of coffee ritual in Pattaya, Thailand.",
+      "Discover CoffeeHOLIC Pattaya in Jomtien. Specialty coffee, matcha, protein drinks and evening lounge.",
     images: ["/assets/logo/coffeeholic-neon.jpg"],
   },
   robots: {
@@ -76,14 +79,17 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CafeOrCoffeeShop",
+    "@id": "https://coffeeholicpattaya.com/#cafe",
     name: "CoffeeHOLIC – Cafe & Bar",
+    url: "https://coffeeholicpattaya.com",
     image: "https://coffeeholicpattaya.com/assets/logo/coffeeholic-neon.jpg",
-    priceRange: "$$$",
-    servesCuisine: "Specialty Coffee, Coffee Mixology, Artisanal Pastries",
+    priceRange: "$$",
+    servesCuisine: "Specialty Coffee, Matcha, Protein Drinks, Coffee Mixology, Artisanal Pastries",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "353/109 ม.12 หนองปรือ, Bang Lamung District",
-      addressLocality: "Pattaya",
+      streetAddress: "353/109 Moo 12, Nong Prue, Bang Lamung District",
+      addressLocality: "Jomtien, Pattaya",
+      addressRegion: "Chon Buri",
       postalCode: "20150",
       addressCountry: "TH",
     },
@@ -92,7 +98,10 @@ export default function RootLayout({
       latitude: 12.8986,
       longitude: 100.8752,
     },
+    hasMap: "https://share.google/wxRofuOiH8JTqgQco",
     telephone: "+66-90-253-6659",
+    email: "coffeeholic.pattaya@gmail.com",
+    sameAs: ["https://instagram.com/coffeeholic.pattaya"],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -105,7 +114,7 @@ export default function RootLayout({
           "Saturday",
           "Sunday",
         ],
-        opens: "08:00",
+        opens: "09:00",
         closes: "19:00",
       },
     ],

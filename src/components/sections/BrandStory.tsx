@@ -1,20 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Sparkles, Coffee, Moon } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 import SectionWaveDivider from "@/components/common/SectionWaveDivider";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export default function BrandStory() {
   const { t } = useLanguage();
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)", false);
 
   const pillars = [
     {
@@ -57,7 +53,7 @@ export default function BrandStory() {
                 src="/assets/real/storefront.jpeg"
                 alt="CoffeeHOLIC Cafe & Bar - Pattaya"
                 fill
-                quality={95}
+                quality={82}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center hover:scale-[1.03] transition-transform duration-700 ease-out"
               />

@@ -1,39 +1,34 @@
-"use client";
-
-import { useState } from "react";
+import dynamic from "next/dynamic";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import BrandTicker from "@/components/common/BrandTicker";
-import ProteinDrinksShowcase from "@/components/sections/ProteinDrinksShowcase";
-import BrandStory from "@/components/sections/BrandStory";
-import Collection from "@/components/sections/Collection";
-import AtelierExperience from "@/components/sections/AtelierExperience";
-import CinematicReel from "@/components/sections/CinematicReel";
-import CuratedGallery from "@/components/sections/CuratedGallery";
-import LocationsAndContact from "@/components/sections/LocationsAndContact";
-import Footer from "@/components/layout/Footer";
 
+const ProteinDrinksShowcase = dynamic(
+  () => import("@/components/sections/ProteinDrinksShowcase")
+);
+const BrandStory = dynamic(() => import("@/components/sections/BrandStory"));
+const Collection = dynamic(() => import("@/components/sections/Collection"));
+const AtelierExperience = dynamic(
+  () => import("@/components/sections/AtelierExperience")
+);
+const CinematicReel = dynamic(() => import("@/components/sections/CinematicReel"));
+const CuratedGallery = dynamic(() => import("@/components/sections/CuratedGallery"));
+const LocationsAndContact = dynamic(
+  () => import("@/components/sections/LocationsAndContact")
+);
+const Footer = dynamic(() => import("@/components/layout/Footer"));
+const MobileQuickActions = dynamic(
+  () => import("@/components/common/MobileQuickActions")
+);
 
 export default function Home() {
-  const [isReservationOpen, setIsReservationOpen] = useState(false);
-  const [reservationLocation, setReservationLocation] = useState<"pattaya">("pattaya");
-
-  const handleOpenReservation = (location?: "pattaya") => {
-    if (location) setReservationLocation(location);
-    setIsReservationOpen(true);
-  };
-
-  const handleCloseReservation = () => {
-    setIsReservationOpen(false);
-  };
-
   return (
     <main className="relative bg-coffee-page min-h-screen text-[#FFF4E3] overflow-x-clip">
       {/* Navigation */}
-      <Navbar onOpenReservation={() => handleOpenReservation()} />
+      <Navbar />
 
       {/* Hero Section */}
-      <Hero onOpenReservation={() => handleOpenReservation()} />
+      <Hero />
 
       {/* Kinetic Brand Marquee */}
       <BrandTicker />
@@ -48,7 +43,7 @@ export default function Home() {
       <Collection />
 
       {/* Day vs Night Cafe Experience */}
-      <AtelierExperience onOpenReservation={() => handleOpenReservation()} />
+      <AtelierExperience />
 
       {/* Cinematic 3D & Slow-Motion Coffee Reel */}
       <CinematicReel />
@@ -56,13 +51,14 @@ export default function Home() {
       {/* Visual Archive Gallery */}
       <CuratedGallery />
 
-      {/* Bangkok & Pattaya Locations and Interactive Contact */}
-      <LocationsAndContact onOpenReservation={() => handleOpenReservation()} />
+      {/* Pattaya Locations and Interactive Contact */}
+      <LocationsAndContact />
 
       {/* Luxury Footer */}
       <Footer />
 
-     
+      {/* Mobile Sticky Action Bar (View Menu & Directions below Hero) */}
+      <MobileQuickActions />
     </main>
   );
 }

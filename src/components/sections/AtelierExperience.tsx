@@ -8,11 +8,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 import SectionWaveDivider from "@/components/common/SectionWaveDivider";
 
-interface AtelierExperienceProps {
-  onOpenReservation?: () => void;
-}
-
-export default function AtelierExperience({ }: AtelierExperienceProps) {
+export default function AtelierExperience() {
   const { t } = useLanguage();
   const [activeMood, setActiveMood] = useState<"day" | "night">("day");
   const isNight = activeMood === "night";
@@ -20,7 +16,7 @@ export default function AtelierExperience({ }: AtelierExperienceProps) {
   const moodData = {
     day: {
       title: t("exp.day_title", "Daylight Sanctuary"),
-      subtitle: t("exp.day_subtitle", "08:00 AM – 05:00 PM • Slow Bar & Work Cafe"),
+      subtitle: t("exp.day_subtitle", "09:00 AM – 05:00 PM • Slow Bar & Work Cafe"),
       description: t(
         "exp.day_desc",
         "Bathed in natural morning coastal sunlight, our cafe invites stillness, focus, and sensory delight. Watch baristas orchestrate delicate pour-overs and matcha ceremonies with whisper-quiet precision."
@@ -152,7 +148,7 @@ export default function AtelierExperience({ }: AtelierExperienceProps) {
                   src={current.image}
                   alt={current.title}
                   fill
-                  quality={95}
+                  quality={82}
                   sizes="(max-width: 1024px) 340px, 360px"
                   className="object-contain object-center"
                 />

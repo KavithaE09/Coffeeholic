@@ -26,6 +26,22 @@ export default function Collection() {
   ];
 
   const featuredRealIds = [
+    "matcha-caramel",
+    "avocado-coconut-fusion",
+    "caramel-macchiato",
+    "matcha-frappe",
+    "passion-fruit-frappe",
+    "iced-black-tea",
+    "matcha-coconut",
+    "matcha-honey-lemon",
+    "latte",
+    "americano",
+    "espresso",
+    "cappuccino",
+    "mocha",
+    "cocoa",
+    "long-black",
+    "flat-white",
     "fresh-orange-booster",
     "matcha-latte",
     "botanical-tonic-serve",
@@ -36,7 +52,9 @@ export default function Collection() {
   const filteredItems =
     activeCategory === "all"
       ? [
-        ...menuItems.filter((item) => featuredRealIds.includes(item.id)),
+        ...featuredRealIds
+          .map((id) => menuItems.find((item) => item.id === id))
+          .filter((item): item is MenuItem => Boolean(item)),
         ...menuItems.filter((item) => !featuredRealIds.includes(item.id)),
       ]
       : menuItems.filter((item) => item.category === activeCategory);
@@ -139,7 +157,7 @@ export default function Collection() {
                     src={item.image}
                     alt={getItemName(item)}
                     fill
-                    quality={95}
+                    quality={82}
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                   />
@@ -158,9 +176,13 @@ export default function Collection() {
                             <span className="text-[#FFF4E3]/30 mx-1">/</span>
                             <span className="text-[#FFF4E3]/70 text-xs">{t("common.iced", "ICED")} </span>฿{item.priceIcedTHB}
                           </div>
-                        ) : (
+                        ) : item.priceTHB ? (
                           <span className="font-mono text-base font-semibold text-[#E3A86B]">
                             ฿{item.priceTHB}
+                          </span>
+                        ) : (
+                          <span className="font-mono text-xs uppercase tracking-wider text-[#E3A86B] px-2.5 py-0.5 rounded-full bg-[#E3A86B]/12 border border-[#E3A86B]/30">
+                            {t("collection.house_special", "Signature")}
                           </span>
                         )}
                       </div>
@@ -244,7 +266,7 @@ export default function Collection() {
                   src={selectedProduct.image}
                   alt={getItemName(selectedProduct)}
                   fill
-                  quality={95}
+                  quality={85}
                   sizes="400px"
                   className="object-cover"
                 />
@@ -278,9 +300,13 @@ export default function Collection() {
                         <div><span className="text-xs text-[#FFF4E3]/70 mr-1 font-normal">{t("common.hot", "HOT")}</span>฿{selectedProduct.priceHotTHB}</div>
                         <div><span className="text-xs text-[#FFF4E3]/70 mr-1 font-normal">{t("common.iced", "ICED")}</span>฿{selectedProduct.priceIcedTHB}</div>
                       </div>
-                    ) : (
+                    ) : selectedProduct.priceTHB ? (
                       <span className="font-mono text-lg font-bold text-[#E3A86B]">
                         ฿{selectedProduct.priceTHB}
+                      </span>
+                    ) : (
+                      <span className="font-mono text-xs uppercase tracking-wider text-[#E3A86B] px-2.5 py-1 rounded-full bg-[#E3A86B]/12 border border-[#E3A86B]/30">
+                        {t("collection.house_special", "Signature")}
                       </span>
                     )}
                   </div>

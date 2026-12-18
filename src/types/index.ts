@@ -9,7 +9,7 @@ export interface MenuItem {
   notes?: string[];
   roastLevel?: "Light" | "Medium" | "Omni-Roast" | "Dark" | "Medium-Dark" | string;
   origin: string;
-  priceTHB: number;
+  priceTHB?: number;
   priceUSD?: number;
   priceHotTHB?: number;
   priceIcedTHB?: number;

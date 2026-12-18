@@ -1,16 +1,14 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import { Play } from "lucide-react";
 import MagneticButton from "@/components/common/MagneticButton";
 import CafeDoodlesBg from "@/components/common/CafeDoodlesBg";
 import HeroCoffeeBeans from "@/components/common/HeroCoffeeBeans";
 import { useLanguage } from "@/context/LanguageContext";
-
-interface HeroProps {
-  onOpenReservation?: () => void;
-}
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 interface HeroVideo {
   id: string;
@@ -64,13 +62,13 @@ const HERO_VIDEOS: HeroVideo[] = [
   },
 ];
 
-export default function Hero({ onOpenReservation }: HeroProps) {
+export default function Hero() {
   const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isInView, setIsInView] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [isFinePointer, setIsFinePointer] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(true);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)", false);
+  const isFinePointer = useMediaQuery("(pointer: fine)", false);
+  const isDesktop = useMediaQuery<boolean | null>("(min-width: 1024px)", null);
   const [spotlightActive, setSpotlightActive] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -88,16 +86,6 @@ export default function Hero({ onOpenReservation }: HeroProps) {
   const rawSpotY = useMotionValue(320);
   const smoothSpotX = useSpring(rawSpotX, { stiffness: 120, damping: 28 });
   const smoothSpotY = useSpring(rawSpotY, { stiffness: 120, damping: 28 });
-
-  useEffect(() => {
-    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    setIsFinePointer(window.matchMedia("(pointer: fine)").matches);
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const update = () => setIsDesktop(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -275,13 +263,19 @@ export default function Hero({ onOpenReservation }: HeroProps) {
           }}
           className="relative w-full h-full overflow-hidden bg-[#2B1B12]"
         >
-          <img
+          <Image
             src={currentVideo.poster}
             alt={currentVideoLabel}
+            fill
+            quality={82}
+            fetchPriority="high"
+            decoding="sync"
+            preload={currentIndex === 0}
+            sizes="(max-width: 1023px) calc(100vw - 32px), (max-width: 1600px) 49vw, 780px"
             style={{ objectPosition: currentVideo.objectPos || "center center" }}
-            className="absolute inset-0 w-full h-full object-cover"
+            className="object-cover"
           />
-          {isDesktop && (
+          {isDesktop === true && (
             <AnimatePresence initial={false} mode="sync">
               <motion.video
                 ref={desktopVideoRef}
@@ -468,13 +462,19 @@ export default function Hero({ onOpenReservation }: HeroProps) {
           }}
           className="relative w-full h-[52vh] min-h-[320px] overflow-hidden bg-[#2B1B12]"
         >
-          <img
+          <Image
             src={currentVideo.poster}
             alt={currentVideoLabel}
+            fill
+            quality={82}
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+            sizes="(max-width: 1023px) calc(100vw - 32px), (max-width: 1600px) 49vw, 780px"
             style={{ objectPosition: currentVideo.objectPos || "center center" }}
-            className="absolute inset-0 w-full h-full object-cover"
+            className="object-cover"
           />
-          {!isDesktop && (
+          {isDesktop === false && (
             <AnimatePresence initial={false} mode="sync">
               <motion.video
                 ref={mobileVideoRef}

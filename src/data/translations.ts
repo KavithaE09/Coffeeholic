@@ -46,7 +46,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "nav.gallery": "Gallery",
     "nav.ateliers": "Cafe & Bar",
     "nav.location_time": "Pattaya, Thailand (GMT+7)",
-    "nav.hours_line": "Open daily 08:00-20:00",
+    "nav.hours_line": "Open daily 09:00–19:00",
 
     // Hero
     "hero.tagline": "Specialty Coffee Sanctuary & Night Mixology",
@@ -76,7 +76,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "ticker.night_salon": "Night Salon",
     "ticker.brand": "CoffeeHolic Pattaya",
     "ticker.location": "Jomtien, Bang Lamung",
-    "ticker.hours": "Open Daily • 08:00–20:00",
+    "ticker.hours": "Open Daily • 09:00–19:00",
 
     // Brand Story
     "story.badge": "The Philosophy",
@@ -108,6 +108,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "collection.details": "Details",
     "collection.show_less": "Show Less",
     "collection.explore_full": "Explore Full Menu",
+    "collection.house_special": "Signature",
     "collection.hot_iced_available": "Hot & Iced Available",
     "collection.served": "Served",
     "common.hot": "HOT",
@@ -124,7 +125,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "exp.tab_day": "Daylight Sanctuary",
     "exp.tab_night": "Night Salon",
     "exp.day_title": "Daylight Sanctuary",
-    "exp.day_subtitle": "08:00 AM – 05:00 PM • Slow Bar & Work Cafe",
+    "exp.day_subtitle": "09:00 AM – 05:00 PM • Slow Bar & Work Cafe",
     "exp.day_desc": "Bathed in natural morning coastal sunlight, our cafe invites stillness, focus, and sensory delight. Watch baristas orchestrate delicate pour-overs and matcha ceremonies with whisper-quiet precision.",
     "exp.day_f1_title": "Omakase Tasting",
     "exp.day_f1_desc": "Guided 3-course single origin pour-over flight",
@@ -232,10 +233,12 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.visit": "Visit & Hours",
     "footer.open_daily": "Open Daily",
     "footer.address": "353/109 Moo 12, Nong Prue, Jomtien, Pattaya 20150",
-    "footer.hours_short": "08:00 AM – 08:00 PM",
+    "footer.hours_short": "09:00 AM – 07:00 PM",
     "footer.directions": "Get Directions",
     "footer.rights": "All rights reserved.",
     "footer.back_to_top": "Back to top",
+    "sticky.menu": "View Menu",
+    "sticky.directions": "Directions",
 
     // Protein Drinks Launch Showcase
     "protein.pill": "NEW LAUNCH",
@@ -267,7 +270,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "nav.gallery": "แกลเลอรี",
     "nav.ateliers": "คาเฟ่และบาร์",
     "nav.location_time": "พัทยา, ประเทศไทย (GMT+7)",
-    "nav.hours_line": "เปิดทุกวัน 08:00–20:00 น.",
+    "nav.hours_line": "เปิดทุกวัน 09:00–19:00 น.",
 
     // Hero
     "hero.tagline": "สวรรค์แห่งกาแฟพิเศษและมิกโซโลจียามค่ำคืน",
@@ -297,7 +300,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "ticker.night_salon": "ไนท์ซาลอน",
     "ticker.brand": "คอฟฟี่ฮอลิค พัทยา",
     "ticker.location": "จอมเทียน, บางละมุง",
-    "ticker.hours": "เปิดทุกวัน • 08:00–20:00 น.",
+    "ticker.hours": "เปิดทุกวัน • 09:00–19:00 น.",
 
     // Brand Story
     "story.badge": "ปรัชญาของเรา",
@@ -329,6 +332,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "collection.details": "รายละเอียด",
     "collection.show_less": "แสดงน้อยลง",
     "collection.explore_full": "ดูเมนูทั้งหมด",
+    "collection.house_special": "เมนูซิกเนเจอร์",
     "collection.hot_iced_available": "มีทั้งร้อนและเย็น",
     "collection.served": "สไตล์การเสิร์ฟ",
     "common.hot": "ร้อน",
@@ -345,7 +349,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "exp.tab_day": "สวรรค์แห่งแสงตะวัน",
     "exp.tab_night": "ไนท์ซาลอน",
     "exp.day_title": "สวรรค์แห่งแสงตะวัน",
-    "exp.day_subtitle": "08:00 – 17:00 น. • สโลว์บาร์และเวิร์กคาเฟ่",
+    "exp.day_subtitle": "09:00 – 17:00 น. • สโลว์บาร์และเวิร์กคาเฟ่",
     "exp.day_desc": "ท่ามกลางแสงแดดยามเช้าชายฝั่งทะเล คาเฟ่ของเราชวนให้สัมผัสความสงบ สมาธิ และสุนทรียภาพ ชมบาริสต้ารังสรรค์กาแฟดริปและพิธีชงมัทฉะอย่างประณีต",
     "exp.day_f1_title": "โอมากาเสะเทสติ้ง",
     "exp.day_f1_desc": "เซ็ตชิมกาแฟดริปซิงเกิลออริจิน 3 คอร์สพร้อมคำแนะนำ",
@@ -453,10 +457,12 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.visit": "เยี่ยมชมและเวลาเปิดร้าน",
     "footer.open_daily": "เปิดทุกวัน",
     "footer.address": "353/109 หมู่ 12 ต.หนองปรือ จอมเทียน พัทยา 20150",
-    "footer.hours_short": "08:00 – 20:00 น.",
+    "footer.hours_short": "09:00 – 19:00 น.",
     "footer.directions": "เส้นทางการเดินทาง",
     "footer.rights": "สงวนลิขสิทธิ์ทั้งหมด",
     "footer.back_to_top": "กลับสู่ด้านบน",
+    "sticky.menu": "ดูเมนู",
+    "sticky.directions": "เส้นทาง",
 
     // Protein Drinks Launch Showcase
     "protein.pill": "เปิดตัวใหม่",
@@ -488,7 +494,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "nav.gallery": "Галерея",
     "nav.ateliers": "Кафе и бар",
     "nav.location_time": "Паттайя, Таиланд (GMT+7)",
-    "nav.hours_line": "Открыто ежедневно 08:00–20:00",
+    "nav.hours_line": "Открыто ежедневно 09:00–19:00",
 
     // Hero
     "hero.tagline": "Святилище спешелти кофе и ночной миксологии",
@@ -518,7 +524,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "ticker.night_salon": "Ночной салон",
     "ticker.brand": "CoffeeHolic Паттайя",
     "ticker.location": "Джомтьен, Бангламунг",
-    "ticker.hours": "Ежедневно • 08:00–20:00",
+    "ticker.hours": "Ежедневно • 09:00–19:00",
 
     // Brand Story
     "story.badge": "Наша философия",
@@ -550,6 +556,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "collection.details": "Подробнее",
     "collection.show_less": "Свернуть",
     "collection.explore_full": "Посмотреть все меню",
+    "collection.house_special": "Фирменное",
     "collection.hot_iced_available": "Доступно горячим и холодным",
     "collection.served": "Подача",
     "common.hot": "ГОРЯЧИЙ",
@@ -566,7 +573,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "exp.tab_day": "Дневное святилище",
     "exp.tab_night": "Ночной салон",
     "exp.day_title": "Дневное святилище",
-    "exp.day_subtitle": "08:00 – 17:00 • Слоу-бар и кафе для работы",
+    "exp.day_subtitle": "09:00 – 17:00 • Слоу-бар и кафе для работы",
     "exp.day_desc": "Залитое утренним прибрежным солнцем, наше кафе приглашает к спокойствию, концентрации и наслаждению вкусом. Наблюдайте, как бариста с тихой точностью готовят пуровер и церемонию матча.",
     "exp.day_f1_title": "Омакасе дегустация",
     "exp.day_f1_desc": "Дегустационный сет пуровера из трех сортов с бариста",
@@ -674,10 +681,12 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.visit": "Визит и часы работы",
     "footer.open_daily": "Открыто ежедневно",
     "footer.address": "353/109 Moo 12, Нонгпрю, Джомтьен, Паттайя 20150",
-    "footer.hours_short": "08:00 – 20:00",
+    "footer.hours_short": "09:00 – 19:00",
     "footer.directions": "Маршрут",
     "footer.rights": "Все права защищены.",
     "footer.back_to_top": "Наверх",
+    "sticky.menu": "Меню",
+    "sticky.directions": "Маршрут",
 
     // Protein Drinks Launch Showcase
     "protein.pill": "НОВИНКА",
@@ -709,7 +718,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "nav.gallery": "画廊",
     "nav.ateliers": "咖啡与酒吧",
     "nav.location_time": "芭堤雅，泰国 (GMT+7)",
-    "nav.hours_line": "每日营业 08:00–20:00",
+    "nav.hours_line": "每日营业 09:00–19:00",
 
     // Hero
     "hero.tagline": "精品咖啡庇护所与夜间特调沙龙",
@@ -739,7 +748,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "ticker.night_salon": "夜间沙龙",
     "ticker.brand": "CoffeeHolic 芭堤雅",
     "ticker.location": "中天海滩，邦拉蒙",
-    "ticker.hours": "每日营业 • 08:00–20:00",
+    "ticker.hours": "每日营业 • 09:00–19:00",
 
     // Brand Story
     "story.badge": "品牌哲学",
@@ -771,6 +780,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "collection.details": "查看详情",
     "collection.show_less": "收起",
     "collection.explore_full": "查看完整菜单",
+    "collection.house_special": "招牌推荐",
     "collection.hot_iced_available": "冷热均可制作",
     "collection.served": "供应方式",
     "common.hot": "热",
@@ -787,7 +797,7 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "exp.tab_day": "日光明媚绿洲",
     "exp.tab_night": "夜幕沙龙",
     "exp.day_title": "日光明媚绿洲",
-    "exp.day_subtitle": "08:00 – 17:00 • 慢冲咖啡吧与办公空间",
+    "exp.day_subtitle": "09:00 – 17:00 • 慢冲咖啡吧与办公空间",
     "exp.day_desc": "沐浴在清晨海岸的自然日光中，邀您感受静谧、专注与感官愉悦。欣赏咖啡师以沉静精准的技艺演绎细腻手冲与抹茶仪式。",
     "exp.day_f1_title": "Omakase 品鉴会席",
     "exp.day_f1_desc": "咖啡师引导的三道式单一产区手冲风味之旅",
@@ -895,10 +905,12 @@ export const translations: Record<LanguageCode, Record<string, string>> = {
     "footer.visit": "门店位置与营业时间",
     "footer.open_daily": "每日营业",
     "footer.address": "353/109 Moo 12, Nong Prue, 中天海滩, 芭堤雅 20150",
-    "footer.hours_short": "08:00 – 20:00",
+    "footer.hours_short": "09:00 – 19:00",
     "footer.directions": "获取路线",
     "footer.rights": "版权所有。",
     "footer.back_to_top": "回到顶部",
+    "sticky.menu": "浏览菜单",
+    "sticky.directions": "路线导航",
 
     // Protein Drinks Launch Showcase
     "protein.pill": "新品上市",
