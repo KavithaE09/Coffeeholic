@@ -21,7 +21,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://coffeeholic.th"),
+  metadataBase: new URL("https://coffeeholicpattaya.com"),
   title: "CoffeeHOLIC – Cafe & Bar | Luxury Specialty Coffee Cafe Pattaya",
   description:
     "An ultra-premium specialty coffee sanctuary and evening lounge in Pattaya, Thailand. Japanese-inspired slow drip, single-origin micro-lots, and specialty craft coffee beverages.",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://coffeeholic.th",
+    url: "https://coffeeholicpattaya.com",
     siteName: "CoffeeHOLIC – Cafe & Bar",
     title: "CoffeeHOLIC – Cafe & Bar | Luxury Specialty Coffee Cafe & Bar",
     description:
@@ -77,7 +77,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "CafeOrCoffeeShop",
     name: "CoffeeHOLIC – Cafe & Bar",
-    image: "https://coffeeholic.th/assets/logo/coffeeholic-neon.jpg",
+    image: "https://coffeeholicpattaya.com/assets/logo/coffeeholic-neon.jpg",
     priceRange: "$$$",
     servesCuisine: "Specialty Coffee, Coffee Mixology, Artisanal Pastries",
     address: {
@@ -106,7 +106,7 @@ export default function RootLayout({
           "Sunday",
         ],
         opens: "08:00",
-        closes: "21:00",
+        closes: "19:00",
       },
     ],
   };

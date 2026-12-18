@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://coffeeholic.th/sitemap.xml",
+    sitemap: "https://coffeeholicpattaya.com/sitemap.xml",
   };
 }
