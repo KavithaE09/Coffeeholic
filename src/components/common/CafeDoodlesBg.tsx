@@ -11,6 +11,7 @@ interface CafeDoodlesBgProps {
   mouseY?: MotionValue<number>;
 }
 
+
 interface SketchProps {
   className?: string;
   draw?: boolean;
